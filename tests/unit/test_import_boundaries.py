@@ -58,6 +58,7 @@ def test_layer_import_boundaries() -> None:
             "debugging",
         },
         "optimization": {"core", "security", "execution", "experiments", "optimization"},
+        "evaluation": {"core", "security", "experiments", "literature", "evaluation"},
         "cli": {
             "core",
             "security",
@@ -72,6 +73,7 @@ def test_layer_import_boundaries() -> None:
             "experiments",
             "debugging",
             "optimization",
+            "evaluation",
             "cli",
         },
     }

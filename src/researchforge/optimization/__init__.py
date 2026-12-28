@@ -23,6 +23,11 @@ from researchforge.optimization.contracts import (
     TrialBudget,
     TrialStatus,
 )
+from researchforge.optimization.optuna_adapter import (
+    DEFAULT_N_STARTUP_TRIALS,
+    OptunaSuggestedTrial,
+    OptunaTPEController,
+)
 from researchforge.optimization.spaces import (
     APPROVED_SEARCH_SPACES,
     LOGISTIC_REGRESSION_SPACE,
@@ -48,6 +53,7 @@ from researchforge.optimization.strategies import (
 __all__ = [
     "APPROVED_SEARCH_SPACES",
     "AVAILABLE_STRATEGIES",
+    "DEFAULT_N_STARTUP_TRIALS",
     "LOGISTIC_REGRESSION_SPACE",
     "MAX_GRID_COMBINATIONS",
     "OPTIMIZATION_SCHEMA_VERSION",
@@ -63,6 +69,8 @@ __all__ = [
     "OptimizationStrategy",
     "OptimizationStudy",
     "OptimizationTrial",
+    "OptunaSuggestedTrial",
+    "OptunaTPEController",
     "ParameterDistribution",
     "ParetoPoint",
     "RandomSearchStrategy",

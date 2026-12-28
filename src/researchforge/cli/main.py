@@ -25,6 +25,14 @@ from researchforge.debugging import (
     diagnose_failure,
     evaluate_diagnosis_benchmark,
 )
+from researchforge.evaluation import (
+    CorrectionMethod,
+    EvaluationStore,
+    apply_multiple_comparison_correction,
+    audit_scientific_integrity,
+    compute_descriptive_stats,
+    evaluate_verifier_benchmark,
+)
 from researchforge.execution import DockerExecutionBackend, ExecutionStore, MockExecutionBackend
 from researchforge.experiments import (
     BUILTIN_DATASETS,
@@ -109,6 +117,11 @@ debug_app = typer.Typer(help="Diagnose failures and inspect synthetic diagnosis 
 optimize_app = typer.Typer(
     help="Prepare, approve, inspect, and manage hyperparameter optimization studies."
 )
+stats_app = typer.Typer(help="Descriptive statistics, CIs, hypothesis tests, and corrections.")
+verify_app = typer.Typer(help="Deterministic scientific claim verification & frozen benchmark.")
+integrity_app = typer.Typer(
+    help="Audit scientific integrity findings (leakage, baselines, uncertainty)."
+)
 
 app.add_typer(config_app, name="config")
 app.add_typer(project_app, name="project")
@@ -129,6 +142,9 @@ app.add_typer(benchmark_app, name="benchmark")
 app.add_typer(experiment_app, name="experiment")
 app.add_typer(debug_app, name="debug")
 app.add_typer(optimize_app, name="optimize")
+app.add_typer(stats_app, name="stats")
+app.add_typer(verify_app, name="verify")
+app.add_typer(integrity_app, name="integrity")
 
 console = Console()
 
@@ -1850,3 +1866,88 @@ def optimize_cancel(
     finally:
         store.close()
     _emit_json({"study_id": study_id, "status": str(updated.status)})
+
+
+# --- Phase 7: Statistical Analysis, Verification & Integrity CLI ---
+
+
+@stats_app.command("methods")
+def stats_methods() -> None:
+    """List supported pure-Python statistical methods."""
+    _emit_json(
+        {
+            "descriptive": ["mean", "median", "sample_std", "sample_var", "iqr", "std_error"],
+            "confidence_intervals": ["paired_bootstrap", "wilson_score"],
+            "hypothesis_tests": ["paired_permutation", "mcnemar_exact"],
+            "corrections": ["BONFERRONI", "HOLM", "BENJAMINI_HOCHBERG"],
+            "effect_sizes": ["absolute_diff", "relative_diff", "cohens_d", "hedges_g"],
+        }
+    )
+
+
+@stats_app.command("describe")
+def stats_describe(
+    values_json: str = typer.Argument(..., help="JSON list of numeric values."),
+) -> None:
+    """Compute descriptive statistics handling empty/single/non-finite values."""
+    vals = json.loads(values_json)
+    _emit_json(compute_descriptive_stats(vals).model_dump(mode="json"))
+
+
+@stats_app.command("correct")
+def stats_correct(
+    p_values_json: str = typer.Argument(..., help="JSON list of p-values."),
+    method: str = typer.Option("HOLM", "--method"),
+    alpha: float = typer.Option(0.05, "--alpha"),
+) -> None:
+    """Apply Bonferroni, Holm, or Benjamini-Hochberg correction."""
+    pvals = [float(x) for x in json.loads(p_values_json)]
+    res = apply_multiple_comparison_correction(
+        pvals, method=CorrectionMethod(method.upper()), alpha=alpha
+    )
+    _emit_json(res.model_dump(mode="json"))
+
+
+@verify_app.command("benchmark")
+def verify_benchmark() -> None:
+    """Run deterministic verifier on the frozen 60-case controlled synthetic benchmark."""
+    _emit_json(evaluate_verifier_benchmark())
+
+
+@integrity_app.command("audit")
+def integrity_audit_cmd(
+    affected_ref: str = typer.Option("study", "--ref"),
+    overlap_count: int = typer.Option(0, "--overlap"),
+    has_baseline: bool = typer.Option(True, "--baseline/--no-baseline"),
+    n_seeds: int = typer.Option(3, "--seeds"),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Run rule-based scientific integrity audit and persist findings."""
+    cfg = _load_runtime(config_file)
+    findings = audit_scientific_integrity(
+        affected_ref=affected_ref,
+        overlap_count=overlap_count,
+        has_baseline=has_baseline,
+        n_seeds=n_seeds,
+    )
+    store = EvaluationStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        for f in findings:
+            store.save_integrity_finding(f)
+    finally:
+        store.close()
+    _emit_json([f.model_dump(mode="json") for f in findings])
+
+
+@integrity_app.command("findings")
+def integrity_findings_cmd(config_file: Path | None = typer.Option(None, "--config")) -> None:
+    """List persisted scientific integrity findings."""
+    cfg = _load_runtime(config_file)
+    store = EvaluationStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        items = [f.model_dump(mode="json") for f in store.list_integrity_findings()]
+    finally:
+        store.close()
+    _emit_json(items)

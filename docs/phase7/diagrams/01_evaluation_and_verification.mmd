@@ -1,0 +1,10 @@
+flowchart LR
+    EXP["Preserved Phase 5/6 Artifacts"] --> STAT["Pure-Python Stats Engine (CI, Perm, McNemar, Holm/BH, Effect Sizes)"]
+    EXP --> ML["Calibration (Brier, ECE, MCE), Selective Risk (AURC), Disagreement"]
+    STAT --> CLM["ScientificClaim Decomposition & Verification"]
+    ML --> CLM
+    CLM --> CON["Contradiction Detector (Same-Context vs Contextual)"]
+    CLM --> INT["Integrity Auditor (Leakage, Baselines, Uncertainty)"]
+    CLM --> DB["EvaluationStore (SQLite v7.0.0)"]
+    INT --> DB
+    CLM --> TR["ClaimEvidenceTrainingRecord (Future Verifier)"]
