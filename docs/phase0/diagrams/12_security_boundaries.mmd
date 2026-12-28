@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph External["Untrusted External Zone"]
+        Papers["Downloaded PDFs / Abstracts\n(Prompt Injection Risk)"]
+        GenCode["LLM-Generated Code\n(Arbitrary Exec Risk)"]
+        Weights["External Models / Datasets\n(Supply Chain Risk)"]
+    end
+
+    subgraph Gate["Validation & Approval Boundary"]
+        Sanitize["Prompt Delimiters & Input Filtering"]
+        Static["AST + Allowlist + Secret Scan"]
+        HITL["Human Approval Gate"]
+        HashCheck["SHA-256 & Safe Serialization Check"]
+    end
+
+    subgraph Core["Trusted Core Zone"]
+        SQLite[("SQLite + CAS Artifacts")]
+        EvalVer["Deterministic Eval & Verification"]
+        Audit["Append-Only Redacted Audit Log"]
+    end
+
+    subgraph Sandbox["Isolated Execution Zone"]
+        Runner["Docker/WSL2 (Phase 4) or\nRemote GPU Worker\nNo Network | No Host Secrets | Caps"]
+    end
+
+    Papers --> Sanitize --> Core
+    Weights --> HashCheck --> Core
+    GenCode --> Static --> HITL --> Runner
+    Runner -->|Read-Only Harvest| Core
+    Gate --> Audit

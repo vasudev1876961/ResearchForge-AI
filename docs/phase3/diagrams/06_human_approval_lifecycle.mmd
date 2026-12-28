@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant Orch as ResearchOrchestrator
+    participant Store as OrchestrationStore
+    participant Human as Reviewer (CLI)
+    Orch->>Store: Persist plan + plan_sha256
+    Orch-->>Human: Stage AWAITING_HUMAN_APPROVAL
+    Human->>Orch: approve(expected_plan_sha256)
+    alt Hash matches
+        Orch->>Store: Save ResearchApprovalRecord (APPROVED)
+        Orch->>Store: Advance to PLANNING_COMPLETED
+    else Hash mismatch / stale
+        Orch-->>Human: Reject with StorageError
+    end

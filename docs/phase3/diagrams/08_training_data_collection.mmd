@@ -1,0 +1,6 @@
+flowchart LR
+    Run["Agent & Orchestrator Runs"] --> Rec["AgentExecutionRecord\n(prompt_sha256, is_mock, tokens)"]
+    Rec --> RouterDTO["RouterDecisionRecord\n(Observed Only)"]
+    Rec --> LLMDTO["ScientificLLMTrainingExample\n(training_eligible=False default)"]
+    RouterDTO --> Gate["Future Phase 9/10 Curation Gate"]
+    LLMDTO --> Gate

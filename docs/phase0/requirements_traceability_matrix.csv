@@ -1,0 +1,48 @@
+requirement_id,category,scope,priority,target_phase,primary_module,validation_method,summary
+RF-CORE-001,CORE,MVP,P0,P1,core,Unit,Typed Pydantic v2 domain models with strict JSON round-trip validation
+RF-CORE-002,CORE,MVP,P0,P1,core,Unit,Hierarchical config loader including RF_DATA_DIR outside OneDrive
+RF-CORE-003,CORE,MVP,P0,P1,core,Unit|Security,Structured JSON logging domain events and secret redaction
+RF-CLI-001,CLI,MVP,P0,P1-P4,cli,Integration|E2E,Typer+Rich CLI with init/config/status/run/literature/experiment/report/verify
+RF-LIT-001,LIT,MVP,P0,P2,research_intelligence,Integration,OpenAlex and arXiv retrieval with rate limiting caching and provenance
+RF-LIT-002,LIT,ADV,P1,P2,research_intelligence,Unit|Integration,PDF and abstract chunking with page/section/SHA-256 provenance
+RF-LIT-003,LIT,ADV,P1,P2,research_intelligence,Benchmark,Local embeddings and Qdrant search with BM25/TF-IDF fallback
+RF-CIT-001,CIT,MVP,P0,P2,citation_engine,Unit|Integration,Citation resolution and status tagging via Crossref/OpenAlex/arXiv
+RF-KG-001,KG,ADV,P2,P2,knowledge_graph,Integration,Local NetworkX knowledge graph linking papers concepts and experiments
+RF-LLM-001,LLM,MVP,P0,P3,llm_providers,Contract|Unit,Provider-independent LLM adapter with mock/ollama/cloud and budget tracking
+RF-TOOL-001,TOOL,MVP,P0,P3,tool_registry,Unit|Security,Declarative tool registry with schemas permissions risk tiers and audit logs
+RF-AGT-001,AGT,MVP,P0,P3,orchestration,Unit|Integration,Bounded workflow state machine with retries budgets and termination
+RF-AGT-002,AGT,ADV,P1,P3,orchestration,Contract,Structured contracts for specialized research agents
+RF-AGT-003,AGT,MVP,P0,P3-P4,security|orchestration,Integration|Security,Human-in-the-loop approval gates for consequential operations
+RF-CODE-001,CODE,MVP,P0,P4,code_generation,Unit|Integration,Validated experiment template selection and structured script generation
+RF-CODE-002,CODE,MVP,P0,P4,code_validation,Security|Unit,Static AST/import/secret validation prior to execution
+RF-EXEC-001,EXEC,MVP,P0,P4,execution,Integration|Security,Pluggable execution backend with isolation timeout and cancellation
+RF-RES-001,RES,MVP,P0,P4,resource_manager,Integration,CPU/RAM/disk/GPU monitoring and limit enforcement
+RF-EXEC-002,EXEC,ADV,P2,P5|P11,execution,Contract,Remote/GPU execution worker adapter interface
+RF-EXP-001,EXP,MVP,P0,P5,experiment_manager,Integration,Experiment/run/metric/artifact tracking including failed runs
+RF-EXP-002,EXP,MVP,P0,P5,experiment_manager,E2E,Multi-seed and CV experiment comparison support
+RF-DBG-001,DBG,ADV,P1,P6,debugging,Unit|Integration,Failure classification and bounded validated repair proposals
+RF-OPT-001,OPT,ADV,P2,P6,optimization,Integration,Budgeted Optuna hyperparameter optimization with SQLite storage
+RF-EVAL-001,EVAL,MVP,P0,P7,evaluation,Unit,Deterministic statistical tests CI effect sizes and calibration metrics
+RF-VER-001,VER,MVP,P0,P7,verification,Unit|Integration,Claim verification with epistemic status tags
+RF-REP-001,REP,MVP,P0,P7,reporting,E2E,Evidence-backed Markdown/JSON reports with programmatic number injection
+RF-REPRO-001,REPRO,MVP,P0,P8,reproducibility,Integration,Reproducibility manifest generation and SHA-256 tamper verification
+RF-MEM-001,MEM,ADV,P1,P8,research_memory,Integration,Operational research memory separated from supervised training data
+RF-DATA-001,DATA,ADV,P1,P9,training_data,Unit|Security,Provenance-tagged deduplicated leakage-checked training data pipeline
+RF-ML-001,ML,ADV,P2,P10,model_training,Benchmark|Unit,Offline training/eval pipelines for Router Verifier Predictor Debugger Embeddings
+RF-ML-002,ML,ADV,P2,P11,model_training,Integration,PEFT LoRA/QLoRA fine-tuning pipeline for GPU backends
+RF-REG-001,REG,ADV,P1,P10-P12,model_registry,Unit|Integration,Model registry with lineage approval gates and rollback
+RF-LEARN-001,LEARN,ADV,P2,P12,learning_engine,Integration,Feature-flagged model integration with baseline fallback and shadow monitoring
+RF-API-001,API,ADV,P2,P13,api,Contract|Integration,FastAPI REST+SSE gateway endpoints
+RF-WEB-001,WEB,ADV,P2,P13,web,E2E,React+TypeScript+Vite interactive research dashboard
+RF-NFR-001,NFR,MVP,P0,P1,core|cli,Benchmark,CLI responsiveness and local SQLite latency target
+RF-NFR-002,NFR,MVP,P0,P1-P4,resource_manager,Integration,Low idle RAM footprint and hard resource caps
+RF-NFR-003,NFR,MVP,P0,P1-P4,security,Security,Least privilege redaction safe serialization and no silent host exec
+RF-NFR-004,NFR,MVP,P0,P1-P3,llm_providers|core,Integration,Local-first privacy with zero outbound traffic in offline mode
+RF-NFR-005,NFR,MVP,P1,P3,llm_providers,Unit,Hard token/cost/time budgets on external APIs
+RF-NFR-006,NFR,MVP,P0,P5-P8,reproducibility,E2E,Deterministic CPU seed repeatability tolerance
+RF-NFR-007,NFR,MVP,P0,P1+,all,Unit,Strict mypy ruff pytest CI and >=80% core coverage
+RF-NFR-008,NFR,ADV,P1,P2-P5,core,Contract,Plugin/adapter extensibility without editing core engine
+RF-NFR-009,NFR,MVP,P0,P1-P4,core|execution,Integration,Retry/backoff and consistent terminal failure states
+RF-NFR-010,NFR,MVP,P0,P1-P8,storage|reproducibility,Integration,SHA-256 integrity checks and SQLite WAL/FK outside OneDrive
+RF-NFR-011,NFR,MVP,P1,P1|P16,all,Manual,Open-source license inventory and compatibility checks
+RF-NFR-012,NFR,MVP,P0,P7,reporting,Unit|E2E,Explicit epistemic labeling in reports and CLI summaries

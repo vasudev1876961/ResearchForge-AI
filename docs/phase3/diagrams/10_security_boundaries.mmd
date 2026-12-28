@@ -1,0 +1,7 @@
+flowchart TB
+    Untrusted["Untrusted PDFs / Abstracts / LLM Output"] --> Delim["Prompt Delimiters & Redaction"]
+    Delim --> SchemaGate["Strict Schema + Evidence ID Gate"]
+    SchemaGate --> ToolGate["Permission + Arg-Hash Approval Gate"]
+    ToolGate --> NoExec["NO Code Exec / NO Shell / NO Training in Phase 3"]
+    Core["SQLite v3.0.0 + Checkpoints + Audit Logs"]
+    ToolGate --> Core

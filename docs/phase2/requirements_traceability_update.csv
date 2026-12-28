@@ -1,0 +1,18 @@
+requirement_id,phase2_status,implemented_in,verified_by,notes
+RF-LIT-001,IMPLEMENTED,src/researchforge/literature/providers/|http.py,tests/integration/test_literature_providers.py,arXiv OpenAlex Crossref live probe OK + offline mocked tests
+RF-LIT-002,IMPLEMENTED,src/researchforge/literature/parsing.py|chunking.py,tests/unit/test_literature_core.py|test_phase2_extra_coverage.py,pypdf page extraction scanned detection sections and source-linked chunks
+RF-LIT-003,PARTIAL_LEXICAL_ONLY,src/researchforge/literature/storage.py|semantic.py|hybrid.py,tests/integration/test_literature_storage.py,SQLite FTS5 BM25 live; semantic/hybrid interface ready with mock test embedder only
+RF-CIT-001,IMPLEMENTED,src/researchforge/literature/citations.py,tests/unit/test_literature_core.py|test_phase2_extra_coverage.py,Resolution statuses conflict flags BibTeX/JSON/text export
+RF-KG-001,IMPLEMENTED,src/researchforge/literature/graph.py|storage.py,tests/unit/test_literature_core.py|test_literature_storage.py,NetworkX KG with provenance edges persistence JSON/GraphML export
+RF-CORE-001,IMPLEMENTED,src/researchforge/core/models.py,tests/unit/test_core.py,Preserved from Phase 1
+RF-CORE-002,IMPLEMENTED,src/researchforge/core/config.py,tests/unit/test_core.py,Preserved from Phase 1
+RF-CORE-003,IMPLEMENTED,src/researchforge/core/logging.py|events.py,tests/unit/test_core.py,Preserved from Phase 1
+RF-CLI-001,EXTENDED_PHASE2,src/researchforge/cli/main.py,tests/integration/test_cli.py|test_literature_storage.py,Added literature/citation/collection/graph commands
+RF-NFR-003,IMPLEMENTED_PHASE2,src/researchforge/security/|literature/http.py,tests/security/,Added SSRF/redirect/PDF/FTS5-injection defenses
+RF-NFR-007,PASS_LOCAL,pyproject.toml|.github/workflows/ci.yml,tests/,ruff format mypy pytest 53/54 pass 85.12% coverage
+RF-NFR-010,IMPLEMENTED_PHASE2,src/researchforge/storage/|literature/storage.py,tests/integration/test_literature_storage.py,Non-destructive v1->v2 SQLite migration + SHA-256 CAS
+RF-NFR-011,UPDATED_PHASE2,LICENSE,manual,Official Apache-2.0 text installed; copyright holder placeholder pending
+RF-LLM-001,DEFERRED_P3,,,Planned for Phase 3
+RF-TOOL-001,DEFERRED_P3,,,Planned for Phase 3
+RF-AGT-001,FOUNDATION_ONLY,src/researchforge/core/workflow.py,tests/unit/test_core.py,Agent runner deferred to Phase 3
+RF-EXEC-001,DEFERRED_P4,,,Untrusted execution still disabled

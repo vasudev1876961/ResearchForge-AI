@@ -1,0 +1,15 @@
+flowchart TD
+    Claim["Candidate Scientific Claim"] --> Kind{"Claim Source Type?"}
+    Kind -->|Experimental Metric| NumCheck["Exact Lookup in metrics.parquet\n+ Deterministic Stats Check"]
+    Kind -->|Literature Statement| CitCheck["Resolve DOI/arXiv/OpenAlex\n+ Excerpt Grounding Check"]
+    Kind -->|Model Forecast| PredTag["Verify predictions Table\nTag as PREDICTED"]
+    NumCheck -->|Match| Obs["OBSERVED / VERIFIED_CONCLUSION"]
+    NumCheck -->|Mismatch| Cont["CONTRADICTED"]
+    CitCheck -->|Verified + Grounded| LitVer["LITERATURE_VERIFIED"]
+    CitCheck -->|Missing / Unresolved| Unv["UNVERIFIED (Blocked from Final)"]
+    CitCheck -->|Refuted| Cont
+    Obs --> Report["Programmatic Report Assembly"]
+    LitVer --> Report
+    PredTag --> Report
+    Cont --> Flag["Warning Flag / Human Review"]
+    Unv --> Flag

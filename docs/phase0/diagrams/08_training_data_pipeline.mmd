@@ -1,0 +1,8 @@
+flowchart LR
+    Raw["Raw Operational Logs\n(Research Memory / Runs)"] --> Redact["Secret & PII Redaction"]
+    Redact --> Prov["Attach Provenance Tag\n(HUMAN/EXEC/SOURCE/SYNTHETIC)"]
+    Prov --> Filter["Quality & Schema Filter\n(Exclude SYNTHETIC from Gold)"]
+    Filter --> Dedup["Exact & Near Deduplication"]
+    Dedup --> Human["Human Verification Queue\n(Ambiguous / High-Risk Labels)"]
+    Human --> Split["Grouped Train/Val/Test Split\n& Leakage Detector"]
+    Split --> Ver["Versioned Parquet Dataset\n+ dataset_card.json + SHA-256"]

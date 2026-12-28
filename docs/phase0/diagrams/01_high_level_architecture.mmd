@@ -1,0 +1,12 @@
+flowchart TB
+    User["Researcher (CLI / Web UI)"] --> L6["L6: Presentation\nTyper CLI | FastAPI | React+TS"]
+    L6 --> L5["L5: Orchestration & Agents\nState Machine | 7 Focused Agents | Reporting"]
+    L5 --> L4["L4: Scientific & Learning Engines\nLiterature | Citation | KG | Hypothesis | Planner\nEval | Verification | Debug | Optuna | Learning"]
+    L4 --> L3["L3: Code, Execution & Training\nCode Gen | Static Validation | Execution Backend\nResource Mgr | Experiment Mgr | Training | Registry"]
+    L3 --> L2["L2: Infrastructure Adapters\nLLM Providers | Tool Registry | Memory\nReproducibility | Storage | Security"]
+    L2 --> L1["L1: Core Kernel\nDomain Models | Config | Event Bus | Logging"]
+
+    L2 --> ExtLit["External Literature APIs\nOpenAlex | arXiv | Crossref"]
+    L2 --> ExtLLM["Optional LLM Providers\nOllama | Cloud APIs | Mock"]
+    L3 --> Sandbox["Isolated Execution\nWSL2/Docker | Remote GPU Worker"]
+    L2 --> DataStore[("Local Data Dir\nSQLite | Parquet | CAS | Qdrant")]

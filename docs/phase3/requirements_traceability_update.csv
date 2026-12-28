@@ -1,0 +1,9 @@
+requirement_id,phase3_status,implemented_in,verified_by,notes
+RF-LLM-001,IMPLEMENTED_OFFLINE,src/researchforge/llm/,tests/unit/test_phase3_llm_tools.py,Mock + OpenAI-compat/Ollama offline tested; live paid inference unverified
+RF-TOOL-001,IMPLEMENTED,src/researchforge/tools/,tests/unit/test_phase3_llm_tools.py,Explicit registration permissions arg-hash approval prohibited Phase 3 perms blocked
+RF-AGT-001,IMPLEMENTED,src/researchforge/orchestration/,tests/integration/test_phase3_orchestration.py,Bounded orchestrator checkpoints SHA-256 HITL approval
+RF-AGT-002,IMPLEMENTED_PHASE3,src/researchforge/agents/,tests/integration/test_phase3_orchestration.py,PaperAnalysis GapHypothesis ExperimentPlanner; future agents protocol-only
+RF-AGT-003,IMPLEMENTED,src/researchforge/orchestration/orchestrator.py,tests/integration/test_phase3_orchestration.py,Hash-bound approval gate rejects stale/mismatched hashes
+RF-NFR-005,IMPLEMENTED,src/researchforge/llm/accounting.py,tests/unit/test_phase3_llm_tools.py,Hard request/token/cost budget enforcement
+RF-NFR-007,PASS_LOCAL,pyproject.toml|.github/workflows/ci.yml,tests/,67 passed 1 skipped 85.30% coverage ruff/format/mypy exit 0
+RF-EXEC-001,DEFERRED_P4,,,Untrusted execution still prohibited

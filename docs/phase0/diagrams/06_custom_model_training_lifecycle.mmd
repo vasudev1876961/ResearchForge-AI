@@ -1,0 +1,12 @@
+flowchart LR
+    Data["Versioned Dataset\n(Quarantined Test Split)"] --> Val["Schema & Leakage Checks"]
+    Val --> Base["Run Deterministic &\nPretrained Baselines"]
+    Val --> Train["Offline Training\n(CPU or Remote GPU)"]
+    Train --> Eval["Holdout Evaluation\nMetrics + CI + Calibration"]
+    Base --> Compare["Baseline vs. Candidate\nComparison Report"]
+    Eval --> Compare
+    Compare --> Gate{"Beats Baseline &\nPasses Safety Gate?"}
+    Gate -->|No| Reject["Archive as Rejected\nKeep Existing Model"]
+    Gate -->|Yes| Human{"Human Approval?"}
+    Human -->|Yes| Reg["Register & Promote\n(Rollback Ready)"]
+    Human -->|No| Reject

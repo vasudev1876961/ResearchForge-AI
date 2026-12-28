@@ -1,0 +1,13 @@
+flowchart LR
+    Obj["Research Objective"] --> Orch["Orchestrator"]
+    LitAPI["OpenAlex / arXiv / Crossref"] --> LitDB[("papers + citations\n(SQLite)")]
+    LitDB --> Orch
+    Orch --> Plan["ExperimentPlan (JSON)"]
+    Plan --> Exec["ExecutionBackend"]
+    Exec --> Raw[("metrics.parquet\npredictions.parquet\nlogs")]
+    Raw --> Eval["Statistical Evaluator"]
+    Eval --> Claims["claims + verifications"]
+    Raw --> CAS[("Artifact CAS\n(SHA-256)")]
+    Claims --> Rep["Report Engine"]
+    CAS --> Repro["repro_manifest.json"]
+    Raw -. "Separate Gated Export" .-> Train[("training_data/\n(Versioned Parquet)")]

@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "researchforge-ai"
+version = "0.1.0"
+description = "ResearchForge AI — A Learning-Enhanced Autonomous Scientific Research and Experimentation Platform (Phase 1 Core Foundation)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12,<3.14"
+authors = [
+    { name = "ResearchForge AI Contributors" },
+]
+keywords = ["research", "science", "reproducibility", "experimentation", "modular-monolith"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pydantic>=2.9.0,<3.0.0",
+    "pydantic-settings>=2.6.0,<3.0.0",
+    "sqlalchemy>=2.0.35,<3.0.0",
+    "typer>=0.12.5,<1.0.0",
+    "rich>=13.9.0,<15.0.0",
+    "platformdirs>=4.3.0,<5.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "pypdf>=5.0.0,<7.0.0",
+    "networkx>=3.4,<4.0",
+]
+
+[project.scripts]
+researchforge = "researchforge.cli.main:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0,<10.0.0",
+    "pytest-cov>=6.0.0,<8.0.0",
+    "ruff>=0.8.0,<1.0.0",
+    "mypy>=1.13.0,<3.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/researchforge"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "RUF"]
+ignore = ["B008"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+packages = ["researchforge"]
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --cov=researchforge --cov-report=term-missing"
+markers = [
+    "unit: fast deterministic unit tests",
+    "integration: persistence and end-to-end foundation tests",
+    "security: path traversal, redaction, and provenance restriction tests",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["researchforge"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 85

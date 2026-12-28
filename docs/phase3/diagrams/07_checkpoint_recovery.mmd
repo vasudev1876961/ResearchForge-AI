@@ -1,0 +1,6 @@
+flowchart LR
+    Commit["Stage Commit"] --> Hash["SHA-256 of state_json"]
+    Hash --> DB[("workflow_checkpoints\n(SQLite v3.0.0)")]
+    Resume["Resume Request"] --> Verify{"Recomputed SHA-256\n== Stored Hash?"}
+    Verify -->|Match| Continue["Skip Completed Stages\nResume Remaining"]
+    Verify -->|Mismatch| Fail["Raise StorageError\n(Corruption Detected)"]

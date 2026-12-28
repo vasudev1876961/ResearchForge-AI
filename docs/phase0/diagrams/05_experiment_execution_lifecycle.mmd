@@ -1,0 +1,15 @@
+flowchart TD
+    Plan["Freeze Experiment Config & Seeds"] --> Static["Static Validation\nAST + Allowlist + Secret Scan"]
+    Static -->|Critical Issue| Block["Block Execution & Report"]
+    Static -->|Pass| Gate{"Human Approval\nRequired?"}
+    Gate -->|Denied| Cancel["Status: CANCELLED"]
+    Gate -->|Approved| Prep["Materialize Isolated Dir\nMinimal Env Vars (No Secrets)"]
+    Prep --> Run["Launch via ExecutionBackend\nNetwork OFF by Default"]
+    Run --> Mon["Monitor CPU/RAM/Disk/(GPU)\nEnforce Timeout & Caps"]
+    Mon -->|Breach| Kill["Kill Process Tree\nRESOURCE_LIMIT_EXCEEDED / TIMEOUT"]
+    Mon -->|Exit 0| Harvest["Harvest Metrics (Parquet)\nCompute Artifact SHA-256"]
+    Mon -->|Exit != 0| Fail["Preserve Logs & Traceback\nStatus: FAILED"]
+    Harvest --> Manifest["Emit repro_manifest.json"]
+    Kill --> Store["Persist Record (No Silent Delete)"]
+    Fail --> Store
+    Manifest --> Store

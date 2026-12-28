@@ -1,0 +1,12 @@
+flowchart TD
+    Req["Tool Invocation Request"] --> Lookup{"Registered & Enabled?"}
+    Lookup -->|No| Deny["ToolError + Audit Record"]
+    Lookup -->|Yes| Perm{"Permissions Granted?"}
+    Perm -->|No| Deny
+    Perm -->|Yes| Appr{"Requires Approval?"}
+    Appr -->|Yes| Grant{"Valid Unexpired Arg-Hash Grant?"}
+    Grant -->|No| Deny
+    Grant -->|Yes| Schema["Pydantic Input/Output Validation"]
+    Appr -->|No| Schema
+    Schema --> Run["Execute Explicit Handler"]
+    Run --> Log["Append ToolInvocationRecord"]

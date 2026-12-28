@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant SM as Workflow State Machine
+    participant TR as Tool Registry
+    participant LLM as LLMProvider (Mock/Ollama/Cloud)
+    participant AG as Focused Agent
+    participant HITL as Human Approval Gate
+    participant DB as SQLite Event/State Store
+
+    SM->>DB: Check budget & persist state
+    SM->>AG: Invoke with typed snapshot DTO
+    AG->>LLM: Structured prompt (budget-checked)
+    LLM-->>AG: Typed JSON draft
+    AG->>TR: Request scoped read-only tool
+    TR-->>AG: Validated tool result (or DENY)
+    AG-->>SM: Validated output DTO
+    alt Consequential action
+        SM->>HITL: Request explicit approval
+        HITL-->>SM: Approval / Denial (logged)
+    end
+    SM->>DB: Commit state transition & audit event

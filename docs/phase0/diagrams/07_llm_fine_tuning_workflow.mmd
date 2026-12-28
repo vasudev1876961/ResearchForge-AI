@@ -1,0 +1,10 @@
+flowchart TD
+    Curate["Curate Verified SFT Examples\n(Exclude Unverified LLM Outputs)"] --> Split["Train / Val / Test Split\nLeakage & License Check"]
+    Split --> BaseModel["Select Small Open-Weight Base Model\n(License + VRAM + Context Check)"]
+    BaseModel --> GPU["Provision Remote/External GPU\n(16-24 GB VRAM CUDA)"]
+    GPU --> PEFT["Run LoRA / QLoRA SFT\n(Track Seed, Config, Dataset Hash)"]
+    PEFT --> Eval["Evaluate vs. Base Model &\nDeterministic/Rule Baselines"]
+    Eval --> Reg["Save Adapter Weights (safetensors)\n+ Full Lineage Card in Registry"]
+    Reg --> Gate{"Beats Baseline &\nHuman Approved?"}
+    Gate -->|Yes| Deploy["Optional Quantized Inference\nBehind Feature Flag"]
+    Gate -->|No| Keep["Retain Base / Pretrained Provider"]

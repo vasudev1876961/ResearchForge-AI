@@ -1,0 +1,7 @@
+flowchart TD
+    Ext["External Untrusted Paper Text"] --> Fence["wrap_untrusted_evidence()\nEscapes Closing Tags + Redacts"]
+    Fence --> LLM["LLMProvider Call"]
+    LLM --> Schema["Pydantic Schema Validation"]
+    Schema --> EvCheck{"All evidence_ids\nin Valid Stored Set?"}
+    EvCheck -->|No| Reject["LLMProviderError\n(Fabricated Ref Blocked)"]
+    EvCheck -->|Yes| Accept["Typed Output w/ Epistemic Tag"]

@@ -1,0 +1,7 @@
+flowchart LR
+    Obj["Research Objective"] --> Int["Deterministic Objective Interpreter"]
+    Int --> PA["PaperAnalysisAgent\n(evidence IDs checked)"]
+    PA --> GH["GapHypothesisAgent\n(no novelty overclaim)"]
+    GH --> EP["ExperimentPlannerAgent\n(budget & seed aware)"]
+    EP --> Val["Deterministic Plan Validator"]
+    Val --> HITL["Human Approval Gate"]

@@ -1,0 +1,6 @@
+flowchart LR
+    Agent["Agent Runner"] --> Reg["ProviderRegistry\nPrivacy & Fallback Policy"]
+    Reg --> Budget["BudgetTracker\nTokens / Requests / Cost"]
+    Budget --> Mock["MockLLMProvider\n(is_mock=True)"]
+    Budget --> OAI["OpenAICompatibleProvider\n(httpx, disabled by default)"]
+    Budget --> Ollama["Ollama Adapter\n(optional local, disabled)"]

@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> EXPERIMENTAL
+    EXPERIMENTAL --> CANDIDATE: Passes Eval Smoke Test
+    CANDIDATE --> SHADOW_EVAL: Passes Baseline Gate
+    SHADOW_EVAL --> AWAITING_APPROVAL: Latency/Error/Drift OK
+    AWAITING_APPROVAL --> PRODUCTION: Human Signed Approval
+    AWAITING_APPROVAL --> ARCHIVED: Rejected
+    PRODUCTION --> ROLLED_BACK: Regression / Alert Triggered
+    ROLLED_BACK --> ARCHIVED
+    PRODUCTION --> ARCHIVED: Superseded by Newer Version

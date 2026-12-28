@@ -1,0 +1,22 @@
+requirement_id,phase1_status,implemented_in,verified_by,notes
+RF-CORE-001,IMPLEMENTED,src/researchforge/core/models.py,tests/unit/test_core.py,Core Pydantic v2 DTOs; future-phase DTOs contract-only
+RF-CORE-002,IMPLEMENTED,src/researchforge/core/config.py,tests/unit/test_core.py,TOML/env/override precedence + RF_* runtime dirs
+RF-CORE-003,IMPLEMENTED,src/researchforge/core/logging.py|events.py,tests/unit/test_core.py,Structured JSON logs + redacted audit writer + sync EventBus
+RF-CLI-001,PARTIAL_PHASE1,src/researchforge/cli/main.py,tests/integration/test_cli.py,init/status/verify-env/config/project/artifact implemented; run/literature/report deferred
+RF-NFR-001,PENDING_BENCHMARK,src/researchforge/cli/main.py,tests/integration/test_cli.py,Lightweight stdlib/SQLite; formal latency benchmark deferred
+RF-NFR-002,PARTIAL_PHASE1,src/researchforge/core/config.py,tests/unit/test_core.py,Budget caps configured; process ResourceMonitor is Phase 4
+RF-NFR-003,IMPLEMENTED_PHASE1,src/researchforge/security/,tests/security/test_security.py,Path guards redaction and untrusted exec blocked
+RF-NFR-004,IMPLEMENTED_PHASE1,src/researchforge/core/config.py,tests/integration/test_cli.py,Zero network calls in Phase 1 and offline tests
+RF-NFR-007,IN_VALIDATION,pyproject.toml|.github/workflows/ci.yml,tests/,Ruff mypy pytest and import-boundary test enforced locally
+RF-NFR-010,IMPLEMENTED_PHASE1,src/researchforge/storage/,tests/integration/test_storage.py,SQLite WAL/FK + streaming SHA-256 CAS verification
+RF-NFR-011,PARTIAL_PHASE1,LICENSE|docs/phase1/dependency_decisions.md,manual,Apache-2.0 selected; copyright holder placeholder pending confirmation
+RF-LIT-001,DEFERRED_P2,,,Planned for Phase 2
+RF-CIT-001,DEFERRED_P2,,,Planned for Phase 2
+RF-LLM-001,DEFERRED_P3,,,Planned for Phase 3
+RF-TOOL-001,DEFERRED_P3,,,Planned for Phase 3
+RF-AGT-001,FOUNDATION_ONLY,src/researchforge/core/workflow.py,tests/unit/test_core.py,Deterministic state machine implemented; agent runner is Phase 3
+RF-AGT-003,FOUNDATION_ONLY,src/researchforge/core/models.py|storage/database.py,tests/integration/test_storage.py,Approval contracts and persistence implemented; workflow gate hook is Phase 3
+RF-CODE-001,DEFERRED_P4,,,Planned for Phase 4
+RF-CODE-002,DEFERRED_P4,,,Planned for Phase 4
+RF-EXEC-001,DEFERRED_P4,,,Planned for Phase 4 (untrusted exec disabled in Phase 1)
+RF-DATA-001,FOUNDATION_ONLY,src/researchforge/core/provenance.py,tests/unit/test_core.py|tests/security/test_security.py,Provenance & eligibility policy implemented; dataset pipeline is Phase 9

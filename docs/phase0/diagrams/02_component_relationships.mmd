@@ -1,0 +1,30 @@
+flowchart LR
+    Core["core\nDTOs/Protocols/Events"]
+    Sec["security\nPermissions/Redaction/Audit"]
+    Store["storage\nSQLite/Parquet/CAS"]
+    LLM["llm_providers\nMock/Ollama/Cloud"]
+    Tools["tool_registry\nSchemas/Scopes"]
+    Lit["research_intelligence\nOpenAlex/arXiv"]
+    Cit["citation_engine\nCrossref/Status"]
+    Eval["evaluation\nSciPy/Statsmodels"]
+    Ver["verification\nClaim Checks"]
+    Exec["execution\nSubprocess/Docker/Remote"]
+    Exp["experiment_manager\nRuns/Metrics"]
+    Rep["reporting\nTemplates/Plots"]
+    Repro["reproducibility\nManifest/SHA-256"]
+
+    Sec --> Core
+    Store --> Core
+    LLM --> Core
+    Tools --> Sec
+    Lit --> Core
+    Cit --> Lit
+    Eval --> Exp
+    Ver --> Cit
+    Ver --> Eval
+    Exec --> Sec
+    Exp --> Store
+    Rep --> Ver
+    Rep --> Exp
+    Repro --> Exp
+    Repro --> Store
