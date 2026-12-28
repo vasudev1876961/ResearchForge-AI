@@ -1,0 +1,7 @@
+flowchart LR
+    DS["Dataset Registry\n(breast_cancer / wine / digits / iris)"] --> Mat["Matrix Expansion\n3 x 3 x 3 = 27 Runs"]
+    ALG["Scientific Model Registry\n(logreg / rf / svm / dt / dummy)"] --> Mat
+    Mat --> Appr{"Explicit Group\nApproval Gate"}
+    Appr -->|Approved| Seq["Sequential Sandbox Runner\n(max_concurrency=1)"]
+    Seq --> Ver["Independent Pure-Python\nMetric Recomputation"]
+    Ver --> Agg["Multi-Seed Aggregation\n(Preserves Failed Runs)"]

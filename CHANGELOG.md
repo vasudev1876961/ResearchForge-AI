@@ -2,6 +2,30 @@
 
 All notable changes to ResearchForge AI are documented in this file.
 
+## [0.1.0] — Phase 5 (2026-12-28)
+
+### Added
+- Scientific experiment management subsystem (`src/researchforge/experiments/`): built-in dataset registry (`breast_cancer`, `wine`, `digits`, `iris`), scientific algorithm registry (`logistic_regression`, `random_forest`, `svm`, `decision_tree`, `dummy`), hyperparameter validation, canonical SHA-256 config hashing, 3x3x3 deterministic matrix expansion, `ExperimentStatus` lifecycle, trusted deterministic `scikit-learn` template, pure-Python independent metric recomputation, multi-seed aggregation preserving failed runs, and non-destructive SQLite `4.0.0 → 5.0.0` migration.
+- CLI extensions: `dataset {list,inspect}`, `model {list,inspect,validate-config}`, `benchmark {list,prepare,inspect}`.
+- Benchmark execution proposal (`docs/phase5/benchmark_execution_proposal.md`) prepared and awaiting explicit approval.
+
+## [0.1.0] — Phase 4.1 (2026-12-28)
+
+### Added
+- Installed official Docker Engine CE `29.10.2` (`containerd v2.4.3`, `runc 1.5.3`, cgroups v2, seccomp) in WSL2 `Ubuntu 24.04.1 LTS`.
+- Pinned `docker/Dockerfile.sandbox` to `python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76` and built `researchforge-sandbox:phase4.1` (`652,481,375` B, `USER 65534:65534`, single-thread BLAS).
+- Added `src/researchforge/execution/wsl.py` (`WslDockerRunner`, `windows_path_to_wsl`, `truncate_utf8_bytes`) and `src/researchforge/execution/readiness.py` (`ExecutionReadinessRecord`).
+- Verified real container isolation, deterministic NumPy math, and 2-run bitwise-reproducible `scikit-learn` breast cancer experiment (`accuracy=0.982456`, `roc_auc=0.99537`).
+
+## [0.1.0] — Phase 4 (2026-12-28)
+
+### Added
+- Structured code generation, review, AST static validation, dependency allowlist, and bounded revision workflow (`src/researchforge/codegen/`).
+- Execution backend abstraction, non-executing `MockExecutionBackend`, hardened `DockerExecutionBackend` argv builder (fails closed while Docker is absent), strict `ExecutionStatus` lifecycle, hash-bound `verify_execution_approval()`, `ExecutionManifest`, and non-destructive SQLite `3.0.0 → 4.0.0` migration (`src/researchforge/execution/`).
+- Proposed `docker/Dockerfile.sandbox` (not built/pulled) and `docs/phase4/sandbox_installation_proposal.md` (awaiting approval).
+- CLI extensions: `sandbox {status,capabilities}`, `code validate`, `execution status`.
+- ADR-014 recorded (Docker Engine in WSL2 Ubuntu preferred over Docker Desktop).
+
 ## [0.1.0] — Phase 3 (2026-12-28)
 
 ### Added

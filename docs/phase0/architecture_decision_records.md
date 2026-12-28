@@ -78,3 +78,9 @@
 - **Context:** Phase 3 requires bounded multi-agent research planning, checkpointing, hash-bound human approvals, and strict zero-bloat local execution on a `3.31 GB` free RAM laptop.
 - **Decision:** Implement a lightweight custom deterministic `ResearchOrchestrator` directly atop the existing Phase 1 `WorkflowState` and SQLite v3.0.0 checkpoint store instead of adding LangGraph.
 - **Consequences:** Zero extra dependencies, zero incompatible second state machine, trivial deterministic offline testing, exact SHA-256 checkpoint tamper detection, and simple future replacement/wrapping if branching graph orchestration becomes necessary.
+
+## ADR-014: Docker Engine in WSL2 Over Docker Desktop (Pending Approval)
+- **Status:** Proposed (Phase 4)
+- **Context:** Host is Windows 11 Home with `3.82 GB` free RAM, WSL2 Ubuntu stopped/installed, and neither Docker nor Podman installed.
+- **Decision:** Target hardened **Docker Engine inside WSL2 Ubuntu** (not Docker Desktop) with `--read-only`, `--cap-drop=ALL`, `--security-opt=no-new-privileges`, `--user=65534:65534`, `--network=none`, `--ipc=none`, `--pids-limit`, `--memory`/`--cpus`, and `noexec` tmpfs. Keep **real execution disabled** (`EXECUTION DISABLED - INFRASTRUCTURE PENDING`) until explicitly approved, installed, and smoke-tested.
+- **Consequences:** Zero host-native fallback for untrusted generated code; full offline development continues via `MockExecutionBackend` and `DockerExecutionBackend.build_run_command()`.

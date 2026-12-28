@@ -1,0 +1,12 @@
+flowchart TB
+    subgraph Host["Trusted Host Process"]
+        Val["AST + Dependency Policy"]
+        Gate["verify_execution_approval()\nReplay & Hash Binding"]
+        CLI["researchforge CLI"]
+    end
+    subgraph Container["Proposed Hardened Container (NOT ACTIVE)"]
+        Root["--read-only rootfs | --cap-drop=ALL\n--security-opt=no-new-privileges"]
+        User["USER 65534:65534 | --network=none | --ipc=none"]
+        Mounts["/workspace:ro | /input:ro | /output:rw | /tmp noexec tmpfs"]
+    end
+    Host --> Gate --> Container

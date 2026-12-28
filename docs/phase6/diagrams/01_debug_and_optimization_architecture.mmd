@@ -1,0 +1,20 @@
+flowchart LR
+    subgraph Debugging["Bounded Failure Diagnosis & Repair (v6.0.0)"]
+        F["FailureRecord + Redacted Evidence"] --> S["Normalized FailureSignature"]
+        S --> D["Deterministic Diagnosis Engine"]
+        D -->|"Security/Policy"| X["STOP (Fail Closed)"]
+        D -->|"Abstain"| U["UNKNOWN / INSUFFICIENT_EVIDENCE"]
+        D -->|"Permitted"| A["DebugRepairAgent (Proposal Only)"]
+        A --> V["Validate: Hash, Path, AST, Allowlist, Diff"]
+        V --> AP["Renewed Approval Gate"]
+        AP --> EX["ExperimentRunner (Hardened Docker Sandbox)"]
+        EX --> OV["Verify Outcome (Exit + Metrics + Intent)"]
+    end
+
+    subgraph Optimization["Leakage-Safe Optimization (v6.0.0)"]
+        SP["Frozen SearchSpace"] --> ST["Strategy: Random / Grid (Optuna deferred)"]
+        ST --> OA["OptimizationApproval (Bounded Budget)"]
+        OA --> Q["OptimizationStore (SQLite v6.0.0)"]
+        Q --> SEL["Best-Trial Selection (Validation Only + Tie-Break)"]
+        SEL --> PA["Post-hoc Pareto Front Analysis"]
+    end

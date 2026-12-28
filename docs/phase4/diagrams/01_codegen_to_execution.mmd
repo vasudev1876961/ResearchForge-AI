@@ -1,0 +1,12 @@
+flowchart LR
+    Plan["Approved Experiment Plan"] --> Draft["CodeDraftAgent\n(Structured GeneratedProject)"]
+    Draft --> AST["Deterministic AST +\nDependency Allowlist"]
+    AST -->|Blocking| Rev["Bounded Revision\n(<= 2 attempts)"]
+    Rev --> Draft
+    AST -->|Pass| Review["CodeReviewAgent\n(Advisory Only)"]
+    Review --> Prep["ExecutionRequest +\nAll Parameter Hashes"]
+    Prep --> Appr{"Hash-Bound Real\nExecutionApprovalDecision?"}
+    Appr -->|Denied / Stale / Mock| Block["BLOCKED (Fail Closed)"]
+    Appr -->|Valid| Backend{"ExecutionBackend"}
+    Backend --> Mock["MockExecutionBackend\n(Simulated Only)"]
+    Backend --> Docker["DockerExecutionBackend\n(DISABLED Pending Setup)"]

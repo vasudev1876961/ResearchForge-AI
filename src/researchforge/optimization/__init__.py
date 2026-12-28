@@ -1,0 +1,83 @@
+"""Phase 6 leakage-safe hyperparameter optimization, spaces, strategies & storage."""
+
+from researchforge.optimization.analysis import (
+    compute_pareto_front,
+    create_optimization_approval,
+    select_best_trial,
+    verify_optimization_approval,
+)
+from researchforge.optimization.contracts import (
+    OptimizationApproval,
+    OptimizationConstraint,
+    OptimizationDirection,
+    OptimizationObjective,
+    OptimizationResult,
+    OptimizationStudy,
+    OptimizationTrial,
+    ParameterDistribution,
+    ParetoPoint,
+    RouterTrainingRecord,
+    SearchParameter,
+    SearchSpace,
+    StudyStatus,
+    TrialBudget,
+    TrialStatus,
+)
+from researchforge.optimization.spaces import (
+    APPROVED_SEARCH_SPACES,
+    LOGISTIC_REGRESSION_SPACE,
+    RANDOM_FOREST_SPACE,
+    SVM_SPACE,
+    get_search_space,
+    validate_params_in_space,
+)
+from researchforge.optimization.storage import (
+    OPTIMIZATION_SCHEMA_VERSION,
+    OptimizationStore,
+    prepare_optimization_study,
+)
+from researchforge.optimization.strategies import (
+    AVAILABLE_STRATEGIES,
+    MAX_GRID_COMBINATIONS,
+    GridSearchStrategy,
+    OptimizationStrategy,
+    RandomSearchStrategy,
+    get_strategy,
+)
+
+__all__ = [
+    "APPROVED_SEARCH_SPACES",
+    "AVAILABLE_STRATEGIES",
+    "LOGISTIC_REGRESSION_SPACE",
+    "MAX_GRID_COMBINATIONS",
+    "OPTIMIZATION_SCHEMA_VERSION",
+    "RANDOM_FOREST_SPACE",
+    "SVM_SPACE",
+    "GridSearchStrategy",
+    "OptimizationApproval",
+    "OptimizationConstraint",
+    "OptimizationDirection",
+    "OptimizationObjective",
+    "OptimizationResult",
+    "OptimizationStore",
+    "OptimizationStrategy",
+    "OptimizationStudy",
+    "OptimizationTrial",
+    "ParameterDistribution",
+    "ParetoPoint",
+    "RandomSearchStrategy",
+    "RouterTrainingRecord",
+    "SearchParameter",
+    "SearchSpace",
+    "StudyStatus",
+    "TrialBudget",
+    "TrialStatus",
+    "compute_pareto_front",
+    "create_optimization_approval",
+    "get_search_space",
+    "get_strategy",
+    "prepare_optimization_study",
+    "select_best_trial",
+    "validate_params_in_space",
+    "verify_optimization_approval",
+]

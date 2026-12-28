@@ -15,10 +15,35 @@ from rich.console import Console
 from rich.table import Table
 
 from researchforge import __version__
+from researchforge.codegen import GeneratedProject, validate_generated_project
 from researchforge.core.config import AppConfig, load_config
 from researchforge.core.errors import ResearchForgeError
 from researchforge.core.logging import AuditLogWriter, configure_logging
 from researchforge.core.models import AuditEvent, ResearchProject
+from researchforge.debugging import (
+    DebuggingStore,
+    diagnose_failure,
+    evaluate_diagnosis_benchmark,
+)
+from researchforge.execution import DockerExecutionBackend, ExecutionStore, MockExecutionBackend
+from researchforge.experiments import (
+    BUILTIN_DATASETS,
+    MVP_BENCHMARK_DATASETS,
+    MVP_BENCHMARK_MODELS,
+    MVP_BENCHMARK_SEEDS,
+    SCIENTIFIC_ALGORITHMS,
+    ExperimentRunner,
+    ExperimentStatus,
+    ExperimentStore,
+    SequentialScheduler,
+    aggregate_experiment_runs,
+    create_group_approval,
+    expand_experiment_matrix,
+    get_algorithm,
+    get_dataset,
+    template_sha256,
+    validate_model_config,
+)
 from researchforge.literature.acquisition import download_open_access_pdf, ingest_local_pdf
 from researchforge.literature.chunking import chunk_sections
 from researchforge.literature.citations import export_citations, resolve_citation
@@ -44,6 +69,15 @@ from researchforge.llm import (
     ProviderRegistry,
     build_ollama_provider,
 )
+from researchforge.optimization import (
+    APPROVED_SEARCH_SPACES,
+    AVAILABLE_STRATEGIES,
+    OptimizationStore,
+    StudyStatus,
+    create_optimization_approval,
+    prepare_optimization_study,
+    select_best_trial,
+)
 from researchforge.orchestration import OrchestrationStore, ResearchOrchestrator
 from researchforge.storage.artifacts import ContentAddressedStore
 from researchforge.storage.database import MetadataDatabase
@@ -64,6 +98,17 @@ graph_app = typer.Typer(help="Build, inspect, and export the scientific knowledg
 llm_app = typer.Typer(help="Inspect and test configured LLM providers (offline/mock default).")
 tool_app = typer.Typer(help="Inspect registered tools and permissions.")
 research_app = typer.Typer(help="Create, inspect, approve, and export research workflows.")
+sandbox_app = typer.Typer(help="Inspect sandbox backend availability and isolation status.")
+code_app = typer.Typer(help="Validate and inspect structured generated Python projects.")
+execution_app = typer.Typer(help="Inspect execution runs and readiness status.")
+dataset_app = typer.Typer(help="Inspect built-in scientific datasets.")
+model_app = typer.Typer(help="Inspect scientific experiment algorithms (not LLMs).")
+benchmark_app = typer.Typer(help="Prepare, approve, run, and inspect MVP benchmark groups.")
+experiment_app = typer.Typer(help="Inspect individual experiment runs, metrics, and history.")
+debug_app = typer.Typer(help="Diagnose failures and inspect synthetic diagnosis benchmarks.")
+optimize_app = typer.Typer(
+    help="Prepare, approve, inspect, and manage hyperparameter optimization studies."
+)
 
 app.add_typer(config_app, name="config")
 app.add_typer(project_app, name="project")
@@ -75,6 +120,15 @@ app.add_typer(graph_app, name="graph")
 app.add_typer(llm_app, name="llm")
 app.add_typer(tool_app, name="tool")
 app.add_typer(research_app, name="research")
+app.add_typer(sandbox_app, name="sandbox")
+app.add_typer(code_app, name="code")
+app.add_typer(execution_app, name="execution")
+app.add_typer(dataset_app, name="dataset")
+app.add_typer(model_app, name="model")
+app.add_typer(benchmark_app, name="benchmark")
+app.add_typer(experiment_app, name="experiment")
+app.add_typer(debug_app, name="debug")
+app.add_typer(optimize_app, name="optimize")
 
 console = Console()
 
@@ -756,8 +810,6 @@ def citation_resolve(
         lit.close()
     if json_output:
         _emit_json(res.model_dump(mode="json"))
-    else:
-        console.print(f"{res.status}: {res.note}")
 
 
 @citation_app.command("export")
@@ -1167,3 +1219,634 @@ def research_export(
     finally:
         store.close()
     console.print(f"[green]Exported workflow[/green] -> {output}")
+
+
+# --- Phase 4: Sandbox, Code Validation & Execution Inspection Commands ---
+
+
+@sandbox_app.command("status")
+def sandbox_status(json_output: bool = typer.Option(True, "--json/--text")) -> None:
+    """Report real Docker and mock backend availability (never installs software)."""
+    items = [
+        DockerExecutionBackend().health().model_dump(mode="json"),
+        MockExecutionBackend().health().model_dump(mode="json"),
+    ]
+    if json_output:
+        _emit_json(items)
+    else:
+        for it in items:
+            console.print(
+                f"{it['backend_name']}: available={it['available']} "
+                f"enabled={it['execution_enabled']} — {it['detail']}"
+            )
+
+
+@sandbox_app.command("capabilities")
+def sandbox_capabilities(json_output: bool = typer.Option(True, "--json/--text")) -> None:
+    """Show declared isolation capabilities for each execution backend."""
+    items = [
+        DockerExecutionBackend().capabilities().model_dump(mode="json"),
+        MockExecutionBackend().capabilities().model_dump(mode="json"),
+    ]
+    _emit_json(items) if json_output else console.print(items)
+
+
+@code_app.command("validate")
+def code_validate(
+    project_json: Path = typer.Argument(..., help="Path to GeneratedProject JSON file."),
+    json_output: bool = typer.Option(True, "--json/--text"),
+) -> None:
+    """Statically validate a structured GeneratedProject JSON without executing code."""
+    try:
+        proj = GeneratedProject.model_validate_json(project_json.read_text(encoding="utf-8"))
+        res = validate_generated_project(proj)
+    except (OSError, ValueError, ResearchForgeError) as exc:
+        console.print(f"[red]Validation error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    if json_output:
+        _emit_json(res.model_dump(mode="json"))
+    if res.has_blocking_findings:
+        raise typer.Exit(1)
+
+
+@execution_app.command("status")
+def execution_status_cmd(
+    execution_id: str = typer.Argument(...),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Inspect a persisted execution run record."""
+    cfg = _load_runtime(config_file)
+    store = ExecutionStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        res = store.get_execution_result(execution_id)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    _emit_json(res.model_dump(mode="json"))
+
+
+# --- Phase 5: Dataset, Scientific Algorithm & Benchmark Commands ---
+
+
+@dataset_app.command("list")
+def dataset_list(json_output: bool = typer.Option(True, "--json/--text")) -> None:
+    items = [d.model_dump(mode="json") for d in BUILTIN_DATASETS.values()]
+    _emit_json(items) if json_output else console.print(items)
+
+
+@dataset_app.command("inspect")
+def dataset_inspect(dataset_id: str = typer.Argument(...)) -> None:
+    try:
+        ds = get_dataset(dataset_id)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    _emit_json(ds.model_dump(mode="json"))
+
+
+@model_app.command("list")
+def model_list(json_output: bool = typer.Option(True, "--json/--text")) -> None:
+    items = [m.model_dump(mode="json") for m in SCIENTIFIC_ALGORITHMS.values()]
+    _emit_json(items) if json_output else console.print(items)
+
+
+@model_app.command("inspect")
+def model_inspect(model_id: str = typer.Argument(...)) -> None:
+    try:
+        spec = get_algorithm(model_id)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    _emit_json(spec.model_dump(mode="json"))
+
+
+@model_app.command("validate-config")
+def model_validate_config_cmd(
+    model_id: str = typer.Argument(...),
+    params_json: str = typer.Option("{}", "--params"),
+) -> None:
+    try:
+        params = json.loads(params_json)
+        errors = validate_model_config(model_id, params)
+    except (ValueError, ResearchForgeError) as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    _emit_json({"model_id": model_id, "valid": len(errors) == 0, "errors": errors})
+    if errors:
+        raise typer.Exit(1)
+
+
+@benchmark_app.command("list")
+def benchmark_list(config_file: Path | None = typer.Option(None, "--config")) -> None:
+    cfg = _load_runtime(config_file)
+    store = ExperimentStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        groups = [g.model_dump(mode="json") for g in store.list_groups()]
+    finally:
+        store.close()
+    _emit_json(groups)
+
+
+@benchmark_app.command("prepare")
+def benchmark_prepare(
+    name: str = typer.Option("mvp-tabular-3x3x3", "--name"),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Prepare the 27-run MVP matrix (does NOT execute without separate approval)."""
+    cfg = _load_runtime(config_file)
+    group, runs = expand_experiment_matrix(
+        name=name,
+        datasets=MVP_BENCHMARK_DATASETS,
+        models=MVP_BENCHMARK_MODELS,
+        seeds=MVP_BENCHMARK_SEEDS,
+        objective=(
+            "Compare Logistic Regression, Random Forest, and SVM across three built-in "
+            "classification datasets over three deterministic seeds."
+        ),
+    )
+    store = ExperimentStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        store.save_group(group, runs)
+    finally:
+        store.close()
+    _emit_json(
+        {
+            "group": group.model_dump(mode="json"),
+            "template_sha256": template_sha256(),
+            "note": "PREPARED ONLY - explicit approval required before execution.",
+        }
+    )
+
+
+@benchmark_app.command("inspect")
+def benchmark_inspect(
+    group_id: str = typer.Argument(...),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    cfg = _load_runtime(config_file)
+    store = ExperimentStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        group = store.get_group(group_id)
+        runs = store.list_group_runs(group_id)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    _emit_json(
+        {
+            "group": group.model_dump(mode="json"),
+            "run_count": len(runs),
+            "runs": [
+                {
+                    "run_id": r.run_id,
+                    "dataset": r.config.dataset_id,
+                    "model": r.config.model_id,
+                    "seed": r.config.seed,
+                    "status": str(r.status),
+                    "config_sha256": r.config_sha256,
+                }
+                for r in runs
+            ],
+        }
+    )
+
+
+@benchmark_app.command("approve")
+def benchmark_approve(
+    group_id: str = typer.Argument(...),
+    approved_by: str = typer.Option(..., "--approved-by", help="Reviewer identity."),
+    note: str = typer.Option("", "--note"),
+    ttl_hours: int = typer.Option(24, "--ttl-hours"),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Create a hash-bound execution approval for an immutable benchmark group."""
+    cfg = _load_runtime(config_file)
+    store = ExperimentStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        group = store.get_group(group_id)
+        runs = store.list_group_runs(group_id)
+        approval = create_group_approval(
+            group, runs, approved_by=approved_by, note=note, ttl_hours=ttl_hours
+        )
+        store.save_group_approval(approval)
+        updated = group.model_copy(
+            update={
+                "approval_granted": True,
+                "approved_by": approved_by,
+                "status": ExperimentStatus.APPROVED,
+            }
+        )
+        store.update_group(updated)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    _emit_json(approval.model_dump(mode="json"))
+
+
+@benchmark_app.command("run")
+def benchmark_run(
+    group_id: str = typer.Argument(...),
+    run_tag: str = typer.Option("benchmark", "--tag"),
+    limit: int | None = typer.Option(None, "--limit"),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Execute eligible pending runs sequentially inside the hardened Docker sandbox."""
+    cfg = _load_runtime(config_file)
+    store = ExperimentStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        approval = store.get_group_approval(group_id)
+        runner = ExperimentRunner(store=store)
+        scheduler = SequentialScheduler(store=store, runner=runner)
+        result = scheduler.run_group(
+            group_id=group_id, approval=approval, run_tag=run_tag, limit=limit
+        )
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    _emit_json(
+        {
+            "group_id": result.group_id,
+            "group_status": str(result.group_status),
+            "executed_count": result.executed_count,
+            "completed_count": result.completed_count,
+            "failed_count": result.failed_count,
+            "skipped_count": result.skipped_count,
+        }
+    )
+
+
+@benchmark_app.command("status")
+def benchmark_status(
+    group_id: str = typer.Argument(...),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Show run counts by status for a benchmark group."""
+    cfg = _load_runtime(config_file)
+    store = ExperimentStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        group = store.get_group(group_id)
+        runs = store.list_group_runs(group_id)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    counts: dict[str, int] = {}
+    for r in runs:
+        counts[str(r.status)] = counts.get(str(r.status), 0) + 1
+    _emit_json(
+        {
+            "group_id": group.group_id,
+            "group_status": str(group.status),
+            "approval_granted": group.approval_granted,
+            "total_runs": len(runs),
+            "status_counts": counts,
+        }
+    )
+
+
+@benchmark_app.command("report")
+def benchmark_report(
+    group_id: str = typer.Argument(...),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Emit multi-seed aggregate metrics preserving failed runs."""
+    cfg = _load_runtime(config_file)
+    store = ExperimentStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        runs = store.list_group_runs(group_id)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    summaries = [s.model_dump(mode="json") for s in aggregate_experiment_runs(runs)]
+    _emit_json({"group_id": group_id, "aggregates": summaries})
+
+
+@experiment_app.command("inspect")
+def experiment_inspect(
+    run_id: str = typer.Argument(...),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Inspect a persisted experiment run record and its transition history."""
+    cfg = _load_runtime(config_file)
+    store = ExperimentStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        run = store.get_run(run_id)
+        transitions = store.list_transitions(run_id)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    _emit_json({"run": run.model_dump(mode="json"), "transitions": transitions})
+
+
+@experiment_app.command("metrics")
+def experiment_metrics(
+    run_id: str = typer.Argument(...),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Display reported and independently verified metrics for a run."""
+    cfg = _load_runtime(config_file)
+    store = ExperimentStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        run = store.get_run(run_id)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    _emit_json(
+        {
+            "run_id": run.run_id,
+            "status": str(run.status),
+            "metrics_verified": run.metrics_verified,
+            "metrics": run.metrics,
+            "recomputed": run.recomputed_metrics,
+        }
+    )
+
+
+# --- Phase 6: Failure Diagnosis & Optimization CLI Commands ---
+
+
+@debug_app.command("fixtures")
+def debug_fixtures() -> None:
+    """Evaluate deterministic rule diagnosis on 12 synthetic labeled failure fixtures."""
+    _emit_json(evaluate_diagnosis_benchmark())
+
+
+@debug_app.command("list")
+def debug_list(config_file: Path | None = typer.Option(None, "--config")) -> None:
+    """List persisted failure records."""
+    cfg = _load_runtime(config_file)
+    store = DebuggingStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        items = [f.model_dump(mode="json") for f in store.list_failures()]
+    finally:
+        store.close()
+    _emit_json(items)
+
+
+@debug_app.command("inspect")
+def debug_inspect(
+    failure_id: str = typer.Argument(...),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Inspect a persisted failure record and its redacted evidence."""
+    cfg = _load_runtime(config_file)
+    store = DebuggingStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        rec = store.get_failure(failure_id)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    _emit_json(rec.model_dump(mode="json"))
+
+
+@debug_app.command("diagnose")
+def debug_diagnose(
+    failure_id: str = typer.Argument(...),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Run deterministic rule-based diagnosis and persist the result."""
+    cfg = _load_runtime(config_file)
+    store = DebuggingStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        rec = store.get_failure(failure_id)
+        diag = diagnose_failure(rec)
+        store.save_diagnosis(diag)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    _emit_json(diag.model_dump(mode="json"))
+
+
+@debug_app.command("training-records")
+def debug_training_records(config_file: Path | None = typer.Option(None, "--config")) -> None:
+    """List provenance-tagged debugger training records."""
+    cfg = _load_runtime(config_file)
+    store = DebuggingStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        items = [r.model_dump(mode="json") for r in store.list_training_records()]
+    finally:
+        store.close()
+    _emit_json(items)
+
+
+@optimize_app.command("strategies")
+def optimize_strategies() -> None:
+    """List implemented optimization strategies and deferred Optuna status."""
+    _emit_json(
+        {
+            "available": sorted(AVAILABLE_STRATEGIES),
+            "deferred": [
+                {
+                    "name": "optuna_tpe",
+                    "status": "DEFERRED_PENDING_DEPENDENCY_APPROVAL",
+                    "reason": "Optuna is not installed without explicit user approval.",
+                }
+            ],
+        }
+    )
+
+
+@optimize_app.command("spaces")
+def optimize_spaces() -> None:
+    """Show frozen approved hyperparameter search spaces."""
+    _emit_json({k: v.model_dump(mode="json") for k, v in APPROVED_SEARCH_SPACES.items()})
+
+
+@optimize_app.command("prepare")
+def optimize_prepare(
+    name: str = typer.Option("phase6-pilot-bc-lr", "--name"),
+    dataset_id: str = typer.Option("breast_cancer", "--dataset"),
+    model_id: str = typer.Option("logistic_regression", "--model"),
+    strategy: str = typer.Option("random_search", "--strategy"),
+    max_trials: int = typer.Option(5, "--trials"),
+    study_seed: int = typer.Option(42, "--seed"),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Deterministically prepare a study & trial queue (does NOT execute)."""
+    cfg = _load_runtime(config_file)
+    try:
+        study, trials = prepare_optimization_study(
+            name=name,
+            dataset_id=dataset_id,
+            model_id=model_id,
+            strategy_name=strategy,
+            max_trials=max_trials,
+            study_seed=study_seed,
+        )
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    store = OptimizationStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        store.save_study(study, trials)
+    finally:
+        store.close()
+    _emit_json(
+        {
+            "study": study.model_dump(mode="json"),
+            "trial_count": len(trials),
+            "note": "PREPARED ONLY - explicit approval required before execution.",
+        }
+    )
+
+
+@optimize_app.command("inspect")
+def optimize_inspect(
+    study_id: str = typer.Argument(...),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Inspect a persisted optimization study and its trials."""
+    cfg = _load_runtime(config_file)
+    store = OptimizationStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        study = store.get_study(study_id)
+        trials = store.list_trials(study_id)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    _emit_json(
+        {
+            "study": study.model_dump(mode="json"),
+            "trials": [t.model_dump(mode="json") for t in trials],
+        }
+    )
+
+
+@optimize_app.command("approve")
+def optimize_approve(
+    study_id: str = typer.Argument(...),
+    approved_by: str = typer.Option(..., "--approved-by"),
+    ttl_hours: int = typer.Option(24, "--ttl-hours"),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Create bounded dynamic-trial approval for a study (does NOT execute)."""
+    cfg = _load_runtime(config_file)
+    store = OptimizationStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        study = store.get_study(study_id)
+        approval = create_optimization_approval(study, approved_by=approved_by, ttl_hours=ttl_hours)
+        store.save_approval(approval)
+        store.update_study(
+            study.model_copy(
+                update={
+                    "approval_granted": True,
+                    "approved_by": approved_by,
+                    "status": StudyStatus.APPROVED,
+                }
+            )
+        )
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    _emit_json(approval.model_dump(mode="json"))
+
+
+@optimize_app.command("status")
+def optimize_status(
+    study_id: str = typer.Argument(...),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Show status and trial counts for an optimization study."""
+    cfg = _load_runtime(config_file)
+    store = OptimizationStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        study = store.get_study(study_id)
+        trials = store.list_trials(study_id)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    counts: dict[str, int] = {}
+    for t in trials:
+        counts[str(t.status)] = counts.get(str(t.status), 0) + 1
+    _emit_json(
+        {
+            "study_id": study.study_id,
+            "status": str(study.status),
+            "approval_granted": study.approval_granted,
+            "trial_counts": counts,
+        }
+    )
+
+
+@optimize_app.command("best")
+def optimize_best(
+    study_id: str = typer.Argument(...),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Select the best eligible feasible trial using validation metrics only."""
+    cfg = _load_runtime(config_file)
+    store = OptimizationStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        study = store.get_study(study_id)
+        trials = store.list_trials(study_id)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    res = select_best_trial(study_id, trials, study.objective)
+    _emit_json(res.model_dump(mode="json"))
+
+
+@optimize_app.command("cancel")
+def optimize_cancel(
+    study_id: str = typer.Argument(...),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Mark an optimization study cancelled."""
+    cfg = _load_runtime(config_file)
+    store = OptimizationStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        study = store.get_study(study_id)
+        updated = study.model_copy(update={"status": StudyStatus.CANCELLED})
+        store.update_study(updated)
+    except ResearchForgeError as exc:
+        console.print(f"[red]Error:[/red] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        store.close()
+    _emit_json({"study_id": study_id, "status": str(updated.status)})

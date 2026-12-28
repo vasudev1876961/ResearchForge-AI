@@ -1,0 +1,26 @@
+# ResearchForge AI — Hardened CPU-Only Scientific Sandbox Image (Phase 4.1)
+# Base image pinned to exact verified SHA-256 digest.
+FROM python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    NUMEXPR_NUM_THREADS=1
+
+RUN mkdir -p /workspace /input /output \
+    && chown 65534:65534 /output
+
+# Approved CPU-only scientific dependencies (NO PyTorch/TensorFlow/CUDA/transformers)
+RUN pip install --no-cache-dir \
+    "numpy==2.2.3" \
+    "scipy==1.15.2" \
+    "scikit-learn==1.6.1" \
+    "pandas==2.2.3" \
+    "joblib==1.4.2"
+
+USER 65534:65534
+WORKDIR /workspace
+CMD ["python", "--version"]

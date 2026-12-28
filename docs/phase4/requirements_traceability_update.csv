@@ -1,0 +1,6 @@
+requirement_id,phase4_status,implemented_in,verified_by,notes
+RF-CODE-001,IMPLEMENTED_OFFLINE,src/researchforge/codegen/,tests/unit/test_phase4_codegen.py,Structured GeneratedProject CodeDraftAgent CodeReviewAgent bounded revision
+RF-CODE-002,IMPLEMENTED,src/researchforge/codegen/static_analysis.py|dependencies.py,tests/unit/test_phase4_codegen.py,AST validator + allowlist (never executes generated code)
+RF-EXEC-001,BACKEND_ONLY_DISABLED,src/researchforge/execution/backends.py,tests/integration/test_phase4_execution.py,Mock + hardened Docker argv builder; real exec disabled pending Docker install
+RF-AGT-003,EXTENDED_PHASE4,src/researchforge/execution/lifecycle.py,tests/integration/test_phase4_execution.py,Hash-bound execution approval with replay/expiry/tamper rejection
+RF-NFR-007,PASS_LOCAL,pyproject.toml|.github/workflows/ci.yml,tests/,81 passed 1 skipped 85.95% coverage ruff/format/mypy exit 0
