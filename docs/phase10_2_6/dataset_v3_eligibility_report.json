@@ -1,0 +1,24 @@
+{
+  "task_a_binary_supported_vs_contradicted": {
+    "eligible_train_records": 564,
+    "train_label_counts": {
+      "CONTRADICTED": 194,
+      "SUPPORTED": 370
+    },
+    "eligible_dev_records": 209,
+    "dev_label_counts": {
+      "CONTRADICTED": 71,
+      "SUPPORTED": 138
+    },
+    "empty_evidence_count": 0,
+    "weak_negatives_included": 0,
+    "ready_for_manual_training": true
+  },
+  "task_b_three_class_verification": {
+    "gold_plus_human_reviewed_train": 565,
+    "unreviewed_weak_negatives": 304,
+    "human_reviewed_insufficient_evidence": 0,
+    "ready_for_gold_3class_training": false,
+    "blocker": "Human review of INSUFFICIENT_EVIDENCE weak negatives not yet completed."
+  }
+}

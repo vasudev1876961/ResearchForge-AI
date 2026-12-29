@@ -49,7 +49,9 @@
 <div class="toolbar">
   <select id="flt" onchange="loadQueue()"><option value="all">All</option><option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option><option value="flagged">Ambiguous</option><option value="expert">Expert Review</option><option value="skipped">Skipped</option></select>
   <input id="search" placeholder="Search claim / title / id…" oninput="loadQueue()" />
-  <label style="font-size:12px;color:var(--muted)"><input type="checkbox" id="pilot" onchange="loadQueue()" /> Pilot subset</label>
+  <label style="font-size:12px;color:var(--muted)"><input type="checkbox" id="pilot" onchange="loadQueue()" /> Pilot (30)</label>
+  <select id="strategy" onchange="loadQueue()" title="Review priority"><option value="sequential">Sequential</option><option value="difficult_first">Difficult first</option><option value="shortest_first">Shortest first</option><option value="stratified">Stratified</option><option value="random_seeded">Random (seed 42)</option></select>
+  <button onclick="toggleAssist()" id="assist-btn">Reveal Assistance (Mode B)</button>
   <button onclick="move(-1)">← Prev ([)</button>
   <button onclick="move(1)">Next (]) →</button>
   <input id="reviewer" value="vasud" style="width:100px" title="Reviewer ID" />
@@ -66,6 +68,7 @@
     <label class="status">Notes (optional)</label>
     <textarea id="notes" placeholder="Optional domain notes…"></textarea>
     <div class="status" id="rev-info"></div>
+    <div id="assist-box" style="display:none;border-top:1px solid var(--border);padding-top:8px;font-size:12px;color:var(--muted)"></div>
   </section>
   <section class="panel">
     <div class="status" id="doc-meta"></div>
@@ -108,11 +111,33 @@ LABELS.forEach((l, i) => {
   lb.appendChild(b);
 });
 function toggleTheme(){ const h=document.documentElement; h.dataset.theme = h.dataset.theme==="dark"?"light":"dark"; }
+async function toggleAssist(){
+  if(!items.length) return;
+  const box = document.getElementById("assist-box");
+  if(box.style.display === "block"){ box.style.display = "none"; return; }
+  const it = items[idx];
+  const rep = await (await fetch(`/api/assist/${encodeURIComponent(it.record_id)}`)).json();
+  const sents = document.getElementById("sentences").children;
+  (rep.relevant_sentence_ids || []).forEach(si => { if(sents[si]) sents[si].style.borderColor = "#f59e0b"; });
+  box.innerHTML = "";
+  const lines = [
+    `<b>[MODE B · Assisted v${rep.assistance_version}]</b> Priority: ${rep.review_priority} (heuristic, NOT probability)`,
+    rep.explanation,
+    `Matched terms: ${(rep.matched_terms||[]).slice(0,12).join(", ") || "none"}`,
+    `Missing concepts: ${(rep.missing_concepts||[]).slice(0,12).join(", ") || "none"}`,
+    `Numbers — agree: ${(rep.numerical_agreements||[]).join(", ")||"none"} · disc: ${(rep.numerical_discrepancies||[]).join(", ")||"none"}`,
+    `Indicators: ${(rep.contradiction_indicators||[]).join(" | ") || "none"}`,
+    `<i>${rep.limitations}</i>`
+  ];
+  box.innerHTML = lines.map(l=>`<div style="margin:3px 0">${l}</div>`).join("");
+  box.style.display = "block";
+}
 async function loadQueue(){
   const flt = document.getElementById("flt").value;
   const search = encodeURIComponent(document.getElementById("search").value);
   const pilot = document.getElementById("pilot").checked ? "1" : "0";
-  const res = await fetch(`/api/queue?filter=${flt}&search=${search}&pilot=${pilot}`);
+  const strat = document.getElementById("strategy").value;
+  const res = await fetch(`/api/queue?filter=${flt}&search=${search}&pilot=${pilot}&strategy=${strat}`);
   const data = await res.json();
   items = data.items; idx = 0; render(); loadStats();
 }
@@ -144,6 +169,7 @@ function render(){
   [...lb.children].forEach(c=>c.classList.remove("lbl-selected"));
   document.getElementById("rationale").value = "";
   document.getElementById("notes").value = "";
+  document.getElementById("assist-box").style.display = "none";
   document.getElementById("rev-info").textContent = it.latest_annotation ? `Prior rev #${it.latest_annotation.revision_number}: ${it.latest_annotation.assigned_label}` : "No prior human annotation (blind).";
   const box = document.getElementById("sentences");
   box.innerHTML = "";

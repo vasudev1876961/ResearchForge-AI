@@ -10,7 +10,7 @@ from typing import Any
 def parse_scifact_source_id(source_id: str) -> tuple[str, str, str]:
     """Parse ``scifact:<split>:<claim_id>:<doc_id>`` -> ``(split, claim_id, doc_id)``."""
     parts = source_id.split(":")
-    if len(parts) < 4 or parts[0] != "scifact":
+    if len(parts) < 4 or parts[0] not in ("scifact", "scifact_v2"):
         raise ValueError(f"Unexpected SciFact source_id format: {source_id!r}")
     return parts[1], parts[2], parts[3]
 

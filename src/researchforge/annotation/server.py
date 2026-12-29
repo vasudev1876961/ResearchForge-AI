@@ -9,6 +9,11 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
+from researchforge.annotation.assistance import (
+    analyze_claim_evidence,
+    build_stratified_pilot,
+    prioritize_queue,
+)
 from researchforge.annotation.contracts import AnnotationLabel, AnnotationRecord
 from researchforge.annotation.storage import AnnotationStore, split_abstract_sentences
 from researchforge.core.errors import ValidationError
@@ -102,14 +107,33 @@ def make_handler(
             if parsed.path == "/api/stats":
                 self._send_json(200, store.summary_stats(total_queue=len(queue)))
                 return
+            if parsed.path == "/api/pilot":
+                self._send_json(200, build_stratified_pilot(queue, pilot_size=30, seed=42))
+                return
+            if parsed.path.startswith("/api/assist/"):
+                rid = parsed.path.removeprefix("/api/assist/")
+                raw = by_id.get(rid)
+                if raw is None:
+                    self._send_json(404, {"error": "Unknown record_id"})
+                    return
+                rep = analyze_claim_evidence(raw["claim_text"], raw["sentences"], top_k=3)
+                self._send_json(200, rep.to_dict())
+                return
             if parsed.path == "/api/queue":
                 qs = parse_qs(parsed.query)
                 flt = (qs.get("filter") or ["all"])[0].lower()
                 search = (qs.get("search") or [""])[0].strip().lower()
                 pilot = (qs.get("pilot") or ["0"])[0] == "1"
+                strategy = (qs.get("strategy") or ["sequential"])[0].lower()
                 latest_map = store.list_latest_by_record()
                 items = []
-                source_list = queue[::6] if pilot else queue
+                if pilot:
+                    pilot_ids = set(
+                        build_stratified_pilot(queue, pilot_size=30, seed=42)["record_ids"]
+                    )
+                    source_list = [q for q in queue if q["record_id"] in pilot_ids]
+                else:
+                    source_list = prioritize_queue(queue, strategy=strategy)
                 for raw in source_list:
                     latest = latest_map.get(raw["record_id"])
                     status = str(latest.review_status).lower() if latest else "unreviewed"
