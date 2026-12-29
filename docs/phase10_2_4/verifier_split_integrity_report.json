@@ -1,0 +1,6 @@
+{
+  "train_dev_claim_overlap": 0,
+  "train_dev_doc_overlap": 149,
+  "official_dev_prior_exposure": true,
+  "frozen_60_case_benchmark_excluded": true
+}

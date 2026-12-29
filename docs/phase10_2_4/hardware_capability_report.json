@@ -1,0 +1,12 @@
+{
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-1240P",
+  "physical_cores": 12,
+  "logical_processors": 16,
+  "total_ram_gb": 15.73,
+  "free_ram_gb_at_inspection": 1.66,
+  "gpu_model": "Intel(R) Iris(R) Xe Graphics (integrated)",
+  "nvidia_cuda_available": false,
+  "free_disk_c_gb": 114.16,
+  "local_transformer_training_feasible": false,
+  "recommendation": "Local host has no NVIDIA GPU and only ~1.66 GB free RAM at inspection. Use an external GPU environment (e.g., approved cloud/Colab) for SciBERT / DeBERTa-v3-small fine-tuning, keeping CPU-only classical pipelines local."
+}

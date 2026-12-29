@@ -1,0 +1,40 @@
+{
+  "version": "scifact-v2-bm25-full-abstract",
+  "train_records": 868,
+  "dev_records": 321,
+  "train_sha256": "ecfea0efe11d90d7c51363e7790b418e3bdcd9495d5a611106fda8a1c46c5d7b",
+  "dev_sha256": "839e35adb26de7013adcd973938b044bb4b84b14f52b411505ad5603ce732c39",
+  "train_label_counts": {
+    "CONTRADICTED": 194,
+    "INSUFFICIENT_EVIDENCE": 304,
+    "SUPPORTED": 370
+  },
+  "train_provenance_counts": {
+    "SOURCE_ANNOTATED_GOLD": 564,
+    "WEAK_NEGATIVE_UNREVIEWED": 304
+  },
+  "review_queue_exported": 200,
+  "total_weak_negatives_pending_review": 416,
+  "retrieval_metrics_train": {
+    "queries_evaluated": 505,
+    "recall_at_1": 0.720462,
+    "recall_at_3": 0.839769,
+    "recall_at_5": 0.885974,
+    "recall_at_10": 0.923267,
+    "mrr": 0.808967,
+    "ndcg_at_10": 0.834179,
+    "retrieval_failure_rate": 0.069307,
+    "mean_query_latency_ms": 14.718
+  },
+  "retrieval_metrics_dev": {
+    "queries_evaluated": 188,
+    "recall_at_1": 0.701684,
+    "recall_at_3": 0.83422,
+    "recall_at_5": 0.862145,
+    "recall_at_10": 0.924202,
+    "mrr": 0.793366,
+    "ndcg_at_10": 0.821386,
+    "retrieval_failure_rate": 0.06383,
+    "mean_query_latency_ms": 15.755
+  }
+}

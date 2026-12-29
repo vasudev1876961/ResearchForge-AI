@@ -1,0 +1,20 @@
+{
+  "artifact_path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\predictor\\output\\predictor_train_seconds_rf_100.joblib",
+  "manifest_path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\predictor\\output\\predictor_train_seconds_rf_100_manifest.json",
+  "expected_sha256": "62a5acdc41881912541e619a94cd585f6e00da0e7c95a560fd41bdd5df91db5a",
+  "actual_sha256": "62a5acdc41881912541e619a94cd585f6e00da0e7c95a560fd41bdd5df91db5a",
+  "sha256_match": true,
+  "expected_bytes": 414531,
+  "actual_bytes": 414531,
+  "size_match": true,
+  "feature_schema_version": "2.1.0",
+  "feature_count": 21,
+  "n_records": 241,
+  "fit_seconds": 0.1667,
+  "wall_seconds": 0.7477,
+  "warnings": [],
+  "reload_verified_in_sandbox": true,
+  "approval_sha256": "a5c63927bc5650723e53fb287140e5f0fdce8f6e2550477858f016eb0beb4a48",
+  "supersedes_candidate": "p1022-predictor-train-seconds-gb-100",
+  "host_deserialization_performed": false
+}

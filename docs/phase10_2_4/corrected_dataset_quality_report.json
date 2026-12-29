@@ -1,0 +1,10 @@
+{
+  "empty_evidence_by_label": {},
+  "total_empty_evidence": 0,
+  "mean_abstract_chars_by_label": {
+    "CONTRADICTED": 1819.0,
+    "INSUFFICIENT_EVIDENCE": 1467.5,
+    "SUPPORTED": 1542.2
+  },
+  "shortcut_check_empty_evidence": "PASS"
+}

@@ -1,0 +1,6 @@
+{
+  "corpus_documents": 5183,
+  "official_train_claims": 809,
+  "official_dev_claims": 300,
+  "raw_dir": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\datasets\\raw\\scifact_extracted\\data"
+}

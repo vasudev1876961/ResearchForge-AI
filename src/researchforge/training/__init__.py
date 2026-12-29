@@ -45,6 +45,7 @@ from researchforge.training.lifecycle import (
     validate_training_transition,
     verify_training_approval,
 )
+from researchforge.training.observability import EpochMetricRecord, TrainingHistoryLogger
 from researchforge.training.predictor import (
     PREDICTOR_ACTIVE_CANDIDATES,
     PREDICTOR_ACTIVE_FEATURES,
@@ -59,6 +60,12 @@ from researchforge.training.predictor import (
     predictor_fallback_infer,
     predictor_infer,
     resolve_predictor_candidates,
+)
+from researchforge.training.retrieval_bm25 import (
+    BM25Retriever,
+    RetrievalHit,
+    evaluate_retrieval,
+    tokenize,
 )
 from researchforge.training.selection import SelectionGuardResult, validate_final_selection
 from researchforge.training.storage import TRAINING_SCHEMA_VERSION, ModelRegistryStore
@@ -95,13 +102,17 @@ __all__ = [
     "VERIFIER_FEATURE_SCHEMA_VERSION",
     "VERIFIER_LABELS",
     "VERIFIER_SHORTCUT_MODES",
+    "BM25Retriever",
+    "EpochMetricRecord",
     "ModelRegistryEntry",
     "ModelRegistryStore",
     "ModelTrainingConfig",
     "PredictorInferenceRequest",
     "PredictorInferenceResult",
+    "RetrievalHit",
     "SelectionGuardResult",
     "TrainingApproval",
+    "TrainingHistoryLogger",
     "TrainingLifecycleState",
     "TrainingProgress",
     "VerifierInferenceRequest",
@@ -120,6 +131,7 @@ __all__ = [
     "config_sha256",
     "create_training_approval",
     "deduplicate_train_texts",
+    "evaluate_retrieval",
     "filter_predictor_eligible_records",
     "parse_scifact_source_id",
     "partition_scifact_official",
@@ -128,6 +140,7 @@ __all__ = [
     "resolve_predictor_candidates",
     "resolve_verifier_candidates",
     "spearman_correlation",
+    "tokenize",
     "validate_final_selection",
     "validate_training_transition",
     "verifier_fallback_infer",
