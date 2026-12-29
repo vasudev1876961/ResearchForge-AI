@@ -1,0 +1,11 @@
+{
+  "live_sqlite_schema_version": "10.0.0",
+  "registered_models": 0,
+  "promoted_models": 0,
+  "active_runtime_path": "deterministic_fallback",
+  "models": {
+    "predictor_macro_f1": "IMPLEMENTATION_READY / MANUAL_TRAINING_READY / FINAL_FITTING_REQUIRED",
+    "predictor_train_seconds": "IMPLEMENTATION_READY / MANUAL_TRAINING_READY / FINAL_FITTING_REQUIRED",
+    "verifier_scifact": "IMPLEMENTATION_READY / MANUAL_TRAINING_READY / FINAL_FITTING_REQUIRED"
+  }
+}

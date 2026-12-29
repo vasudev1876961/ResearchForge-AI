@@ -1,0 +1,54 @@
+{
+  "predictor_macro_f1_et_100": {
+    "artifact_path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\predictor\\output\\predictor_macro_f1_et_100.joblib",
+    "manifest_path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\predictor\\output\\predictor_macro_f1_et_100_manifest.json",
+    "expected_sha256": "e959d8abf9c736e9394e2e7b5ae91615920cdc3a5ffccb8e85141aeee04f858b",
+    "actual_sha256": "e959d8abf9c736e9394e2e7b5ae91615920cdc3a5ffccb8e85141aeee04f858b",
+    "sha256_match": true,
+    "expected_bytes": 2184323,
+    "actual_bytes": 2184323,
+    "size_match": true,
+    "reload_verified_in_sandbox": true,
+    "fit_seconds": 0.1555,
+    "wall_seconds": 1.6629,
+    "n_records": 204,
+    "warnings": [
+      "Skipping features without any observed values: [ 9 10]. At least one non-missing value is needed for imputation with strategy='median'."
+    ],
+    "approval_sha256": "16b6d728f3b02e6705d4415f52d2f23ff757a887c63749aaa21f735cffab5f74"
+  },
+  "predictor_train_seconds_gb_100": {
+    "artifact_path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\predictor\\output\\predictor_train_seconds_gb_100.joblib",
+    "manifest_path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\predictor\\output\\predictor_train_seconds_gb_100_manifest.json",
+    "expected_sha256": "09a023efc7904cdbf9315ff165f99001db2063bbe97bce248fc51316cb08910e",
+    "actual_sha256": "09a023efc7904cdbf9315ff165f99001db2063bbe97bce248fc51316cb08910e",
+    "sha256_match": true,
+    "expected_bytes": 198701,
+    "actual_bytes": 198701,
+    "size_match": true,
+    "reload_verified_in_sandbox": true,
+    "fit_seconds": 0.1058,
+    "wall_seconds": 0.2889,
+    "n_records": 241,
+    "warnings": [
+      "Skipping features without any observed values: [ 9 10]. At least one non-missing value is needed for imputation with strategy='median'."
+    ],
+    "approval_sha256": "c5bfc147534006a4fc88b2410680bbfa7acc2594513e8dbb2aa39f81bf22d609"
+  },
+  "verifier_final_tfidf_logreg_c1": {
+    "artifact_path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\verifier\\output\\verifier_final_tfidf_logreg_c1.joblib",
+    "manifest_path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\verifier\\output\\verifier_final_tfidf_logreg_c1_manifest.json",
+    "expected_sha256": "67331ff1e1b3d75bef6ad492aa1d13eb076e786dbba99c89687ac56327f74f04",
+    "actual_sha256": "67331ff1e1b3d75bef6ad492aa1d13eb076e786dbba99c89687ac56327f74f04",
+    "sha256_match": true,
+    "expected_bytes": 1304308,
+    "actual_bytes": 1304308,
+    "size_match": true,
+    "reload_verified_in_sandbox": true,
+    "fit_seconds": 0.5441,
+    "wall_seconds": 1.3892,
+    "n_records": 865,
+    "warnings": [],
+    "approval_sha256": "07ad7018a1e424121f9040bea73a54df4fdc7f0e6fcf0e87ff81b6e710bad891"
+  }
+}

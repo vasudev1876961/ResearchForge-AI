@@ -1,0 +1,24 @@
+{
+  "component": "SCIENTIFIC_VERIFIER",
+  "schema_version": "1.1.0",
+  "official_train_records": 868,
+  "train_dedup_records": 865,
+  "train_duplicates_dropped": 3,
+  "official_dev_held_out": 321,
+  "connected_components": 629,
+  "largest_component_size": 10,
+  "candidates": [
+    "dummy_majority",
+    "tfidf_logreg_c0.1",
+    "tfidf_logreg_c1",
+    "tfidf_logreg_c10",
+    "tfidf_linsvm_c1",
+    "tfidf_sgd_log"
+  ],
+  "planned_runs": {
+    "cv_joint": {"folds": 5, "planned_fits": 30, "est_cpu_seconds": 15.0},
+    "cv_claim_only": {"folds": 5, "planned_fits": 30, "est_cpu_seconds": 12.0},
+    "cv_evidence_only": {"folds": 5, "planned_fits": 30, "est_cpu_seconds": 12.0},
+    "final_selected": {"folds": 1, "planned_fits": 1, "est_cpu_seconds": 1.0}
+  }
+}

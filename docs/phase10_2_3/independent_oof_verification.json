@@ -1,0 +1,2330 @@
+{
+  "predictor": {
+    "macro_f1_lodo": {
+      "run": "macro_f1_lodo",
+      "path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\predictor\\output\\predictor_macro_f1_lodo_oof_predictions.jsonl",
+      "sha256": "48ef99e5d97e8966a08f7e87a7ff3fa95e3b36c4e0a59c3a7e1726e212b9cf65",
+      "total_oof_rows": 1836,
+      "expected_oof_rows": 1836,
+      "duplicate_count": 0,
+      "n_candidates": 9,
+      "n_records_per_candidate": {
+        "et_100": 204,
+        "gb_100": 204,
+        "global_median": 204,
+        "model_family_median": 204,
+        "rf_100": 204,
+        "rf_200": 204,
+        "ridge_0.1": 204,
+        "ridge_1.0": 204,
+        "ridge_10.0": 204
+      },
+      "warnings_recorded": 64,
+      "elapsed_seconds": 2.429,
+      "leaderboard": [
+        {
+          "run": "macro_f1_lodo",
+          "candidate": "model_family_median",
+          "n_oof": 204,
+          "n_folds": 4,
+          "fold_mean_mae": 0.042762,
+          "fold_mean_rmse": 0.075314,
+          "fold_mean_r2": 0.832152,
+          "pooled_mae": 0.042761,
+          "pooled_rmse": 0.084684,
+          "pooled_r2": 0.812137,
+          "pooled_median_ae": 0.021449,
+          "pooled_spearman_rho": 0.363513,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.02978,
+              "rmse": 0.060158,
+              "r2": 0.803425,
+              "median_ae": 0.010821,
+              "spearman_rho": 0.657377
+            },
+            "digits": {
+              "mae": 0.063743,
+              "rmse": 0.139143,
+              "r2": 0.695906,
+              "median_ae": 0.017213,
+              "spearman_rho": 0.647953
+            },
+            "iris": {
+              "mae": 0.052345,
+              "rmse": 0.066928,
+              "r2": 0.864424,
+              "median_ae": 0.0388,
+              "spearman_rho": 0.211127
+            },
+            "wine": {
+              "mae": 0.025178,
+              "rmse": 0.035025,
+              "r2": 0.964852,
+              "median_ae": 0.02,
+              "spearman_rho": 0.489089
+            }
+          },
+          "worst_case_abs_error": 0.533235,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "7738c25c-1cb0-4388-9643-ecd07680b52a"
+        },
+        {
+          "run": "macro_f1_lodo",
+          "candidate": "rf_100",
+          "n_oof": 204,
+          "n_folds": 4,
+          "fold_mean_mae": 0.053359,
+          "fold_mean_rmse": 0.086464,
+          "fold_mean_r2": 0.796104,
+          "pooled_mae": 0.053359,
+          "pooled_rmse": 0.093842,
+          "pooled_r2": 0.769309,
+          "pooled_median_ae": 0.028129,
+          "pooled_spearman_rho": 0.216215,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.031615,
+              "rmse": 0.057443,
+              "r2": 0.820767,
+              "median_ae": 0.014173,
+              "spearman_rho": 0.494757
+            },
+            "digits": {
+              "mae": 0.068793,
+              "rmse": 0.1489,
+              "r2": 0.65176,
+              "median_ae": 0.01925,
+              "spearman_rho": 0.583699
+            },
+            "iris": {
+              "mae": 0.058514,
+              "rmse": 0.073102,
+              "r2": 0.838254,
+              "median_ae": 0.043647,
+              "spearman_rho": 0.079809
+            },
+            "wine": {
+              "mae": 0.054513,
+              "rmse": 0.066411,
+              "r2": 0.873636,
+              "median_ae": 0.048099,
+              "spearman_rho": 0.091014
+            }
+          },
+          "worst_case_abs_error": 0.536022,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "34d2b4b6-d8b4-4ac3-a5aa-0ea7d743e15b"
+        },
+        {
+          "run": "macro_f1_lodo",
+          "candidate": "gb_100",
+          "n_oof": 204,
+          "n_folds": 4,
+          "fold_mean_mae": 0.054655,
+          "fold_mean_rmse": 0.089436,
+          "fold_mean_r2": 0.783442,
+          "pooled_mae": 0.054655,
+          "pooled_rmse": 0.096752,
+          "pooled_r2": 0.754782,
+          "pooled_median_ae": 0.026786,
+          "pooled_spearman_rho": 0.19794,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.031628,
+              "rmse": 0.056995,
+              "r2": 0.823555,
+              "median_ae": 0.013888,
+              "spearman_rho": 0.548398
+            },
+            "digits": {
+              "mae": 0.070311,
+              "rmse": 0.152105,
+              "r2": 0.636612,
+              "median_ae": 0.01863,
+              "spearman_rho": 0.584543
+            },
+            "iris": {
+              "mae": 0.060493,
+              "rmse": 0.076799,
+              "r2": 0.821482,
+              "median_ae": 0.050694,
+              "spearman_rho": -0.036417
+            },
+            "wine": {
+              "mae": 0.05619,
+              "rmse": 0.071843,
+              "r2": 0.852119,
+              "median_ae": 0.044372,
+              "spearman_rho": -0.041485
+            }
+          },
+          "worst_case_abs_error": 0.557785,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "34d2b4b6-d8b4-4ac3-a5aa-0ea7d743e15b"
+        },
+        {
+          "run": "macro_f1_lodo",
+          "candidate": "rf_200",
+          "n_oof": 204,
+          "n_folds": 4,
+          "fold_mean_mae": 0.055767,
+          "fold_mean_rmse": 0.09044,
+          "fold_mean_r2": 0.777676,
+          "pooled_mae": 0.055767,
+          "pooled_rmse": 0.096628,
+          "pooled_r2": 0.755411,
+          "pooled_median_ae": 0.028722,
+          "pooled_spearman_rho": 0.191743,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.036199,
+              "rmse": 0.060537,
+              "r2": 0.800938,
+              "median_ae": 0.018203,
+              "spearman_rho": 0.4431
+            },
+            "digits": {
+              "mae": 0.067284,
+              "rmse": 0.148264,
+              "r2": 0.654731,
+              "median_ae": 0.014589,
+              "spearman_rho": 0.706204
+            },
+            "iris": {
+              "mae": 0.060485,
+              "rmse": 0.077575,
+              "r2": 0.817856,
+              "median_ae": 0.044068,
+              "spearman_rho": -0.09538
+            },
+            "wine": {
+              "mae": 0.059099,
+              "rmse": 0.075384,
+              "r2": 0.837181,
+              "median_ae": 0.045625,
+              "spearman_rho": -0.077259
+            }
+          },
+          "worst_case_abs_error": 0.53707,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "a2248804-5a95-48c9-8266-c65d3769d493"
+        },
+        {
+          "run": "macro_f1_lodo",
+          "candidate": "et_100",
+          "n_oof": 204,
+          "n_folds": 4,
+          "fold_mean_mae": 0.059065,
+          "fold_mean_rmse": 0.096166,
+          "fold_mean_r2": 0.739131,
+          "pooled_mae": 0.059065,
+          "pooled_rmse": 0.102213,
+          "pooled_r2": 0.726319,
+          "pooled_median_ae": 0.025965,
+          "pooled_spearman_rho": 0.186673,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.044755,
+              "rmse": 0.076462,
+              "r2": 0.682435,
+              "median_ae": 0.020645,
+              "spearman_rho": 0.470775
+            },
+            "digits": {
+              "mae": 0.074677,
+              "rmse": 0.15587,
+              "r2": 0.618395,
+              "median_ae": 0.023073,
+              "spearman_rho": 0.545796
+            },
+            "iris": {
+              "mae": 0.062588,
+              "rmse": 0.080927,
+              "r2": 0.801777,
+              "median_ae": 0.041661,
+              "spearman_rho": -0.103114
+            },
+            "wine": {
+              "mae": 0.05424,
+              "rmse": 0.071405,
+              "r2": 0.853915,
+              "median_ae": 0.036329,
+              "spearman_rho": 0.045322
+            }
+          },
+          "worst_case_abs_error": 0.542751,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "a2248804-5a95-48c9-8266-c65d3769d493"
+        },
+        {
+          "run": "macro_f1_lodo",
+          "candidate": "global_median",
+          "n_oof": 204,
+          "n_folds": 4,
+          "fold_mean_mae": 0.085823,
+          "fold_mean_rmse": 0.199732,
+          "fold_mean_r2": -0.111631,
+          "pooled_mae": 0.085823,
+          "pooled_rmse": 0.204917,
+          "pooled_r2": -0.099993,
+          "pooled_median_ae": 0.028969,
+          "pooled_spearman_rho": -0.275109,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.051627,
+              "rmse": 0.137302,
+              "r2": -0.023983,
+              "median_ae": 0.019171,
+              "spearman_rho": null
+            },
+            "digits": {
+              "mae": 0.119269,
+              "rmse": 0.266146,
+              "r2": -0.112571,
+              "median_ae": 0.031569,
+              "spearman_rho": null
+            },
+            "iris": {
+              "mae": 0.096404,
+              "rmse": 0.203922,
+              "r2": -0.258638,
+              "median_ae": 0.029642,
+              "spearman_rho": null
+            },
+            "wine": {
+              "mae": 0.075993,
+              "rmse": 0.191556,
+              "r2": -0.051333,
+              "median_ae": 0.021683,
+              "spearman_rho": null
+            }
+          },
+          "worst_case_abs_error": 0.930536,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "4e853e94-df27-4284-9e2b-c68107725f71"
+        },
+        {
+          "run": "macro_f1_lodo",
+          "candidate": "ridge_10.0",
+          "n_oof": 204,
+          "n_folds": 4,
+          "fold_mean_mae": 0.110069,
+          "fold_mean_rmse": 0.140799,
+          "fold_mean_r2": 0.435193,
+          "pooled_mae": 0.110069,
+          "pooled_rmse": 0.171113,
+          "pooled_r2": 0.232988,
+          "pooled_median_ae": 0.063071,
+          "pooled_spearman_rho": 0.266689,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.040918,
+              "rmse": 0.063251,
+              "r2": 0.782691,
+              "median_ae": 0.020702,
+              "spearman_rho": 0.371165
+            },
+            "digits": {
+              "mae": 0.258661,
+              "rmse": 0.306806,
+              "r2": -0.478477,
+              "median_ae": 0.196564,
+              "spearman_rho": 0.54125
+            },
+            "iris": {
+              "mae": 0.083322,
+              "rmse": 0.109558,
+              "r2": 0.636707,
+              "median_ae": 0.066347,
+              "spearman_rho": 0.103144
+            },
+            "wine": {
+              "mae": 0.057374,
+              "rmse": 0.08358,
+              "r2": 0.799852,
+              "median_ae": 0.036771,
+              "spearman_rho": 0.351751
+            }
+          },
+          "worst_case_abs_error": 0.728143,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "7738c25c-1cb0-4388-9643-ecd07680b52a"
+        },
+        {
+          "run": "macro_f1_lodo",
+          "candidate": "ridge_1.0",
+          "n_oof": 204,
+          "n_folds": 4,
+          "fold_mean_mae": 0.137652,
+          "fold_mean_rmse": 0.15316,
+          "fold_mean_r2": 0.204423,
+          "pooled_mae": 0.137652,
+          "pooled_rmse": 0.214163,
+          "pooled_r2": -0.201501,
+          "pooled_median_ae": 0.062629,
+          "pooled_spearman_rho": 0.357413,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.053249,
+              "rmse": 0.064688,
+              "r2": 0.772709,
+              "median_ae": 0.042475,
+              "spearman_rho": 0.448323
+            },
+            "digits": {
+              "mae": 0.387224,
+              "rmse": 0.411619,
+              "r2": -1.661195,
+              "median_ae": 0.334095,
+              "spearman_rho": 0.643164
+            },
+            "iris": {
+              "mae": 0.069011,
+              "rmse": 0.084837,
+              "r2": 0.782157,
+              "median_ae": 0.059606,
+              "spearman_rho": 0.045472
+            },
+            "wine": {
+              "mae": 0.041125,
+              "rmse": 0.051496,
+              "r2": 0.92402,
+              "median_ae": 0.036154,
+              "spearman_rho": 0.336144
+            }
+          },
+          "worst_case_abs_error": 0.867653,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "7738c25c-1cb0-4388-9643-ecd07680b52a"
+        },
+        {
+          "run": "macro_f1_lodo",
+          "candidate": "ridge_0.1",
+          "n_oof": 204,
+          "n_folds": 4,
+          "fold_mean_mae": 0.146428,
+          "fold_mean_rmse": 0.16143,
+          "fold_mean_r2": 0.109133,
+          "pooled_mae": 0.146429,
+          "pooled_rmse": 0.225391,
+          "pooled_r2": -0.330785,
+          "pooled_median_ae": 0.067593,
+          "pooled_spearman_rho": 0.353653,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.069488,
+              "rmse": 0.07828,
+              "r2": 0.667155,
+              "median_ae": 0.062143,
+              "spearman_rho": 0.413581
+            },
+            "digits": {
+              "mae": 0.411085,
+              "rmse": 0.43302,
+              "r2": -1.945115,
+              "median_ae": 0.359946,
+              "spearman_rho": 0.669638
+            },
+            "iris": {
+              "mae": 0.066619,
+              "rmse": 0.083592,
+              "r2": 0.788506,
+              "median_ae": 0.051311,
+              "spearman_rho": 0.041867
+            },
+            "wine": {
+              "mae": 0.038522,
+              "rmse": 0.050826,
+              "r2": 0.925985,
+              "median_ae": 0.0318,
+              "spearman_rho": 0.348876
+            }
+          },
+          "worst_case_abs_error": 0.890565,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "7738c25c-1cb0-4388-9643-ecd07680b52a"
+        }
+      ]
+    },
+    "macro_f1_grouped": {
+      "run": "macro_f1_grouped",
+      "path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\predictor\\output\\predictor_macro_f1_grouped_oof_predictions.jsonl",
+      "sha256": "3f12eb71079af62720c256b7ec6fc42439c113423f0e68d836b039e20f5cec3c",
+      "total_oof_rows": 1836,
+      "expected_oof_rows": 1836,
+      "duplicate_count": 0,
+      "n_candidates": 9,
+      "n_records_per_candidate": {
+        "et_100": 204,
+        "gb_100": 204,
+        "global_median": 204,
+        "model_family_median": 204,
+        "rf_100": 204,
+        "rf_200": 204,
+        "ridge_0.1": 204,
+        "ridge_1.0": 204,
+        "ridge_10.0": 204
+      },
+      "warnings_recorded": 80,
+      "elapsed_seconds": 3.69,
+      "leaderboard": [
+        {
+          "run": "macro_f1_grouped",
+          "candidate": "et_100",
+          "n_oof": 204,
+          "n_folds": 5,
+          "fold_mean_mae": 0.017192,
+          "fold_mean_rmse": 0.028815,
+          "fold_mean_r2": 0.969262,
+          "pooled_mae": 0.017167,
+          "pooled_rmse": 0.029251,
+          "pooled_r2": 0.977586,
+          "pooled_median_ae": 0.008274,
+          "pooled_spearman_rho": 0.78524,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.011415,
+              "rmse": 0.016027,
+              "r2": 0.986047,
+              "median_ae": 0.008245,
+              "spearman_rho": 0.528368
+            },
+            "digits": {
+              "mae": 0.012261,
+              "rmse": 0.016289,
+              "r2": 0.995833,
+              "median_ae": 0.007737,
+              "spearman_rho": 0.776091
+            },
+            "iris": {
+              "mae": 0.02952,
+              "rmse": 0.046444,
+              "r2": 0.934711,
+              "median_ae": 0.011447,
+              "spearman_rho": 0.542917
+            },
+            "wine": {
+              "mae": 0.015473,
+              "rmse": 0.027261,
+              "r2": 0.978707,
+              "median_ae": 0.005609,
+              "spearman_rho": 0.697517
+            }
+          },
+          "worst_case_abs_error": 0.141666,
+          "worst_case_dataset": "iris",
+          "worst_case_record_id": "b48d2fb2-c3d7-4201-93a6-922e1723b4b6"
+        },
+        {
+          "run": "macro_f1_grouped",
+          "candidate": "rf_200",
+          "n_oof": 204,
+          "n_folds": 5,
+          "fold_mean_mae": 0.02042,
+          "fold_mean_rmse": 0.031486,
+          "fold_mean_r2": 0.968089,
+          "pooled_mae": 0.020431,
+          "pooled_rmse": 0.032283,
+          "pooled_r2": 0.9727,
+          "pooled_median_ae": 0.011672,
+          "pooled_spearman_rho": 0.836009,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.014685,
+              "rmse": 0.022589,
+              "r2": 0.972283,
+              "median_ae": 0.008691,
+              "spearman_rho": 0.658724
+            },
+            "digits": {
+              "mae": 0.021026,
+              "rmse": 0.03949,
+              "r2": 0.975506,
+              "median_ae": 0.012066,
+              "spearman_rho": 0.843146
+            },
+            "iris": {
+              "mae": 0.030117,
+              "rmse": 0.040389,
+              "r2": 0.950626,
+              "median_ae": 0.024356,
+              "spearman_rho": 0.465348
+            },
+            "wine": {
+              "mae": 0.015896,
+              "rmse": 0.021625,
+              "r2": 0.986601,
+              "median_ae": 0.012452,
+              "spearman_rho": 0.786466
+            }
+          },
+          "worst_case_abs_error": 0.180069,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "7738c25c-1cb0-4388-9643-ecd07680b52a"
+        },
+        {
+          "run": "macro_f1_grouped",
+          "candidate": "gb_100",
+          "n_oof": 204,
+          "n_folds": 5,
+          "fold_mean_mae": 0.020873,
+          "fold_mean_rmse": 0.030442,
+          "fold_mean_r2": 0.964913,
+          "pooled_mae": 0.020885,
+          "pooled_rmse": 0.030553,
+          "pooled_r2": 0.975546,
+          "pooled_median_ae": 0.012645,
+          "pooled_spearman_rho": 0.763238,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.013054,
+              "rmse": 0.017771,
+              "r2": 0.982845,
+              "median_ae": 0.008336,
+              "spearman_rho": 0.478829
+            },
+            "digits": {
+              "mae": 0.014588,
+              "rmse": 0.021754,
+              "r2": 0.992567,
+              "median_ae": 0.007182,
+              "spearman_rho": 0.883242
+            },
+            "iris": {
+              "mae": 0.033675,
+              "rmse": 0.043414,
+              "r2": 0.942953,
+              "median_ae": 0.027648,
+              "spearman_rho": 0.377902
+            },
+            "wine": {
+              "mae": 0.022224,
+              "rmse": 0.032559,
+              "r2": 0.969626,
+              "median_ae": 0.011444,
+              "spearman_rho": 0.57171
+            }
+          },
+          "worst_case_abs_error": 0.121578,
+          "worst_case_dataset": "iris",
+          "worst_case_record_id": "b48d2fb2-c3d7-4201-93a6-922e1723b4b6"
+        },
+        {
+          "run": "macro_f1_grouped",
+          "candidate": "rf_100",
+          "n_oof": 204,
+          "n_folds": 5,
+          "fold_mean_mae": 0.023403,
+          "fold_mean_rmse": 0.034507,
+          "fold_mean_r2": 0.959346,
+          "pooled_mae": 0.02341,
+          "pooled_rmse": 0.0351,
+          "pooled_r2": 0.967726,
+          "pooled_median_ae": 0.015058,
+          "pooled_spearman_rho": 0.763128,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.016024,
+              "rmse": 0.021916,
+              "r2": 0.97391,
+              "median_ae": 0.01131,
+              "spearman_rho": 0.47474
+            },
+            "digits": {
+              "mae": 0.023621,
+              "rmse": 0.041811,
+              "r2": 0.972542,
+              "median_ae": 0.013513,
+              "spearman_rho": 0.655096
+            },
+            "iris": {
+              "mae": 0.033625,
+              "rmse": 0.043492,
+              "r2": 0.942748,
+              "median_ae": 0.025718,
+              "spearman_rho": 0.319598
+            },
+            "wine": {
+              "mae": 0.020372,
+              "rmse": 0.028425,
+              "r2": 0.976851,
+              "median_ae": 0.019244,
+              "spearman_rho": 0.588941
+            }
+          },
+          "worst_case_abs_error": 0.183269,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "7738c25c-1cb0-4388-9643-ecd07680b52a"
+        },
+        {
+          "run": "macro_f1_grouped",
+          "candidate": "model_family_median",
+          "n_oof": 204,
+          "n_folds": 5,
+          "fold_mean_mae": 0.039684,
+          "fold_mean_rmse": 0.076333,
+          "fold_mean_r2": 0.80933,
+          "pooled_mae": 0.039744,
+          "pooled_rmse": 0.080125,
+          "pooled_r2": 0.831823,
+          "pooled_median_ae": 0.020703,
+          "pooled_spearman_rho": 0.452906,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.026612,
+              "rmse": 0.057431,
+              "r2": 0.820842,
+              "median_ae": 0.009196,
+              "spearman_rho": 0.488845
+            },
+            "digits": {
+              "mae": 0.059362,
+              "rmse": 0.13053,
+              "r2": 0.732385,
+              "median_ae": 0.018247,
+              "spearman_rho": 0.582872
+            },
+            "iris": {
+              "mae": 0.049111,
+              "rmse": 0.064696,
+              "r2": 0.873316,
+              "median_ae": 0.036143,
+              "spearman_rho": 0.227496
+            },
+            "wine": {
+              "mae": 0.023891,
+              "rmse": 0.034025,
+              "r2": 0.966829,
+              "median_ae": 0.020085,
+              "spearman_rho": 0.439349
+            }
+          },
+          "worst_case_abs_error": 0.504363,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "7738c25c-1cb0-4388-9643-ecd07680b52a"
+        },
+        {
+          "run": "macro_f1_grouped",
+          "candidate": "ridge_0.1",
+          "n_oof": 204,
+          "n_folds": 5,
+          "fold_mean_mae": 0.047219,
+          "fold_mean_rmse": 0.074606,
+          "fold_mean_r2": 0.805788,
+          "pooled_mae": 0.047235,
+          "pooled_rmse": 0.076778,
+          "pooled_r2": 0.845578,
+          "pooled_median_ae": 0.033675,
+          "pooled_spearman_rho": 0.524406,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.040174,
+              "rmse": 0.059515,
+              "r2": 0.807607,
+              "median_ae": 0.028284,
+              "spearman_rho": 0.447551
+            },
+            "digits": {
+              "mae": 0.072482,
+              "rmse": 0.119094,
+              "r2": 0.777224,
+              "median_ae": 0.043183,
+              "spearman_rho": 0.613205
+            },
+            "iris": {
+              "mae": 0.047673,
+              "rmse": 0.066843,
+              "r2": 0.864766,
+              "median_ae": 0.029648,
+              "spearman_rho": 0.096582
+            },
+            "wine": {
+              "mae": 0.028609,
+              "rmse": 0.03723,
+              "r2": 0.960287,
+              "median_ae": 0.017959,
+              "spearman_rho": 0.446671
+            }
+          },
+          "worst_case_abs_error": 0.446146,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "7738c25c-1cb0-4388-9643-ecd07680b52a"
+        },
+        {
+          "run": "macro_f1_grouped",
+          "candidate": "ridge_1.0",
+          "n_oof": 204,
+          "n_folds": 5,
+          "fold_mean_mae": 0.048802,
+          "fold_mean_rmse": 0.075399,
+          "fold_mean_r2": 0.807368,
+          "pooled_mae": 0.048824,
+          "pooled_rmse": 0.07786,
+          "pooled_r2": 0.841196,
+          "pooled_median_ae": 0.035499,
+          "pooled_spearman_rho": 0.499193,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.038141,
+              "rmse": 0.0527,
+              "r2": 0.849146,
+              "median_ae": 0.027587,
+              "spearman_rho": 0.457496
+            },
+            "digits": {
+              "mae": 0.075698,
+              "rmse": 0.123151,
+              "r2": 0.761788,
+              "median_ae": 0.045551,
+              "spearman_rho": 0.599357
+            },
+            "iris": {
+              "mae": 0.050166,
+              "rmse": 0.068297,
+              "r2": 0.858821,
+              "median_ae": 0.034842,
+              "spearman_rho": 0.130085
+            },
+            "wine": {
+              "mae": 0.031289,
+              "rmse": 0.040507,
+              "r2": 0.952989,
+              "median_ae": 0.022362,
+              "spearman_rho": 0.43832
+            }
+          },
+          "worst_case_abs_error": 0.451072,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "7738c25c-1cb0-4388-9643-ecd07680b52a"
+        },
+        {
+          "run": "macro_f1_grouped",
+          "candidate": "ridge_10.0",
+          "n_oof": 204,
+          "n_folds": 5,
+          "fold_mean_mae": 0.063695,
+          "fold_mean_rmse": 0.100559,
+          "fold_mean_r2": 0.690935,
+          "pooled_mae": 0.063724,
+          "pooled_rmse": 0.10331,
+          "pooled_r2": 0.720414,
+          "pooled_median_ae": 0.039966,
+          "pooled_spearman_rho": 0.441287,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.03788,
+              "rmse": 0.053195,
+              "r2": 0.846295,
+              "median_ae": 0.026684,
+              "spearman_rho": 0.396188
+            },
+            "digits": {
+              "mae": 0.096993,
+              "rmse": 0.154001,
+              "r2": 0.627493,
+              "median_ae": 0.054282,
+              "spearman_rho": 0.561434
+            },
+            "iris": {
+              "mae": 0.067906,
+              "rmse": 0.09703,
+              "r2": 0.715041,
+              "median_ae": 0.041887,
+              "spearman_rho": 0.173893
+            },
+            "wine": {
+              "mae": 0.052118,
+              "rmse": 0.082041,
+              "r2": 0.807156,
+              "median_ae": 0.031637,
+              "spearman_rho": 0.445439
+            }
+          },
+          "worst_case_abs_error": 0.458942,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "7738c25c-1cb0-4388-9643-ecd07680b52a"
+        },
+        {
+          "run": "macro_f1_grouped",
+          "candidate": "global_median",
+          "n_oof": 204,
+          "n_folds": 5,
+          "fold_mean_mae": 0.08297,
+          "fold_mean_rmse": 0.197884,
+          "fold_mean_r2": -0.103716,
+          "pooled_mae": 0.083029,
+          "pooled_rmse": 0.204623,
+          "pooled_r2": -0.096839,
+          "pooled_median_ae": 0.020874,
+          "pooled_spearman_rho": -0.083142,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.048182,
+              "rmse": 0.138687,
+              "r2": -0.044757,
+              "median_ae": 0.018477,
+              "spearman_rho": -0.036962
+            },
+            "digits": {
+              "mae": 0.117912,
+              "rmse": 0.267559,
+              "r2": -0.124412,
+              "median_ae": 0.026753,
+              "spearman_rho": -0.107433
+            },
+            "iris": {
+              "mae": 0.090069,
+              "rmse": 0.199832,
+              "r2": -0.208659,
+              "median_ae": 0.020874,
+              "spearman_rho": -0.128582
+            },
+            "wine": {
+              "mae": 0.075952,
+              "rmse": 0.191644,
+              "r2": -0.05229,
+              "median_ae": 0.021215,
+              "spearman_rho": 0.031989
+            }
+          },
+          "worst_case_abs_error": 0.934894,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "df4fd5ef-5644-4fd3-aca3-1ba306fb154e"
+        }
+      ]
+    },
+    "train_seconds_lodo": {
+      "run": "train_seconds_lodo",
+      "path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\predictor\\output\\predictor_train_seconds_lodo_oof_predictions.jsonl",
+      "sha256": "39016cbf84ea787fa50ad66bbb5ef36a0a9fae2bc6f076e2dd5fc1b5e15dac1b",
+      "total_oof_rows": 2169,
+      "expected_oof_rows": 2169,
+      "duplicate_count": 0,
+      "n_candidates": 9,
+      "n_records_per_candidate": {
+        "et_100": 241,
+        "gb_100": 241,
+        "global_median": 241,
+        "model_family_median": 241,
+        "rf_100": 241,
+        "rf_200": 241,
+        "ridge_0.1": 241,
+        "ridge_1.0": 241,
+        "ridge_10.0": 241
+      },
+      "warnings_recorded": 64,
+      "elapsed_seconds": 2.304,
+      "leaderboard": [
+        {
+          "run": "train_seconds_lodo",
+          "candidate": "rf_100",
+          "n_oof": 241,
+          "n_folds": 4,
+          "fold_mean_mae": 0.034115,
+          "fold_mean_rmse": 0.05416,
+          "fold_mean_r2": 0.683578,
+          "pooled_mae": 0.034647,
+          "pooled_rmse": 0.075573,
+          "pooled_r2": 0.519464,
+          "pooled_median_ae": 0.006922,
+          "pooled_spearman_rho": 0.790265,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.022151,
+              "rmse": 0.043628,
+              "r2": 0.75939,
+              "median_ae": 0.008749,
+              "spearman_rho": 0.619843
+            },
+            "digits": {
+              "mae": 0.097477,
+              "rmse": 0.14228,
+              "r2": 0.122433,
+              "median_ae": 0.057629,
+              "spearman_rho": 0.792964
+            },
+            "iris": {
+              "mae": 0.006581,
+              "rmse": 0.011824,
+              "r2": 0.945669,
+              "median_ae": 0.003228,
+              "spearman_rho": 0.756954
+            },
+            "wine": {
+              "mae": 0.01025,
+              "rmse": 0.018908,
+              "r2": 0.90682,
+              "median_ae": 0.002727,
+              "spearman_rho": 0.853259
+            }
+          },
+          "worst_case_abs_error": 0.44519,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "59be1643-4b8f-4dfa-8bd9-d8dbf1661c26"
+        },
+        {
+          "run": "train_seconds_lodo",
+          "candidate": "rf_200",
+          "n_oof": 241,
+          "n_folds": 4,
+          "fold_mean_mae": 0.03468,
+          "fold_mean_rmse": 0.055509,
+          "fold_mean_r2": 0.668865,
+          "pooled_mae": 0.035204,
+          "pooled_rmse": 0.076192,
+          "pooled_r2": 0.51156,
+          "pooled_median_ae": 0.006731,
+          "pooled_spearman_rho": 0.792661,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.022898,
+              "rmse": 0.043826,
+              "r2": 0.757202,
+              "median_ae": 0.011225,
+              "spearman_rho": 0.572298
+            },
+            "digits": {
+              "mae": 0.098012,
+              "rmse": 0.143152,
+              "r2": 0.111648,
+              "median_ae": 0.061527,
+              "spearman_rho": 0.798133
+            },
+            "iris": {
+              "mae": 0.007561,
+              "rmse": 0.015666,
+              "r2": 0.904626,
+              "median_ae": 0.002308,
+              "spearman_rho": 0.862715
+            },
+            "wine": {
+              "mae": 0.010248,
+              "rmse": 0.019392,
+              "r2": 0.901983,
+              "median_ae": 0.002626,
+              "spearman_rho": 0.86544
+            }
+          },
+          "worst_case_abs_error": 0.446719,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "59be1643-4b8f-4dfa-8bd9-d8dbf1661c26"
+        },
+        {
+          "run": "train_seconds_lodo",
+          "candidate": "gb_100",
+          "n_oof": 241,
+          "n_folds": 4,
+          "fold_mean_mae": 0.036494,
+          "fold_mean_rmse": 0.05688,
+          "fold_mean_r2": 0.652977,
+          "pooled_mae": 0.03701,
+          "pooled_rmse": 0.077251,
+          "pooled_r2": 0.49789,
+          "pooled_median_ae": 0.01127,
+          "pooled_spearman_rho": 0.752286,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.023729,
+              "rmse": 0.043987,
+              "r2": 0.755412,
+              "median_ae": 0.014027,
+              "spearman_rho": 0.529288
+            },
+            "digits": {
+              "mae": 0.099647,
+              "rmse": 0.144875,
+              "r2": 0.090127,
+              "median_ae": 0.059223,
+              "spearman_rho": 0.821072
+            },
+            "iris": {
+              "mae": 0.008508,
+              "rmse": 0.016382,
+              "r2": 0.89571,
+              "median_ae": 0.003367,
+              "spearman_rho": 0.794126
+            },
+            "wine": {
+              "mae": 0.014093,
+              "rmse": 0.022277,
+              "r2": 0.870659,
+              "median_ae": 0.006022,
+              "spearman_rho": 0.79602
+            }
+          },
+          "worst_case_abs_error": 0.448548,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "59be1643-4b8f-4dfa-8bd9-d8dbf1661c26"
+        },
+        {
+          "run": "train_seconds_lodo",
+          "candidate": "et_100",
+          "n_oof": 241,
+          "n_folds": 4,
+          "fold_mean_mae": 0.037509,
+          "fold_mean_rmse": 0.058153,
+          "fold_mean_r2": 0.633337,
+          "pooled_mae": 0.038162,
+          "pooled_rmse": 0.076453,
+          "pooled_r2": 0.508214,
+          "pooled_median_ae": 0.010029,
+          "pooled_spearman_rho": 0.756752,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.028431,
+              "rmse": 0.04187,
+              "r2": 0.778385,
+              "median_ae": 0.019808,
+              "spearman_rho": 0.75675
+            },
+            "digits": {
+              "mae": 0.098085,
+              "rmse": 0.14254,
+              "r2": 0.119217,
+              "median_ae": 0.058301,
+              "spearman_rho": 0.804024
+            },
+            "iris": {
+              "mae": 0.009922,
+              "rmse": 0.021011,
+              "r2": 0.82844,
+              "median_ae": 0.002668,
+              "spearman_rho": 0.831403
+            },
+            "wine": {
+              "mae": 0.013596,
+              "rmse": 0.02719,
+              "r2": 0.807307,
+              "median_ae": 0.002835,
+              "spearman_rho": 0.771565
+            }
+          },
+          "worst_case_abs_error": 0.445723,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "59be1643-4b8f-4dfa-8bd9-d8dbf1661c26"
+        },
+        {
+          "run": "train_seconds_lodo",
+          "candidate": "model_family_median",
+          "n_oof": 241,
+          "n_folds": 4,
+          "fold_mean_mae": 0.044944,
+          "fold_mean_rmse": 0.073379,
+          "fold_mean_r2": 0.388409,
+          "pooled_mae": 0.044832,
+          "pooled_rmse": 0.092273,
+          "pooled_r2": 0.283634,
+          "pooled_median_ae": 0.013637,
+          "pooled_spearman_rho": 0.544881,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.020731,
+              "rmse": 0.049976,
+              "r2": 0.684277,
+              "median_ae": 0.004922,
+              "spearman_rho": 0.785528
+            },
+            "digits": {
+              "mae": 0.116225,
+              "rmse": 0.169552,
+              "r2": -0.246231,
+              "median_ae": 0.061549,
+              "spearman_rho": 0.87541
+            },
+            "iris": {
+              "mae": 0.021062,
+              "rmse": 0.036543,
+              "r2": 0.481036,
+              "median_ae": 0.006395,
+              "spearman_rho": 0.61306
+            },
+            "wine": {
+              "mae": 0.02176,
+              "rmse": 0.037445,
+              "r2": 0.634554,
+              "median_ae": 0.009587,
+              "spearman_rho": 0.742214
+            }
+          },
+          "worst_case_abs_error": 0.488713,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "af627852-5b50-42ee-9282-f560a6c649da"
+        },
+        {
+          "run": "train_seconds_lodo",
+          "candidate": "ridge_10.0",
+          "n_oof": 241,
+          "n_folds": 4,
+          "fold_mean_mae": 0.056781,
+          "fold_mean_rmse": 0.076724,
+          "fold_mean_r2": 0.333663,
+          "pooled_mae": 0.057177,
+          "pooled_rmse": 0.093529,
+          "pooled_r2": 0.263992,
+          "pooled_median_ae": 0.029899,
+          "pooled_spearman_rho": 0.641294,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.042927,
+              "rmse": 0.06015,
+              "r2": 0.542636,
+              "median_ae": 0.027265,
+              "spearman_rho": 0.576784
+            },
+            "digits": {
+              "mae": 0.119061,
+              "rmse": 0.166951,
+              "r2": -0.208292,
+              "median_ae": 0.079856,
+              "spearman_rho": 0.656736
+            },
+            "iris": {
+              "mae": 0.030789,
+              "rmse": 0.035165,
+              "r2": 0.519437,
+              "median_ae": 0.028882,
+              "spearman_rho": 0.594661
+            },
+            "wine": {
+              "mae": 0.034349,
+              "rmse": 0.044629,
+              "r2": 0.480872,
+              "median_ae": 0.027329,
+              "spearman_rho": 0.811194
+            }
+          },
+          "worst_case_abs_error": 0.482465,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "af627852-5b50-42ee-9282-f560a6c649da"
+        },
+        {
+          "run": "train_seconds_lodo",
+          "candidate": "ridge_1.0",
+          "n_oof": 241,
+          "n_folds": 4,
+          "fold_mean_mae": 0.060566,
+          "fold_mean_rmse": 0.077304,
+          "fold_mean_r2": 0.293205,
+          "pooled_mae": 0.060439,
+          "pooled_rmse": 0.095532,
+          "pooled_r2": 0.232133,
+          "pooled_median_ae": 0.036313,
+          "pooled_spearman_rho": 0.625012,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.034194,
+              "rmse": 0.045699,
+              "r2": 0.735997,
+              "median_ae": 0.025535,
+              "spearman_rho": 0.73467
+            },
+            "digits": {
+              "mae": 0.135263,
+              "rmse": 0.174336,
+              "r2": -0.317551,
+              "median_ae": 0.098602,
+              "spearman_rho": 0.816585
+            },
+            "iris": {
+              "mae": 0.034671,
+              "rmse": 0.03852,
+              "r2": 0.423371,
+              "median_ae": 0.036511,
+              "spearman_rho": 0.711606
+            },
+            "wine": {
+              "mae": 0.038137,
+              "rmse": 0.050663,
+              "r2": 0.331003,
+              "median_ae": 0.031714,
+              "spearman_rho": 0.847877
+            }
+          },
+          "worst_case_abs_error": 0.477524,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "59be1643-4b8f-4dfa-8bd9-d8dbf1661c26"
+        },
+        {
+          "run": "train_seconds_lodo",
+          "candidate": "ridge_0.1",
+          "n_oof": 241,
+          "n_folds": 4,
+          "fold_mean_mae": 0.063369,
+          "fold_mean_rmse": 0.079636,
+          "fold_mean_r2": 0.247369,
+          "pooled_mae": 0.06345,
+          "pooled_rmse": 0.097079,
+          "pooled_r2": 0.207062,
+          "pooled_median_ae": 0.039542,
+          "pooled_spearman_rho": 0.621641,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.039821,
+              "rmse": 0.049818,
+              "r2": 0.686272,
+              "median_ae": 0.033579,
+              "spearman_rho": 0.750687
+            },
+            "digits": {
+              "mae": 0.137182,
+              "rmse": 0.175179,
+              "r2": -0.330328,
+              "median_ae": 0.100869,
+              "spearman_rho": 0.83526
+            },
+            "iris": {
+              "mae": 0.035055,
+              "rmse": 0.03893,
+              "r2": 0.411013,
+              "median_ae": 0.037196,
+              "spearman_rho": 0.739367
+            },
+            "wine": {
+              "mae": 0.041418,
+              "rmse": 0.054616,
+              "r2": 0.222521,
+              "median_ae": 0.031921,
+              "spearman_rho": 0.830202
+            }
+          },
+          "worst_case_abs_error": 0.488213,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "59be1643-4b8f-4dfa-8bd9-d8dbf1661c26"
+        },
+        {
+          "run": "train_seconds_lodo",
+          "candidate": "global_median",
+          "n_oof": 241,
+          "n_folds": 4,
+          "fold_mean_mae": 0.065557,
+          "fold_mean_rmse": 0.106266,
+          "fold_mean_r2": -0.323374,
+          "pooled_mae": 0.065978,
+          "pooled_rmse": 0.123906,
+          "pooled_r2": -0.291741,
+          "pooled_median_ae": 0.013774,
+          "pooled_spearman_rho": -0.417775,
+          "per_dataset": {
+            "breast_cancer": {
+              "mae": 0.046747,
+              "rmse": 0.097669,
+              "r2": -0.205867,
+              "median_ae": 0.007085,
+              "spearman_rho": null
+            },
+            "digits": {
+              "mae": 0.145312,
+              "rmse": 0.20962,
+              "r2": -0.904833,
+              "median_ae": 0.085668,
+              "spearman_rho": null
+            },
+            "iris": {
+              "mae": 0.033389,
+              "rmse": 0.052653,
+              "r2": -0.077404,
+              "median_ae": 0.014073,
+              "spearman_rho": null
+            },
+            "wine": {
+              "mae": 0.036781,
+              "rmse": 0.065123,
+              "r2": -0.105391,
+              "median_ae": 0.013265,
+              "spearman_rho": null
+            }
+          },
+          "worst_case_abs_error": 0.616306,
+          "worst_case_dataset": "digits",
+          "worst_case_record_id": "af627852-5b50-42ee-9282-f560a6c649da"
+        }
+      ]
+    }
+  },
+  "verifier": {
+    "joint": {
+      "run": "verifier_joint",
+      "path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\verifier\\output\\verifier_cv_joint_oof_predictions.jsonl",
+      "sha256": "2f0430ebb0f29616fe18696ffd51ac2a498f6a747b8ab371ed17d68164c59809",
+      "total_oof_rows": 5190,
+      "expected_oof_rows": 5190,
+      "duplicate_count": 0,
+      "n_candidates": 6,
+      "warnings_recorded": 0,
+      "elapsed_seconds": 11.76,
+      "leaderboard": [
+        {
+          "run": "verifier_joint",
+          "candidate": "tfidf_logreg_c0.1",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.764162,
+          "fold_mean_macro_f1": 0.736382,
+          "pooled_accuracy": 0.764162,
+          "pooled_macro_f1": 0.738846,
+          "pooled_weighted_f1": 0.766771,
+          "false_support_rate": 0.193159,
+          "false_contradiction_rate": 0.160954,
+          "insufficient_evidence_recall": 0.986799,
+          "brier_score": 0.560054,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.730337,
+              "recall": 0.706522,
+              "f1": 0.718232,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.485714,
+              "recall": 0.525773,
+              "f1": 0.50495,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 1.0,
+              "recall": 0.986799,
+              "f1": 0.993355,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 260,
+              "CONTRADICTED": 108,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 92,
+              "CONTRADICTED": 102,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 4,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 299
+            }
+          }
+        },
+        {
+          "run": "verifier_joint",
+          "candidate": "tfidf_logreg_c1",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.758381,
+          "fold_mean_macro_f1": 0.718886,
+          "pooled_accuracy": 0.758382,
+          "pooled_macro_f1": 0.721656,
+          "pooled_weighted_f1": 0.756282,
+          "false_support_rate": 0.2334,
+          "false_contradiction_rate": 0.138599,
+          "insufficient_evidence_recall": 0.983498,
+          "brier_score": 0.377972,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.703325,
+              "recall": 0.747283,
+              "f1": 0.724638,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.471591,
+              "recall": 0.427835,
+              "f1": 0.448649,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 1.0,
+              "recall": 0.983498,
+              "f1": 0.991681,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 275,
+              "CONTRADICTED": 93,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 111,
+              "CONTRADICTED": 83,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 5,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 298
+            }
+          }
+        },
+        {
+          "run": "verifier_joint",
+          "candidate": "tfidf_linsvm_c1",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.764162,
+          "fold_mean_macro_f1": 0.677052,
+          "pooled_accuracy": 0.764162,
+          "pooled_macro_f1": 0.679344,
+          "pooled_weighted_f1": 0.735007,
+          "false_support_rate": 0.313883,
+          "false_contradiction_rate": 0.070045,
+          "insufficient_evidence_recall": 0.993399,
+          "brier_score": null,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.672269,
+              "recall": 0.869565,
+              "f1": 0.758294,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.45977,
+              "recall": 0.206186,
+              "f1": 0.284698,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 0.996689,
+              "recall": 0.993399,
+              "f1": 0.995041,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 320,
+              "CONTRADICTED": 47,
+              "INSUFFICIENT_EVIDENCE": 1
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 154,
+              "CONTRADICTED": 40,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 2,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 301
+            }
+          }
+        },
+        {
+          "run": "verifier_joint",
+          "candidate": "tfidf_logreg_c10",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.774567,
+          "fold_mean_macro_f1": 0.676143,
+          "pooled_accuracy": 0.774566,
+          "pooled_macro_f1": 0.67888,
+          "pooled_weighted_f1": 0.73786,
+          "false_support_rate": 0.327968,
+          "false_contradiction_rate": 0.04769,
+          "insufficient_evidence_recall": 0.986799,
+          "brier_score": 0.334543,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.673347,
+              "recall": 0.913043,
+              "f1": 0.775087,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.522388,
+              "recall": 0.180412,
+              "f1": 0.268199,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 1.0,
+              "recall": 0.986799,
+              "f1": 0.993355,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 336,
+              "CONTRADICTED": 32,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 159,
+              "CONTRADICTED": 35,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 4,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 299
+            }
+          }
+        },
+        {
+          "run": "verifier_joint",
+          "candidate": "tfidf_sgd_log",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.774566,
+          "fold_mean_macro_f1": 0.663081,
+          "pooled_accuracy": 0.774566,
+          "pooled_macro_f1": 0.668225,
+          "pooled_weighted_f1": 0.731417,
+          "false_support_rate": 0.338028,
+          "false_contradiction_rate": 0.040238,
+          "insufficient_evidence_recall": 0.990099,
+          "brier_score": 0.320453,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.669941,
+              "recall": 0.92663,
+              "f1": 0.777651,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.517857,
+              "recall": 0.149485,
+              "f1": 0.232,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 1.0,
+              "recall": 0.990099,
+              "f1": 0.995025,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 341,
+              "CONTRADICTED": 27,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 165,
+              "CONTRADICTED": 29,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 3,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 300
+            }
+          }
+        },
+        {
+          "run": "verifier_joint",
+          "candidate": "dummy_majority",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.425433,
+          "fold_mean_macro_f1": 0.198876,
+          "pooled_accuracy": 0.425434,
+          "pooled_macro_f1": 0.198973,
+          "pooled_weighted_f1": 0.253949,
+          "false_support_rate": 1.0,
+          "false_contradiction_rate": 0.0,
+          "insufficient_evidence_recall": 0.0,
+          "brier_score": 1.149133,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.425434,
+              "recall": 1.0,
+              "f1": 0.596918,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 368,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 194,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 303,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        }
+      ]
+    },
+    "claim_only": {
+      "run": "verifier_claim_only",
+      "path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\verifier\\output\\verifier_cv_claim_only_oof_predictions.jsonl",
+      "sha256": "613184a74ca257b865338e82bcbe4d6eb7372edf81b2f8ae50b1204979d1f612",
+      "total_oof_rows": 5190,
+      "expected_oof_rows": 5190,
+      "duplicate_count": 0,
+      "n_candidates": 6,
+      "warnings_recorded": 0,
+      "elapsed_seconds": 1.741,
+      "leaderboard": [
+        {
+          "run": "verifier_claim_only",
+          "candidate": "tfidf_logreg_c1",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.5237,
+          "fold_mean_macro_f1": 0.493457,
+          "pooled_accuracy": 0.523699,
+          "pooled_macro_f1": 0.493812,
+          "pooled_weighted_f1": 0.509038,
+          "false_support_rate": 0.217304,
+          "false_contradiction_rate": 0.09389,
+          "insufficient_evidence_recall": 0.768977,
+          "brier_score": 0.595832,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.597015,
+              "recall": 0.434783,
+              "f1": 0.503145,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.487805,
+              "recall": 0.309278,
+              "f1": 0.378549,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 0.491561,
+              "recall": 0.768977,
+              "f1": 0.599743,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 160,
+              "CONTRADICTED": 46,
+              "INSUFFICIENT_EVIDENCE": 162
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 55,
+              "CONTRADICTED": 60,
+              "INSUFFICIENT_EVIDENCE": 79
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 53,
+              "CONTRADICTED": 17,
+              "INSUFFICIENT_EVIDENCE": 233
+            }
+          }
+        },
+        {
+          "run": "verifier_claim_only",
+          "candidate": "tfidf_logreg_c10",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.532948,
+          "fold_mean_macro_f1": 0.483926,
+          "pooled_accuracy": 0.532948,
+          "pooled_macro_f1": 0.483768,
+          "pooled_weighted_f1": 0.513094,
+          "false_support_rate": 0.295775,
+          "false_contradiction_rate": 0.064083,
+          "insufficient_evidence_recall": 0.729373,
+          "brier_score": 0.576704,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.575145,
+              "recall": 0.540761,
+              "f1": 0.557423,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.488095,
+              "recall": 0.21134,
+              "f1": 0.294964,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 0.508046,
+              "recall": 0.729373,
+              "f1": 0.598916,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 199,
+              "CONTRADICTED": 29,
+              "INSUFFICIENT_EVIDENCE": 140
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 79,
+              "CONTRADICTED": 41,
+              "INSUFFICIENT_EVIDENCE": 74
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 68,
+              "CONTRADICTED": 14,
+              "INSUFFICIENT_EVIDENCE": 221
+            }
+          }
+        },
+        {
+          "run": "verifier_claim_only",
+          "candidate": "tfidf_linsvm_c1",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.522544,
+          "fold_mean_macro_f1": 0.48285,
+          "pooled_accuracy": 0.522543,
+          "pooled_macro_f1": 0.483,
+          "pooled_weighted_f1": 0.50571,
+          "false_support_rate": 0.243461,
+          "false_contradiction_rate": 0.083458,
+          "insufficient_evidence_recall": 0.755776,
+          "brier_score": null,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.589831,
+              "recall": 0.472826,
+              "f1": 0.524887,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.466667,
+              "recall": 0.252577,
+              "f1": 0.327759,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 0.492473,
+              "recall": 0.755776,
+              "f1": 0.596354,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 174,
+              "CONTRADICTED": 39,
+              "INSUFFICIENT_EVIDENCE": 155
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 64,
+              "CONTRADICTED": 49,
+              "INSUFFICIENT_EVIDENCE": 81
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 57,
+              "CONTRADICTED": 17,
+              "INSUFFICIENT_EVIDENCE": 229
+            }
+          }
+        },
+        {
+          "run": "verifier_claim_only",
+          "candidate": "tfidf_sgd_log",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.52948,
+          "fold_mean_macro_f1": 0.478634,
+          "pooled_accuracy": 0.52948,
+          "pooled_macro_f1": 0.478166,
+          "pooled_weighted_f1": 0.507791,
+          "false_support_rate": 0.279678,
+          "false_contradiction_rate": 0.058122,
+          "insufficient_evidence_recall": 0.745875,
+          "brier_score": 0.587672,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.581325,
+              "recall": 0.524457,
+              "f1": 0.551429,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.5,
+              "recall": 0.201031,
+              "f1": 0.286765,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 0.496703,
+              "recall": 0.745875,
+              "f1": 0.596306,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 193,
+              "CONTRADICTED": 28,
+              "INSUFFICIENT_EVIDENCE": 147
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 73,
+              "CONTRADICTED": 39,
+              "INSUFFICIENT_EVIDENCE": 82
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 66,
+              "CONTRADICTED": 11,
+              "INSUFFICIENT_EVIDENCE": 226
+            }
+          }
+        },
+        {
+          "run": "verifier_claim_only",
+          "candidate": "tfidf_logreg_c0.1",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.499422,
+          "fold_mean_macro_f1": 0.470811,
+          "pooled_accuracy": 0.499422,
+          "pooled_macro_f1": 0.472077,
+          "pooled_weighted_f1": 0.48108,
+          "false_support_rate": 0.160966,
+          "false_contradiction_rate": 0.116244,
+          "insufficient_evidence_recall": 0.785479,
+          "brier_score": 0.65236,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.617225,
+              "recall": 0.350543,
+              "f1": 0.44714,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.454545,
+              "recall": 0.335052,
+              "f1": 0.385757,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 0.463938,
+              "recall": 0.785479,
+              "f1": 0.583333,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 129,
+              "CONTRADICTED": 56,
+              "INSUFFICIENT_EVIDENCE": 183
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 37,
+              "CONTRADICTED": 65,
+              "INSUFFICIENT_EVIDENCE": 92
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 43,
+              "CONTRADICTED": 22,
+              "INSUFFICIENT_EVIDENCE": 238
+            }
+          }
+        },
+        {
+          "run": "verifier_claim_only",
+          "candidate": "dummy_majority",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.425433,
+          "fold_mean_macro_f1": 0.198876,
+          "pooled_accuracy": 0.425434,
+          "pooled_macro_f1": 0.198973,
+          "pooled_weighted_f1": 0.253949,
+          "false_support_rate": 1.0,
+          "false_contradiction_rate": 0.0,
+          "insufficient_evidence_recall": 0.0,
+          "brier_score": 1.149133,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.425434,
+              "recall": 1.0,
+              "f1": 0.596918,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 368,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 194,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 303,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        }
+      ]
+    },
+    "evidence_only": {
+      "run": "verifier_evidence_only",
+      "path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\phase10_2_2\\verifier\\output\\verifier_cv_evidence_only_oof_predictions.jsonl",
+      "sha256": "12fdd24cbc3267eee85aba7ee3bde0d1ca087e0bc0d130f6e3cdbe2afd39f7b4",
+      "total_oof_rows": 5190,
+      "expected_oof_rows": 5190,
+      "duplicate_count": 0,
+      "n_candidates": 6,
+      "warnings_recorded": 0,
+      "elapsed_seconds": 9.553,
+      "leaderboard": [
+        {
+          "run": "verifier_evidence_only",
+          "candidate": "tfidf_logreg_c0.1",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.772254,
+          "fold_mean_macro_f1": 0.740158,
+          "pooled_accuracy": 0.772254,
+          "pooled_macro_f1": 0.743678,
+          "pooled_weighted_f1": 0.773179,
+          "false_support_rate": 0.191147,
+          "false_contradiction_rate": 0.152012,
+          "insufficient_evidence_recall": 1.0,
+          "brier_score": 0.494122,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.736842,
+              "recall": 0.722826,
+              "f1": 0.729767,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.492537,
+              "recall": 0.510309,
+              "f1": 0.501266,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 266,
+              "CONTRADICTED": 102,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 95,
+              "CONTRADICTED": 99,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 0,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 303
+            }
+          }
+        },
+        {
+          "run": "verifier_evidence_only",
+          "candidate": "tfidf_logreg_c1",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.768786,
+          "fold_mean_macro_f1": 0.727428,
+          "pooled_accuracy": 0.768786,
+          "pooled_macro_f1": 0.730657,
+          "pooled_weighted_f1": 0.765562,
+          "false_support_rate": 0.221328,
+          "false_contradiction_rate": 0.134128,
+          "insufficient_evidence_recall": 1.0,
+          "brier_score": 0.320388,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.716495,
+              "recall": 0.755435,
+              "f1": 0.73545,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.482759,
+              "recall": 0.43299,
+              "f1": 0.456522,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 278,
+              "CONTRADICTED": 90,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 110,
+              "CONTRADICTED": 84,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 0,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 303
+            }
+          }
+        },
+        {
+          "run": "verifier_evidence_only",
+          "candidate": "tfidf_linsvm_c1",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.77341,
+          "fold_mean_macro_f1": 0.673543,
+          "pooled_accuracy": 0.77341,
+          "pooled_macro_f1": 0.67824,
+          "pooled_weighted_f1": 0.737558,
+          "false_support_rate": 0.31992,
+          "false_contradiction_rate": 0.055142,
+          "insufficient_evidence_recall": 1.0,
+          "brier_score": null,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.67551,
+              "recall": 0.899457,
+              "f1": 0.771562,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.486111,
+              "recall": 0.180412,
+              "f1": 0.263158,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 331,
+              "CONTRADICTED": 37,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 159,
+              "CONTRADICTED": 35,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 0,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 303
+            }
+          }
+        },
+        {
+          "run": "verifier_evidence_only",
+          "candidate": "tfidf_logreg_c10",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.776878,
+          "fold_mean_macro_f1": 0.660861,
+          "pooled_accuracy": 0.776879,
+          "pooled_macro_f1": 0.666185,
+          "pooled_weighted_f1": 0.73113,
+          "false_support_rate": 0.336016,
+          "false_contradiction_rate": 0.038748,
+          "insufficient_evidence_recall": 1.0,
+          "brier_score": 0.317645,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.671906,
+              "recall": 0.929348,
+              "f1": 0.779932,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.509434,
+              "recall": 0.139175,
+              "f1": 0.218623,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 342,
+              "CONTRADICTED": 26,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 167,
+              "CONTRADICTED": 27,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 0,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 303
+            }
+          }
+        },
+        {
+          "run": "verifier_evidence_only",
+          "candidate": "tfidf_sgd_log",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.772254,
+          "fold_mean_macro_f1": 0.64955,
+          "pooled_accuracy": 0.772254,
+          "pooled_macro_f1": 0.65523,
+          "pooled_weighted_f1": 0.723047,
+          "false_support_rate": 0.344064,
+          "false_contradiction_rate": 0.038748,
+          "insufficient_evidence_recall": 1.0,
+          "brier_score": 0.295645,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.666667,
+              "recall": 0.929348,
+              "f1": 0.77639,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.469388,
+              "recall": 0.118557,
+              "f1": 0.1893,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 342,
+              "CONTRADICTED": 26,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 171,
+              "CONTRADICTED": 23,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 0,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 303
+            }
+          }
+        },
+        {
+          "run": "verifier_evidence_only",
+          "candidate": "dummy_majority",
+          "n_oof": 865,
+          "n_folds": 5,
+          "fold_mean_accuracy": 0.425433,
+          "fold_mean_macro_f1": 0.198876,
+          "pooled_accuracy": 0.425434,
+          "pooled_macro_f1": 0.198973,
+          "pooled_weighted_f1": 0.253949,
+          "false_support_rate": 1.0,
+          "false_contradiction_rate": 0.0,
+          "insufficient_evidence_recall": 0.0,
+          "brier_score": 1.149133,
+          "per_class": {
+            "SUPPORTED": {
+              "precision": 0.425434,
+              "recall": 1.0,
+              "f1": 0.596918,
+              "support": 368
+            },
+            "CONTRADICTED": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 194
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 303
+            }
+          },
+          "confusion_matrix": {
+            "SUPPORTED": {
+              "SUPPORTED": 368,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "CONTRADICTED": {
+              "SUPPORTED": 194,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            },
+            "INSUFFICIENT_EVIDENCE": {
+              "SUPPORTED": 303,
+              "CONTRADICTED": 0,
+              "INSUFFICIENT_EVIDENCE": 0
+            }
+          }
+        }
+      ]
+    },
+    "paired_joint_vs_evidence_only_c01": {
+      "matched_examples": 865,
+      "both_correct": 656,
+      "both_wrong": 192,
+      "joint_correct_evidence_wrong": 5,
+      "evidence_correct_joint_wrong": 12,
+      "accuracy_delta_joint_minus_evidence": -0.008092
+    }
+  }
+}

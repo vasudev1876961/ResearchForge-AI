@@ -1,0 +1,47 @@
+{
+  "total_predictor_records": 241,
+  "breakdown_by_source": {
+    "phase9_1_observations": 204,
+    "phase5_benchmark": 27,
+    "phase6_hpo_pilot": 10
+  },
+  "target_eligibility": {
+    "macro_f1_strict_p91_only": 204,
+    "macro_f1_p91_plus_p5_compatible_test_set": 231,
+    "macro_f1_phase6_validation_excluded": 10,
+    "train_seconds_all_observed": 241,
+    "train_seconds_80_20_split_only": 231
+  },
+  "phase5_reconciliation": {
+    "count": 27,
+    "matched_in_experiment_runs_v5": 0,
+    "target_stored_in": "record.label",
+    "protocol": "stratified_80_20_held_out_test",
+    "compatible_with_p91_test_macro_f1": true,
+    "missing_in_training_records_v9_features": [
+      "hyperparameters",
+      "seed",
+      "observed_macro_f1"
+    ]
+  },
+  "phase6_reconciliation": {
+    "count": 10,
+    "target_stored_in": "record.label",
+    "protocol": "stratified_60_20_20_validation_split",
+    "compatible_with_p91_test_macro_f1": false,
+    "reason": "Validation-split macro_f1 (60% train) must not be mixed with held-out test macro_f1 (80% train)."
+  },
+  "unique_p91_config_groups": 68,
+  "hyperparameter_keys_present_in_p91": {
+    "C": 108,
+    "kernel": 48,
+    "max_depth": 84,
+    "max_iter": 60,
+    "n_estimators": 48,
+    "penalty": 60,
+    "probability": 48,
+    "solver": 60,
+    "strategy": 12
+  },
+  "notes": "Repeated seeds are preserved and grouped by (dataset_id, model_id, canonical_hyperparameters)."
+}

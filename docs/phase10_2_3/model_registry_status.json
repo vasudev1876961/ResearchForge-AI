@@ -1,0 +1,62 @@
+{
+  "live_sqlite_schema_version": "10.0.0",
+  "registered_models": 3,
+  "promoted_models": 0,
+  "active_runtime_path": "deterministic_fallback",
+  "entries": [
+    {
+      "schema_version": "1.0.0",
+      "model_id": "p1022-predictor-macro-f1-et-100",
+      "component": "EXPERIMENT_PREDICTOR",
+      "model_family": "et_100",
+      "version": "10.2.2-exp-macro_f1",
+      "artifact_sha256": "e959d8abf9c736e9394e2e7b5ae91615920cdc3a5ffccb8e85141aeee04f858b",
+      "dataset_version": "phase9_2-reconciled-v2-204",
+      "feature_schema_version": "2.0.0",
+      "metrics": {
+        "grouped_fold_mean_mae": 0.017192,
+        "grouped_fold_mean_r2": 0.969262,
+        "lodo_fold_mean_mae": 0.059065,
+        "lodo_fold_mean_r2": 0.739131
+      },
+      "status": "EVALUATED",
+      "is_promoted": false,
+      "registered_at": "2026-12-29T10:58:58.656030Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "model_id": "p1022-predictor-train-seconds-gb-100",
+      "component": "EXPERIMENT_PREDICTOR",
+      "model_family": "gb_100",
+      "version": "10.2.2-exp-train_seconds",
+      "artifact_sha256": "09a023efc7904cdbf9315ff165f99001db2063bbe97bce248fc51316cb08910e",
+      "dataset_version": "phase9_2-reconciled-v2-241",
+      "feature_schema_version": "2.0.0",
+      "metrics": {
+        "lodo_fold_mean_mae": 0.036494,
+        "lodo_fold_mean_r2": 0.652977
+      },
+      "status": "EVALUATED",
+      "is_promoted": false,
+      "registered_at": "2026-12-29T10:58:58.656030Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "model_id": "p1022-verifier-tfidf-logreg-c1",
+      "component": "SCIENTIFIC_VERIFIER",
+      "model_family": "tfidf_logreg_c1",
+      "version": "10.2.2-exp-shortcut-blocked",
+      "artifact_sha256": "67331ff1e1b3d75bef6ad492aa1d13eb076e786dbba99c89687ac56327f74f04",
+      "dataset_version": "scifact-v1.0-official-train-dedup-865",
+      "feature_schema_version": "1.1.0",
+      "metrics": {
+        "joint_fold_mean_accuracy": 0.758381,
+        "joint_fold_mean_macro_f1": 0.718886,
+        "evidence_only_c01_macro_f1": 0.740158
+      },
+      "status": "REJECTED",
+      "is_promoted": false,
+      "registered_at": "2026-12-29T10:58:58.656030Z"
+    }
+  ]
+}

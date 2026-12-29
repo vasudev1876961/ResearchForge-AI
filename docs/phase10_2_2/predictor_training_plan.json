@@ -1,0 +1,22 @@
+{
+  "component": "EXPERIMENT_PREDICTOR",
+  "schema_version": "2.0.0",
+  "candidates": [
+    "global_median",
+    "model_family_median",
+    "ridge_0.1",
+    "ridge_1.0",
+    "ridge_10.0",
+    "rf_100",
+    "rf_200",
+    "gb_100",
+    "et_100"
+  ],
+  "protocols": {
+    "lodo_macro_f1": {"records": 204, "folds": 4, "planned_fits": 36, "est_cpu_seconds": 5.4},
+    "grouped_macro_f1": {"records": 204, "folds": 5, "planned_fits": 45, "est_cpu_seconds": 6.8},
+    "lodo_train_seconds": {"records": 241, "folds": 4, "planned_fits": 36, "est_cpu_seconds": 5.4},
+    "final_macro_f1": {"records": 204, "folds": 1, "planned_fits": 1, "est_cpu_seconds": 0.2},
+    "final_train_seconds": {"records": 241, "folds": 1, "planned_fits": 1, "est_cpu_seconds": 0.2}
+  }
+}

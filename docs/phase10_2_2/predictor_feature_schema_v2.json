@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.0.0",
+  "ablation_sets": {
+    "v1_four_features": ["n_samples", "n_features", "n_classes", "model_family"],
+    "v2_with_hparams": [
+      "n_samples", "n_features", "n_classes", "model_family",
+      "hp_C", "hp_n_estimators", "hp_max_depth", "hp_min_samples_split", "hp_min_samples_leaf",
+      "hp_kernel", "hp_solver", "hp_C_present", "hp_n_estimators_present", "hp_max_depth_present"
+    ],
+    "v2_full": [
+      "n_samples", "n_features", "n_classes", "train_samples", "eval_samples",
+      "train_split_fraction", "modality", "model_family",
+      "hp_C", "hp_n_estimators", "hp_max_depth", "hp_min_samples_split", "hp_min_samples_leaf",
+      "hp_kernel", "hp_solver", "hp_C_present", "hp_n_estimators_present", "hp_max_depth_present",
+      "random_seed", "seed_present", "cpus_allocated", "threads_limit", "memory_limit_mb"
+    ]
+  },
+  "forbidden_leakage_prefixes": ["observed_", "test_", "val_", "oof_"],
+  "imputation_policy": "SimpleImputer fitted strictly within each training fold; explicit *_present indicators distinguish missing vs not-applicable."
+}

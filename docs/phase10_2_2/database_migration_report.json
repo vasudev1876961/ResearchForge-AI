@@ -1,0 +1,46 @@
+{
+  "migrated_at_utc": "2026-12-29T06:18:00.228579+00:00",
+  "live_db_path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\data\\researchforge.sqlite3",
+  "backup_path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\backups\\researchforge_pre_v10_20261229T061759Z.sqlite3",
+  "backup_sha256": "b828109074bf2ab036b799226b4531f8acbbdeffca4f8cadb2af82cefb86f50e",
+  "pre_migration": {
+    "schema_version": "9.0.0",
+    "integrity_check": [
+      "ok"
+    ],
+    "foreign_key_violations": 0,
+    "sha256": "e2715921c2ee7ab0c6061d0741626b9985ce6194ad418cf651954427dd656960",
+    "table_count": 37,
+    "total_rows": 3600
+  },
+  "disposable_copy_validation": {
+    "pass1": {
+      "schema_version": "10.0.0",
+      "integrity_check": [
+        "ok"
+      ],
+      "foreign_key_violations": 0
+    },
+    "pass2_idempotent": {
+      "schema_version": "10.0.0",
+      "integrity_check": [
+        "ok"
+      ],
+      "foreign_key_violations": 0
+    },
+    "model_registry_entries": 0
+  },
+  "post_migration": {
+    "schema_version": "10.0.0",
+    "integrity_check": [
+      "ok"
+    ],
+    "foreign_key_violations": 0,
+    "sha256": "f0631bd1d51dad38bb8688a4364ec0f29590662d74bd9af2dc72e68b2b16b3f8",
+    "table_count": 38,
+    "total_rows": 3600,
+    "model_registry_entries": 0,
+    "historical_row_count_mismatches": {}
+  },
+  "status": "MIGRATED_AND_VERIFIED"
+}

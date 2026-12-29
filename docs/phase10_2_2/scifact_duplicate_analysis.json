@@ -1,0 +1,129 @@
+{
+  "total_duplicate_text_groups": 5,
+  "cross_split_duplicate_groups": 2,
+  "duplicate_groups": [
+    {
+      "count": 2,
+      "splits": [
+        "train"
+      ],
+      "cross_split": false,
+      "entries": [
+        {
+          "source_id": "scifact:train:85:7521113",
+          "split": "train",
+          "claim_id": "85",
+          "doc_id": "7521113",
+          "label": "SUPPORTED"
+        },
+        {
+          "source_id": "scifact:train:86:7521113",
+          "split": "train",
+          "claim_id": "86",
+          "doc_id": "7521113",
+          "label": "SUPPORTED"
+        }
+      ],
+      "text_preview": "Claim: Adult tissue-resident macrophages are seeded before birth. | Evidence: Mononuclear phagocytes, including monocytes, macrophages, and "
+    },
+    {
+      "count": 2,
+      "splits": [
+        "train"
+      ],
+      "cross_split": false,
+      "entries": [
+        {
+          "source_id": "scifact:train:85:22406695",
+          "split": "train",
+          "claim_id": "85",
+          "doc_id": "22406695",
+          "label": "SUPPORTED"
+        },
+        {
+          "source_id": "scifact:train:86:22406695",
+          "split": "train",
+          "claim_id": "86",
+          "doc_id": "22406695",
+          "label": "SUPPORTED"
+        }
+      ],
+      "text_preview": "Claim: Adult tissue-resident macrophages are seeded before birth. | Evidence: Macrophages are distributed in tissues throughout the body and"
+    },
+    {
+      "count": 2,
+      "splits": [
+        "train"
+      ],
+      "cross_split": false,
+      "entries": [
+        {
+          "source_id": "scifact:train:89:none",
+          "split": "train",
+          "claim_id": "89",
+          "doc_id": "none",
+          "label": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "source_id": "scifact:train:90:none",
+          "split": "train",
+          "claim_id": "90",
+          "doc_id": "none",
+          "label": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "text_preview": "Claim: Adult tissue-resident macrophages stem from the embryonal yolk sac and fetal liver."
+    },
+    {
+      "count": 2,
+      "splits": [
+        "dev",
+        "train"
+      ],
+      "cross_split": true,
+      "entries": [
+        {
+          "source_id": "scifact:train:871:none",
+          "split": "train",
+          "claim_id": "871",
+          "doc_id": "none",
+          "label": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "source_id": "scifact:dev:870:none",
+          "split": "dev",
+          "claim_id": "870",
+          "doc_id": "none",
+          "label": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "text_preview": "Claim: Obesity decreases life quality."
+    },
+    {
+      "count": 2,
+      "splits": [
+        "dev",
+        "train"
+      ],
+      "cross_split": true,
+      "entries": [
+        {
+          "source_id": "scifact:train:1291:none",
+          "split": "train",
+          "claim_id": "1291",
+          "doc_id": "none",
+          "label": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "source_id": "scifact:dev:1292:none",
+          "split": "dev",
+          "claim_id": "1292",
+          "doc_id": "none",
+          "label": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "text_preview": "Claim: There is no association between HNF4A mutations and diabetes risks."
+    }
+  ],
+  "contamination_policy": "Preserve official SciFact files unmodified. During corrected train-only CV, deduplicate exact full texts inside train; exclude cross-split duplicate train records from eval comparisons or flag them explicitly."
+}

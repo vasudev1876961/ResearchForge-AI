@@ -1,0 +1,77 @@
+{
+  "schema_version": "2.0.0",
+  "total_records": 241,
+  "features": {
+    "n_samples": {
+      "available": 241,
+      "missing": 0,
+      "source": "dataset_metadata"
+    },
+    "n_features": {
+      "available": 241,
+      "missing": 0,
+      "source": "dataset_metadata"
+    },
+    "n_classes": {
+      "available": 241,
+      "missing": 0,
+      "source": "dataset_metadata"
+    },
+    "train_samples": {
+      "available": 241,
+      "missing": 0,
+      "source": "known_split_protocol"
+    },
+    "train_split_fraction": {
+      "available": 241,
+      "missing": 0,
+      "source": "0.80 (p5/p9.1) or 0.60 (p6)"
+    },
+    "model_family": {
+      "available": 241,
+      "missing": 0,
+      "source": "features.model_id"
+    },
+    "hyperparameter_C": {
+      "available": 108,
+      "not_applicable_or_missing": 133
+    },
+    "hyperparameter_n_estimators": {
+      "available": 48,
+      "not_applicable_or_missing": 193
+    },
+    "hyperparameter_max_depth": {
+      "available": 84,
+      "not_applicable_or_missing": 157
+    },
+    "hyperparameter_kernel": {
+      "available": 48,
+      "not_applicable_or_missing": 193
+    },
+    "hyperparameter_solver": {
+      "available": 60,
+      "not_applicable_or_missing": 181
+    },
+    "random_seed": {
+      "available": 204,
+      "missing": 37,
+      "source": "features.seed"
+    },
+    "cpus_allocated": {
+      "available": 241,
+      "missing": 0,
+      "source": "sandbox_policy (1.0)"
+    },
+    "threads_limit": {
+      "available": 241,
+      "missing": 0,
+      "source": "sandbox_policy (1)"
+    },
+    "memory_limit_mb": {
+      "available": 241,
+      "missing": 0,
+      "source": "sandbox_policy (512)"
+    }
+  },
+  "target_leakage_audit": "PASS \u2014 zero post-execution metrics included in input features."
+}

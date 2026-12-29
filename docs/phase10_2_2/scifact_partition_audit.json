@@ -1,0 +1,26 @@
+{
+  "dataset": "SciFact v1.0",
+  "license_spdx": "CC-BY-4.0",
+  "total_records": 1189,
+  "official_split_counts": {
+    "train": 868,
+    "dev": 321
+  },
+  "official_split_label_counts": {
+    "dev|CONTRADICTED": 71,
+    "dev|INSUFFICIENT_EVIDENCE": 112,
+    "dev|SUPPORTED": 138,
+    "train|CONTRADICTED": 194,
+    "train|INSUFFICIENT_EVIDENCE": 304,
+    "train|SUPPORTED": 370
+  },
+  "train_unique_claims": 809,
+  "dev_unique_claims": 300,
+  "train_dev_claim_overlap": 0,
+  "train_real_docs": 365,
+  "dev_real_docs": 182,
+  "train_dev_real_doc_overlap": 110,
+  "insufficient_evidence_construction": "Official SciFact records with empty evidence dict (NO_INFO / doc_id='none') are normalized to INSUFFICIENT_EVIDENCE.",
+  "dev_prior_exposure_note": "Official dev (321 records) was previously included in the exploratory Phase 10.2 5-fold CV run; it is now held out from training and must be documented as previously exposed.",
+  "frozen_60_case_benchmark_excluded": true
+}

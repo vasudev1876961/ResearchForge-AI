@@ -1,7 +1,8 @@
-"""Phase 10.0-10.2.1 shared training infrastructure, Predictor & Verifier contracts."""
+"""Phase 10.0-10.2.2 shared training infrastructure, Predictor & Verifier contracts."""
 
 from researchforge.training.artifacts import (
     ALLOWED_SERIALIZATION_FORMATS,
+    DEFAULT_MAX_ARTIFACT_BYTES,
     compute_sha256,
     verify_model_artifact,
 )
@@ -15,6 +16,27 @@ from researchforge.training.contracts import (
     TrainingProgress,
     VerifierInferenceRequest,
     VerifierInferenceResult,
+)
+from researchforge.training.evaluation import (
+    compute_regression_metrics,
+    compute_verifier_metrics,
+    spearman_correlation,
+)
+from researchforge.training.features import (
+    ABLATION_SETS,
+    DATASET_META_V2,
+    FORBIDDEN_LEAKAGE_PREFIXES,
+    PREDICTOR_FEATURE_SCHEMA_V2_VERSION,
+    assert_no_target_leakage,
+    build_predictor_feature_row,
+)
+from researchforge.training.grouping import (
+    assign_claim_doc_components,
+    component_size_summary,
+    compute_group_overlap,
+    deduplicate_train_texts,
+    parse_scifact_source_id,
+    partition_scifact_official,
 )
 from researchforge.training.lifecycle import (
     ALLOWED_TRAINING_TRANSITIONS,
@@ -38,6 +60,7 @@ from researchforge.training.predictor import (
     predictor_infer,
     resolve_predictor_candidates,
 )
+from researchforge.training.selection import SelectionGuardResult, validate_final_selection
 from researchforge.training.storage import TRAINING_SCHEMA_VERSION, ModelRegistryStore
 from researchforge.training.verifier import (
     VERIFIER_ACTIVE_CANDIDATES,
@@ -52,13 +75,18 @@ from researchforge.training.verifier import (
 )
 
 __all__ = [
+    "ABLATION_SETS",
     "ALLOWED_SERIALIZATION_FORMATS",
     "ALLOWED_TRAINING_TRANSITIONS",
+    "DATASET_META_V2",
+    "DEFAULT_MAX_ARTIFACT_BYTES",
+    "FORBIDDEN_LEAKAGE_PREFIXES",
     "PREDICTOR_ACTIVE_CANDIDATES",
     "PREDICTOR_ACTIVE_FEATURES",
     "PREDICTOR_CANDIDATES",
     "PREDICTOR_DATASET_META",
     "PREDICTOR_FEATURES",
+    "PREDICTOR_FEATURE_SCHEMA_V2_VERSION",
     "PREDICTOR_FEATURE_SCHEMA_VERSION",
     "PREDICTOR_TARGETS",
     "TRAINING_SCHEMA_VERSION",
@@ -72,22 +100,35 @@ __all__ = [
     "ModelTrainingConfig",
     "PredictorInferenceRequest",
     "PredictorInferenceResult",
+    "SelectionGuardResult",
     "TrainingApproval",
     "TrainingLifecycleState",
     "TrainingProgress",
     "VerifierInferenceRequest",
     "VerifierInferenceResult",
+    "assert_no_target_leakage",
+    "assign_claim_doc_components",
     "build_predictor_dry_run_plan",
+    "build_predictor_feature_row",
     "build_verifier_dry_run_plan",
     "check_predictor_ood",
+    "component_size_summary",
+    "compute_group_overlap",
+    "compute_regression_metrics",
     "compute_sha256",
+    "compute_verifier_metrics",
     "config_sha256",
     "create_training_approval",
+    "deduplicate_train_texts",
     "filter_predictor_eligible_records",
+    "parse_scifact_source_id",
+    "partition_scifact_official",
     "predictor_fallback_infer",
     "predictor_infer",
     "resolve_predictor_candidates",
     "resolve_verifier_candidates",
+    "spearman_correlation",
+    "validate_final_selection",
     "validate_training_transition",
     "verifier_fallback_infer",
     "verifier_infer",

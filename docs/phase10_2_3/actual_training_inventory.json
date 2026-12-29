@@ -1,0 +1,13 @@
+{
+  "phase": "10.2.3",
+  "cv_runs_verified": 6,
+  "final_artifacts_verified": 3,
+  "all_sha256_match": true,
+  "all_sizes_match": true,
+  "predictor_macro_f1_lodo_top": "model_family_median",
+  "predictor_macro_f1_grouped_top": "et_100",
+  "predictor_train_seconds_lodo_top": "rf_100",
+  "verifier_joint_top": "tfidf_logreg_c0.1",
+  "verifier_evidence_only_top": "tfidf_logreg_c0.1",
+  "verifier_claim_only_top": "tfidf_logreg_c1"
+}

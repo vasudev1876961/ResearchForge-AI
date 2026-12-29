@@ -1,0 +1,25 @@
+{
+  "train_records": 865,
+  "label_counts": {
+    "INSUFFICIENT_EVIDENCE": 303,
+    "CONTRADICTED": 194,
+    "SUPPORTED": 368
+  },
+  "empty_or_placeholder_evidence_by_label": {
+    "INSUFFICIENT_EVIDENCE": 303
+  },
+  "doc_id_none_by_label": {
+    "INSUFFICIENT_EVIDENCE": 303
+  },
+  "claim_char_length_mean_by_label": {
+    "CONTRADICTED": 92.7,
+    "INSUFFICIENT_EVIDENCE": 89.7,
+    "SUPPORTED": 89.6
+  },
+  "evidence_char_length_mean_by_label": {
+    "CONTRADICTED": 1810.1,
+    "INSUFFICIENT_EVIDENCE": 0.0,
+    "SUPPORTED": 1539.0
+  },
+  "shortcut_root_cause": "100% of INSUFFICIENT_EVIDENCE rows have empty/unlinked evidence (doc_id='none'), whereas SUPPORTED and CONTRADICTED carry gold rationale sentences. Thus any evidence-only model trivially separates INSUFFICIENT_EVIDENCE from non-empty rationales and beats or ties joint input on Macro F1 without verifying claims."
+}

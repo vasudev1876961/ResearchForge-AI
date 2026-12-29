@@ -1,0 +1,13 @@
+{
+  "scope": "official_train_only",
+  "train_records": 868,
+  "connected_components_count": 629,
+  "largest_component_size": 10,
+  "components_with_gt_1_record": 138,
+  "components_with_gt_5_records": 8,
+  "grouping_feasibility": "FEASIBLE",
+  "recommended_cv_group_key": "connected_claim_doc_component",
+  "train_cv_claim_leakage_under_component_grouping": 0,
+  "train_cv_doc_leakage_under_component_grouping": 0,
+  "remaining_train_dev_doc_overlap": 110
+}
