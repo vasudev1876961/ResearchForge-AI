@@ -1,0 +1,6 @@
+candidate,mean_accuracy,mean_macro_f1,evaluation_status
+dummy_majority,0.427242,0.19953,exploratory_mixed_train_dev_doc_grouped
+tfidf_logreg_c1,0.758611,0.715341,exploratory_mixed_train_dev_doc_grouped
+tfidf_logreg_c10,0.768695,0.702529,exploratory_mixed_train_dev_doc_grouped
+tfidf_linsvm_c1,0.779637,0.671528,exploratory_mixed_train_dev_doc_grouped
+tfidf_sgd_log,0.782154,0.633851,exploratory_mixed_train_dev_doc_grouped

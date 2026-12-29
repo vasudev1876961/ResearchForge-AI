@@ -34,7 +34,10 @@ from researchforge.evaluation import (
     evaluate_verifier_benchmark,
 )
 from researchforge.execution import DockerExecutionBackend, ExecutionStore, MockExecutionBackend
+from researchforge.execution.readiness import load_readiness
+from researchforge.execution.wsl import WslDockerRunner
 from researchforge.experiments import (
+    APPROVED_IMAGE_ID,
     BUILTIN_DATASETS,
     MVP_BENCHMARK_DATASETS,
     MVP_BENCHMARK_MODELS,
@@ -1270,9 +1273,33 @@ def research_export(
 
 @sandbox_app.command("status")
 def sandbox_status(json_output: bool = typer.Option(True, "--json/--text")) -> None:
-    """Report real Docker and mock backend availability (never installs software)."""
+    """Report native Docker, WSL2 Docker readiness, and mock backend status."""
+    import os
+    import tempfile
+
+    readiness_path = (
+        Path(os.environ.get("LOCALAPPDATA", tempfile.gettempdir()))
+        / "ResearchForgeAI"
+        / "execution_readiness.json"
+    )
+    readiness = load_readiness(readiness_path)
+    wsl_avail = WslDockerRunner().is_available()
+    wsl_ready = readiness is not None and readiness.is_ready_for(image_id=APPROVED_IMAGE_ID)
     items = [
         DockerExecutionBackend().health().model_dump(mode="json"),
+        {
+            "backend_name": "docker_wsl2",
+            "available": wsl_avail,
+            "execution_enabled": wsl_avail and wsl_ready,
+            "is_mock": False,
+            "detail": (
+                f"WSL2 Docker readiness verified for {APPROVED_IMAGE_ID[:19]}..."
+                if wsl_ready
+                else "WSL2 Docker readiness record missing or invalidated (fail closed)."
+            ),
+            "readiness_record_path": str(readiness_path),
+            "readiness_verified": wsl_ready,
+        },
         MockExecutionBackend().health().model_dump(mode="json"),
     ]
     if json_output:

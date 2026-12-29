@@ -1,0 +1,75 @@
+{
+  "phase": "10.2.1",
+  "total_reported_cv_fits": 57,
+  "runs": [
+    {
+      "component": "EXPERIMENT_PREDICTOR",
+      "target": "macro_f1",
+      "dry_run_previous": {
+        "candidates": 9,
+        "folds": 4,
+        "records": 241,
+        "planned_fits": 36
+      },
+      "actual_execution": {
+        "candidates": 4,
+        "folds": 4,
+        "records": 204,
+        "actual_fits": 16,
+        "elapsed_seconds": 0.968
+      },
+      "discrepancy_root_cause": "train_experiment_predictor.py defined a separate 4-candidate inline list instead of importing PREDICTOR_CANDIDATES (9 entries); build_predictor_dry_run_plan hardcoded n_records=241 instead of filtering features.observed_macro_f1 (204 eligible).",
+      "approval_bound_to_config": false,
+      "approval_fix_status": "FIXED_IN_PHASE_10_2_1",
+      "selected_candidate": "et_100",
+      "selection_criterion": "lowest mean_mae (0.051576)",
+      "final_model_artifact_exists": false
+    },
+    {
+      "component": "EXPERIMENT_PREDICTOR",
+      "target": "train_seconds",
+      "dry_run_previous": {
+        "candidates": 9,
+        "folds": 4,
+        "records": 241,
+        "planned_fits": 36
+      },
+      "actual_execution": {
+        "candidates": 4,
+        "folds": 4,
+        "records": 241,
+        "actual_fits": 16,
+        "elapsed_seconds": 0.835
+      },
+      "discrepancy_root_cause": "Inline 4-candidate list in script diverged from PREDICTOR_CANDIDATES (9 entries).",
+      "approval_bound_to_config": false,
+      "approval_fix_status": "FIXED_IN_PHASE_10_2_1",
+      "selected_candidate": "gb_100",
+      "selection_criterion": "lowest mean_mae (0.037810)",
+      "final_model_artifact_exists": false
+    },
+    {
+      "component": "SCIENTIFIC_VERIFIER",
+      "target": "label",
+      "dry_run_previous": {
+        "candidates": 7,
+        "folds": 5,
+        "records": 1189,
+        "planned_fits": 35
+      },
+      "actual_execution": {
+        "candidates": 5,
+        "folds": 5,
+        "records": 1189,
+        "actual_fits": 25,
+        "elapsed_seconds": 9.417
+      },
+      "discrepancy_root_cause": "train_scientific_verifier.py defined a separate 5-candidate inline list instead of importing VERIFIER_CANDIDATES (7 entries, which includes v0_deterministic_lexical and tfidf_logreg_c0.1).",
+      "approval_bound_to_config": false,
+      "approval_fix_status": "FIXED_IN_PHASE_10_2_1",
+      "selected_candidate": "tfidf_logreg_c1",
+      "selection_criterion": "highest mean_macro_f1 (0.715341)",
+      "final_model_artifact_exists": false
+    }
+  ]
+}

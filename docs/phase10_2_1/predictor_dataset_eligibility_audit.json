@@ -1,0 +1,594 @@
+{
+  "total_records": 241,
+  "macro_f1_eligible": 204,
+  "macro_f1_excluded": 37,
+  "train_seconds_eligible": 241,
+  "train_seconds_excluded": 0,
+  "active_features_used": [
+    "n_samples",
+    "n_features",
+    "n_classes",
+    "model_id"
+  ],
+  "unused_schema_features": [
+    "C",
+    "n_estimators",
+    "max_depth",
+    "kernel",
+    "solver",
+    "random_seed"
+  ],
+  "target_leakage_detected": false,
+  "split_mixing_note": "macro_f1 excluded all 37 Phase 5 (27 test-set) + Phase 6 (10 validation-set) records because features.observed_macro_f1 was absent. train_seconds included all 241 records (including 10 Phase 6 60%-train-split runs alongside 231 80%-train-split runs).",
+  "excluded_by_phase": {
+    "phase5_benchmark": 27,
+    "phase6_hpo_pilot": 10
+  },
+  "excluded_by_dataset": {
+    "breast_cancer": 19,
+    "digits": 9,
+    "wine": 9
+  },
+  "excluded_by_model": {
+    "logistic_regression": 19,
+    "random_forest": 9,
+    "svm": 9
+  },
+  "excluded_records": [
+    {
+      "record_id": "ff14e751-5190-468d-a306-9a443d1f78e7",
+      "source_id": "p5-pred-11839163-d246-4493-97a8-bc7a8bc03e6d",
+      "group_id": "ds:breast_cancer",
+      "dataset_id": "breast_cancer",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.982456",
+      "text": "dataset=breast_cancer model=logistic_regression completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "b1f64fe0-335a-44be-969e-a8574823bf81",
+      "source_id": "p5-pred-4638870b-82ab-42c6-b933-da98604be3bc",
+      "group_id": "ds:breast_cancer",
+      "dataset_id": "breast_cancer",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.973684",
+      "text": "dataset=breast_cancer model=logistic_regression completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "df681f31-272c-4d49-9319-1c3338ee8f17",
+      "source_id": "p5-pred-f52cd558-1e3a-4666-9ac3-3d869833a3aa",
+      "group_id": "ds:breast_cancer",
+      "dataset_id": "breast_cancer",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.973684",
+      "text": "dataset=breast_cancer model=logistic_regression completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "f7bacf0c-4a3f-42df-bef6-59ca87b36c7e",
+      "source_id": "p5-pred-4b22ccb9-b5a7-4364-b90c-5ce3d681d2e7",
+      "group_id": "ds:breast_cancer",
+      "dataset_id": "breast_cancer",
+      "model_id": "random_forest",
+      "label_stored_in_record": "0.95614",
+      "text": "dataset=breast_cancer model=random_forest completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "93d09812-d217-43e5-a89b-aeb1eb09b8a3",
+      "source_id": "p5-pred-750b5937-0a76-4a50-8418-1738c9dbe3b7",
+      "group_id": "ds:breast_cancer",
+      "dataset_id": "breast_cancer",
+      "model_id": "random_forest",
+      "label_stored_in_record": "0.964912",
+      "text": "dataset=breast_cancer model=random_forest completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "7cdfb54b-7a4a-42b6-8e1f-6e1f3e3c9343",
+      "source_id": "p5-pred-6747aa18-656c-4c52-93ab-83acbe487fd2",
+      "group_id": "ds:breast_cancer",
+      "dataset_id": "breast_cancer",
+      "model_id": "random_forest",
+      "label_stored_in_record": "0.95614",
+      "text": "dataset=breast_cancer model=random_forest completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "bcb4ceb5-d7ca-4674-8820-c4ad10ad0817",
+      "source_id": "p5-pred-b569751f-6fbb-4321-8608-d730e2e35d8c",
+      "group_id": "ds:breast_cancer",
+      "dataset_id": "breast_cancer",
+      "model_id": "svm",
+      "label_stored_in_record": "0.982456",
+      "text": "dataset=breast_cancer model=svm completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "b19888f2-3957-4a61-9b79-354c7a5ad831",
+      "source_id": "p5-pred-82360b97-77f0-42ed-ac7a-38d67dc38ad3",
+      "group_id": "ds:breast_cancer",
+      "dataset_id": "breast_cancer",
+      "model_id": "svm",
+      "label_stored_in_record": "0.991228",
+      "text": "dataset=breast_cancer model=svm completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "4bb059f5-ecf5-4ce1-b6ec-82cce33a13ea",
+      "source_id": "p5-pred-2468ac9e-9ea3-462c-9fb1-5ddbf0c4c8b1",
+      "group_id": "ds:breast_cancer",
+      "dataset_id": "breast_cancer",
+      "model_id": "svm",
+      "label_stored_in_record": "0.964912",
+      "text": "dataset=breast_cancer model=svm completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "5f9b983f-2629-4bd0-b26f-37adf9c8ba33",
+      "source_id": "p5-pred-917099b9-58f1-4a35-9360-d59b274465bf",
+      "group_id": "ds:digits",
+      "dataset_id": "digits",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.972222",
+      "text": "dataset=digits model=logistic_regression completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "af6e1202-ded6-4099-a7d3-653b9cdf6747",
+      "source_id": "p5-pred-4371555e-66d0-4ae1-a718-08f2050aaef9",
+      "group_id": "ds:digits",
+      "dataset_id": "digits",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.975",
+      "text": "dataset=digits model=logistic_regression completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "3beef0e0-f222-4006-9f13-74e50fd61862",
+      "source_id": "p5-pred-aa229f96-d5e6-4020-97fa-73986fbecb96",
+      "group_id": "ds:digits",
+      "dataset_id": "digits",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.983333",
+      "text": "dataset=digits model=logistic_regression completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "d3eec47e-1e1e-418e-9a3c-209e48bcc898",
+      "source_id": "p5-pred-0ac61358-973a-47b2-8a99-b0cd15693f37",
+      "group_id": "ds:digits",
+      "dataset_id": "digits",
+      "model_id": "random_forest",
+      "label_stored_in_record": "0.961111",
+      "text": "dataset=digits model=random_forest completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "af627852-5b50-42ee-9282-f560a6c649da",
+      "source_id": "p5-pred-ca6cf72d-9319-4b58-9d59-982ff5d17251",
+      "group_id": "ds:digits",
+      "dataset_id": "digits",
+      "model_id": "random_forest",
+      "label_stored_in_record": "0.994444",
+      "text": "dataset=digits model=random_forest completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "a461b7ad-5bec-437f-91a3-30b3940d53ad",
+      "source_id": "p5-pred-5bf5ce69-aa59-4a29-a1a2-6147b43d963d",
+      "group_id": "ds:digits",
+      "dataset_id": "digits",
+      "model_id": "random_forest",
+      "label_stored_in_record": "0.975",
+      "text": "dataset=digits model=random_forest completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "e700b6e4-935f-4b17-a2ff-5b47aece5558",
+      "source_id": "p5-pred-060f5df3-65bd-44c3-8e7c-b143812c734b",
+      "group_id": "ds:digits",
+      "dataset_id": "digits",
+      "model_id": "svm",
+      "label_stored_in_record": "0.975",
+      "text": "dataset=digits model=svm completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "59be1643-4b8f-4dfa-8bd9-d8dbf1661c26",
+      "source_id": "p5-pred-65d9776d-922f-4fbb-a74f-3dff44f27e5b",
+      "group_id": "ds:digits",
+      "dataset_id": "digits",
+      "model_id": "svm",
+      "label_stored_in_record": "0.986111",
+      "text": "dataset=digits model=svm completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "f6b4fdb5-ee3d-4103-8a88-56ae1316a6e9",
+      "source_id": "p5-pred-a831c188-8d0e-4b0c-90ed-58268faa5804",
+      "group_id": "ds:digits",
+      "dataset_id": "digits",
+      "model_id": "svm",
+      "label_stored_in_record": "0.994444",
+      "text": "dataset=digits model=svm completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "c47f7af4-fa35-4cb1-b8ef-b6a1f4dfe9a4",
+      "source_id": "p5-pred-ba3040aa-0a73-49f8-bdd5-d29f0c348886",
+      "group_id": "ds:wine",
+      "dataset_id": "wine",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.972222",
+      "text": "dataset=wine model=logistic_regression completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "2d9e0697-3475-4377-8302-3b68f9f44d57",
+      "source_id": "p5-pred-fc8d55d6-753c-4276-9d8d-3e4f21c70018",
+      "group_id": "ds:wine",
+      "dataset_id": "wine",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "1.0",
+      "text": "dataset=wine model=logistic_regression completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "e33204d5-aa42-4842-b406-6f520723dc03",
+      "source_id": "p5-pred-946f8453-7c8c-4265-8d98-bcdc7ab6ff91",
+      "group_id": "ds:wine",
+      "dataset_id": "wine",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.972222",
+      "text": "dataset=wine model=logistic_regression completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "d942b15b-20f8-48a2-a82e-ff3e8b431b17",
+      "source_id": "p5-pred-4d0ddf01-5c4d-46e7-922c-80d840f6990e",
+      "group_id": "ds:wine",
+      "dataset_id": "wine",
+      "model_id": "random_forest",
+      "label_stored_in_record": "1.0",
+      "text": "dataset=wine model=random_forest completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "160679a0-f57f-4722-b14f-49e7bc93d623",
+      "source_id": "p5-pred-125077f7-0bbe-484a-a6d5-50f8a4653594",
+      "group_id": "ds:wine",
+      "dataset_id": "wine",
+      "model_id": "random_forest",
+      "label_stored_in_record": "0.972222",
+      "text": "dataset=wine model=random_forest completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "39c56e04-dc9d-47d1-9aef-f9bd9bb99964",
+      "source_id": "p5-pred-d1601c36-798f-44ec-b345-92d7c48b1ef2",
+      "group_id": "ds:wine",
+      "dataset_id": "wine",
+      "model_id": "random_forest",
+      "label_stored_in_record": "0.944444",
+      "text": "dataset=wine model=random_forest completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "af5f0f68-d2cb-46e7-8040-e6ee074d97cd",
+      "source_id": "p5-pred-6058fd02-64b3-4192-a3fc-3aebe9af1495",
+      "group_id": "ds:wine",
+      "dataset_id": "wine",
+      "model_id": "svm",
+      "label_stored_in_record": "0.972222",
+      "text": "dataset=wine model=svm completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "336f069d-c6ca-4f25-80b5-8310272bce74",
+      "source_id": "p5-pred-7ffcc72e-6d5d-43fb-a5ad-2d7d23538a40",
+      "group_id": "ds:wine",
+      "dataset_id": "wine",
+      "model_id": "svm",
+      "label_stored_in_record": "1.0",
+      "text": "dataset=wine model=svm completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "c86f95a8-b251-490e-9d51-4cab8edc3af6",
+      "source_id": "p5-pred-1c8e4b44-a6e7-4bdd-8be3-34444b282456",
+      "group_id": "ds:wine",
+      "dataset_id": "wine",
+      "model_id": "svm",
+      "label_stored_in_record": "0.972222",
+      "text": "dataset=wine model=svm completed=True",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "54a0013a-be7e-4af5-876b-34d5025297e0",
+      "source_id": "p6-pred-7cbbf8e3-f0c7-447d-bf11-05702320059a",
+      "group_id": "ds:breast_cancer:p6",
+      "dataset_id": "breast_cancer",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.97212",
+      "text": "phase6_hpo trial=0 dataset=breast_cancer model=logistic_regression",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "c271ba57-ccd4-487c-b3cc-1d383fa70132",
+      "source_id": "p6-pred-126ae8c7-d051-4707-87dc-862b3cc5d861",
+      "group_id": "ds:breast_cancer:p6",
+      "dataset_id": "breast_cancer",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.97212",
+      "text": "phase6_hpo trial=1 dataset=breast_cancer model=logistic_regression",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "f9696a3d-b997-4fc7-880b-3a02fdccca3c",
+      "source_id": "p6-pred-3c8e7770-ff78-4077-9cc5-cd02f1367940",
+      "group_id": "ds:breast_cancer:p6",
+      "dataset_id": "breast_cancer",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.932206",
+      "text": "phase6_hpo trial=2 dataset=breast_cancer model=logistic_regression",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "62606c25-c458-4e96-a78a-1127b09c7119",
+      "source_id": "p6-pred-fd5262b1-fcf7-440c-b16c-f3f69ca8fd99",
+      "group_id": "ds:breast_cancer:p6",
+      "dataset_id": "breast_cancer",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.97212",
+      "text": "phase6_hpo trial=3 dataset=breast_cancer model=logistic_regression",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "1f315a35-104c-457b-bc95-6fdf16306f7e",
+      "source_id": "p6-pred-72edd8d6-0a4e-4357-ba5b-090703949c9f",
+      "group_id": "ds:breast_cancer:p6",
+      "dataset_id": "breast_cancer",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.990621",
+      "text": "phase6_hpo trial=4 dataset=breast_cancer model=logistic_regression",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "945d5400-c3e5-4999-8aa1-d36c78c49b23",
+      "source_id": "p6-pred-f16107fa-52cd-4c90-92c9-564a02d222a2",
+      "group_id": "ds:breast_cancer:p6",
+      "dataset_id": "breast_cancer",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.971583",
+      "text": "phase6_hpo trial=5 dataset=breast_cancer model=logistic_regression",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "a49eb187-94a5-4a26-b02b-b6fc45a549ba",
+      "source_id": "p6-pred-0b57d83b-ad7b-4310-b992-3de17f6aacc7",
+      "group_id": "ds:breast_cancer:p6",
+      "dataset_id": "breast_cancer",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.990621",
+      "text": "phase6_hpo trial=6 dataset=breast_cancer model=logistic_regression",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "e5aa4b68-532e-4148-b87e-0f7b831a7a3f",
+      "source_id": "p6-pred-3c78dfd9-2851-4dc2-a056-e67641157172",
+      "group_id": "ds:breast_cancer:p6",
+      "dataset_id": "breast_cancer",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.96266",
+      "text": "phase6_hpo trial=7 dataset=breast_cancer model=logistic_regression",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "41e174be-126c-4d11-8fb2-4314291b8f91",
+      "source_id": "p6-pred-fb947861-fb82-4319-8405-f5b7f40f4d87",
+      "group_id": "ds:breast_cancer:p6",
+      "dataset_id": "breast_cancer",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.943452",
+      "text": "phase6_hpo trial=8 dataset=breast_cancer model=logistic_regression",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    },
+    {
+      "record_id": "d32118f1-2b96-4d85-9931-994a9e507f4c",
+      "source_id": "p6-pred-3b122732-b73f-410f-83aa-5a4742cf62b5",
+      "group_id": "ds:breast_cancer:p6",
+      "dataset_id": "breast_cancer",
+      "model_id": "logistic_regression",
+      "label_stored_in_record": "0.96266",
+      "text": "phase6_hpo trial=9 dataset=breast_cancer model=logistic_regression",
+      "available_observed_targets": [
+        "observed_train_seconds",
+        "observed_wall_seconds"
+      ],
+      "exclusion_reason_macro_f1": "features.observed_macro_f1 is absent (stored only in top-level record.label; lacks features.hyperparameters, seed, and split-compatibility tag)",
+      "eligible_for_train_seconds": true
+    }
+  ]
+}

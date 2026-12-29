@@ -1,0 +1,43 @@
+{
+  "dataset": "SciFact v1.0",
+  "license_spdx": "CC-BY-4.0",
+  "total_normalized_records": 1189,
+  "official_split_breakdown": {
+    "train": {
+      "records": 868,
+      "CONTRADICTED": 194,
+      "INSUFFICIENT_EVIDENCE": 304,
+      "SUPPORTED": 370
+    },
+    "dev": {
+      "records": 321,
+      "CONTRADICTED": 71,
+      "INSUFFICIENT_EVIDENCE": 112,
+      "SUPPORTED": 138
+    },
+    "test": {
+      "records": 0,
+      "note": "official claims_test.jsonl has 300 unlabeled claims"
+    }
+  },
+  "unique_claim_ids": 1109,
+  "unique_doc_ids": 853,
+  "claims_spanning_multiple_docs": 47,
+  "cross_split_claim_id_overlap": 0,
+  "official_train_dev_doc_id_overlap": 181,
+  "duplicate_full_text_groups": 4,
+  "cross_split_duplicate_texts": [
+    [
+      "scifact:train:871:none",
+      "scifact:dev:870:none"
+    ],
+    [
+      "scifact:train:1291:none",
+      "scifact:dev:1292:none"
+    ]
+  ],
+  "frozen_60_case_benchmark_excluded": true,
+  "leakage_verdict": "LEAKAGE_RISK_FOUND",
+  "leakage_reason": "The 1,189-record 5-fold CV combined official train (868) and dev (321) splits, grouped solely by doc_id which allows 47 multi-document claims to split across folds, and included 2 cross-split duplicate full texts.",
+  "promotion_decision": "DO_NOT_PROMOTE_EXPLORATORY_ONLY"
+}

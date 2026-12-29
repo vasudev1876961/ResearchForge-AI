@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import math
+import sys
 from pathlib import Path
 
 from researchforge.experiments.contracts import MetricVerificationResult
@@ -116,9 +117,14 @@ def compute_log_loss(
     y_prob: list[list[float]],
     labels: list[int],
     *,
-    eps: float = 1e-15,
+    eps: float = sys.float_info.epsilon,
 ) -> float:
-    """Multiclass/binary cross-entropy log loss matching sklearn clipping behavior."""
+    """Multiclass/binary cross-entropy log loss matching scikit-learn >= 1.5 clipping.
+
+    Uses `sys.float_info.epsilon` (`np.finfo(float).eps` = `2.220446049250313e-16`),
+    avoiding false verification failures on hard 0.0/1.0 probabilities produced by
+    DecisionTreeClassifier and DummyClassifier.
+    """
     validate_probabilities(y_prob, n_samples=len(y_true), n_classes=len(labels))
     label_to_idx = {lbl: i for i, lbl in enumerate(labels)}
     total = 0.0

@@ -1,0 +1,11 @@
+{
+  "live_sqlite_schema_version": "9.0.0",
+  "registered_model_entries": 0,
+  "promoted_models": 0,
+  "active_runtime_path": "deterministic_fallback",
+  "candidate_states": {
+    "predictor_macro_f1_et_100": "CROSS_VALIDATION_COMPLETED / FINAL_FITTING_REQUIRED / NOT_REGISTERED",
+    "predictor_train_seconds_gb_100": "CROSS_VALIDATION_COMPLETED / FINAL_FITTING_REQUIRED / NOT_REGISTERED",
+    "verifier_tfidf_logreg_c1": "CROSS_VALIDATION_COMPLETED / LEAKAGE_RISK_FOUND / DO_NOT_PROMOTE"
+  }
+}

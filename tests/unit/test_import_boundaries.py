@@ -79,6 +79,14 @@ def test_layer_import_boundaries() -> None:
             "memory",
             "training_data",
         },
+        "training": {
+            "core",
+            "security",
+            "experiments",
+            "execution",
+            "training_data",
+            "training",
+        },
         "cli": {
             "core",
             "security",
@@ -96,6 +104,7 @@ def test_layer_import_boundaries() -> None:
             "evaluation",
             "memory",
             "training_data",
+            "training",
             "cli",
         },
     }

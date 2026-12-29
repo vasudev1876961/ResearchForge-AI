@@ -59,6 +59,10 @@ def test_multiclass_roc_auc_log_loss_and_confusion_matrix() -> None:
     ll = compute_log_loss(y_true, y_prob, [0, 1, 2])
     assert 0.0 < ll < 0.5
 
+    # Exact hard 0.0/1.0 probability clipping matches sklearn >= 1.5 (finfo(float).eps)
+    ll_hard_wrong = compute_log_loss([0, 1], [[1.0, 0.0], [1.0, 0.0]], [0, 1])
+    assert ll_hard_wrong == pytest.approx(18.02182669, abs=1e-5)
+
     cm = compute_confusion_matrix(y_true, y_pred, [0, 1, 2])
     assert cm == [[2, 0, 0], [0, 1, 1], [0, 0, 2]]
 

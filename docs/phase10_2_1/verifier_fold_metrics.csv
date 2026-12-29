@@ -1,0 +1,2 @@
+candidate,fold,accuracy,macro_f1,artifact_status
+tfidf_logreg_c1,all,,,UNAVAILABLE_FROM_PHASE_10_2_JSON

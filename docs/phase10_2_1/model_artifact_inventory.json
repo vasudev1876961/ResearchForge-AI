@@ -1,0 +1,46 @@
+{
+  "final_deployable_model_artifacts_found": 0,
+  "persisted_phase10_files": [
+    {
+      "path": "phase10\\predictor\\input\\predictor.jsonl",
+      "size": 225215,
+      "sha256": "e4e58506b97a1be6acbc41fab704c03ff63b85b4dfe02192432dda493d52537d"
+    },
+    {
+      "path": "phase10\\predictor\\output\\predictor_macro_f1_eval.json",
+      "size": 576,
+      "sha256": "25c336188ce7a0d36a499c7bbd7f03131e3a9f3d7d243bc811eb6fa0ce5665bc"
+    },
+    {
+      "path": "phase10\\predictor\\output\\predictor_train_seconds_eval.json",
+      "size": 579,
+      "sha256": "f4a7ad78b1db5753252f83de4af80d0f932c52e9fd643fa932b7525b45dc69cb"
+    },
+    {
+      "path": "phase10\\predictor\\workspace\\config.json",
+      "size": 27,
+      "sha256": "6a03f2f6b53058808c28a295ba509fe3798600a29ef69ffbfcd8b4523c468d20"
+    },
+    {
+      "path": "phase10\\predictor\\workspace\\train_predictor.py",
+      "size": 3850,
+      "sha256": "1f84589093eb734fbffeab42721f6d7a5a9948a4f3be084026ef74d5a319791e"
+    },
+    {
+      "path": "phase10\\verifier\\input\\scifact.jsonl",
+      "size": 2139314,
+      "sha256": "a35a5071aa8678af6f261b3d7fb01e67534d33e84ba3c6de5fac68382bdd1d23"
+    },
+    {
+      "path": "phase10\\verifier\\output\\verifier_cv_eval.json",
+      "size": 626,
+      "sha256": "a42cb359437f9e1f5c766969666a2f2c1dfeba174f05426dec97b00d8241cd0d"
+    },
+    {
+      "path": "phase10\\verifier\\workspace\\train_verifier.py",
+      "size": 3133,
+      "sha256": "9c05f2d0224cfb8631086a34b18726ecb178321a9701e6020b813db473baae93"
+    }
+  ],
+  "note": "Only CV summary JSON files exist. No serialized joblib/onnx/json_params fold or final refitted model artifacts were saved by Phase 10.1/10.2 scripts."
+}

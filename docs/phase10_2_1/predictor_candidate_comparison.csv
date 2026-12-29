@@ -1,0 +1,9 @@
+target,candidate,mean_mae,mean_rmse,mean_r2,evaluation_status
+macro_f1,ridge_1.0,0.159996,0.171543,-0.097158,exploratory_lodo_4fold
+macro_f1,rf_100,0.052091,0.08288,0.812532,exploratory_lodo_4fold
+macro_f1,gb_100,0.052795,0.084197,0.805902,exploratory_lodo_4fold
+macro_f1,et_100,0.051576,0.084475,0.796417,exploratory_lodo_4fold
+train_seconds,ridge_1.0,0.055748,0.075688,0.32655,exploratory_lodo_4fold
+train_seconds,rf_100,0.038181,0.064695,0.550877,exploratory_lodo_4fold
+train_seconds,gb_100,0.03781,0.064399,0.554839,exploratory_lodo_4fold
+train_seconds,et_100,0.039276,0.064292,0.555668,exploratory_lodo_4fold
