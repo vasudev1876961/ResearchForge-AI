@@ -87,6 +87,7 @@ def test_layer_import_boundaries() -> None:
             "training_data",
             "training",
         },
+        "annotation": {"core", "security", "annotation"},
         "cli": {
             "core",
             "security",

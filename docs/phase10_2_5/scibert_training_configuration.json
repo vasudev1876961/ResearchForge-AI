@@ -1,0 +1,21 @@
+{
+  "base_model": "allenai/scibert_scivocab_uncased",
+  "license": "Apache-2.0",
+  "architecture": "cross_encoder_sequence_classification",
+  "labels": ["SUPPORTED", "CONTRADICTED", "INSUFFICIENT_EVIDENCE"],
+  "epochs": 5,
+  "learning_rate": 2e-5,
+  "batch_size": 8,
+  "gradient_accumulation": 2,
+  "effective_batch_size": 16,
+  "max_sequence_length": 512,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.10,
+  "gradient_clip": 1.0,
+  "early_stopping_patience": 2,
+  "primary_selection_metric": "val_macro_f1",
+  "random_seed": 42,
+  "save_format": "safetensors",
+  "status": "CONFIG_ONLY_NOT_STARTED"
+}

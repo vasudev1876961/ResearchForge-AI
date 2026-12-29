@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ResearchForge AI — Scientific Evidence Annotation Workbench</title>
+  <style>
+    :root { --bg:#0f1419; --panel:#161d26; --border:#273240; --text:#e6edf3; --muted:#91a0b0; --accent:#3b82f6; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b; --sent:#1d2733; --sel:#1e3a5f; }
+    [data-theme="light"] { --bg:#f5f7fa; --panel:#ffffff; --border:#d0d7de; --text:#1f2328; --muted:#57606a; --accent:#2563eb; --sent:#f0f4f8; --sel:#dbeafe; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); }
+    header { display:flex; align-items:center; justify-content:space-between; padding:10px 18px; border-bottom:1px solid var(--border); background:var(--panel); }
+    header h1 { margin:0; font-size:15px; font-weight:600; }
+    .meta { color:var(--muted); font-size:12px; display:flex; gap:12px; align-items:center; }
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; padding:8px 18px; border-bottom:1px solid var(--border); background:var(--panel); align-items:center; }
+    .toolbar input, .toolbar select, button { background:var(--sent); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; }
+    button:hover { border-color:var(--accent); }
+    button.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+    main { display:grid; grid-template-columns: 38% 62%; gap:14px; padding:14px 18px; min-height:calc(100vh - 170px); }
+    @media (max-width:960px) { main { grid-template-columns:1fr; } }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:16px; display:flex; flex-direction:column; gap:12px; }
+    .claim { font-size:16px; font-weight:600; line-height:1.5; }
+    .sent { padding:7px 10px; margin:4px 0; border-radius:6px; background:var(--sent); border:1px solid transparent; cursor:pointer; }
+    .sent:hover { border-color:var(--border); }
+    .sent.selected { background:var(--sel); border-color:var(--accent); }
+    .sidx { color:var(--muted); font-weight:600; margin-right:6px; font-size:12px; }
+    .labels { display:flex; flex-wrap:wrap; gap:6px; }
+    .labels button.lbl-selected { outline:2px solid var(--accent); background:var(--sel); }
+    textarea { width:100%; min-height:58px; background:var(--sent); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:8px; font:inherit; }
+    footer { padding:10px 18px; border-top:1px solid var(--border); background:var(--panel); display:flex; flex-direction:column; gap:8px; }
+    .bar { height:6px; background:var(--sent); border-radius:99px; overflow:hidden; width:140px; }
+    .bar > div { height:100%; background:var(--ok); width:0%; }
+    .status { font-size:12px; color:var(--muted); }
+    .err { color:var(--bad); font-size:12px; }
+    .modal { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; padding:20px; }
+    .modal .box { max-width:680px; background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:20px; max-height:85vh; overflow:auto; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>ResearchForge AI · Evidence Annotation Workbench <span style="color:var(--warn);font-size:12px">[BLIND MODE]</span></h1>
+  <div class="meta">
+    <div class="bar"><div id="prog"></div></div>
+    <span id="stats">Loading…</span>
+    <button onclick="document.getElementById('guide').style.display='flex'">Guidelines</button>
+    <button onclick="toggleTheme()">Theme</button>
+  </div>
+</header>
+<div class="toolbar">
+  <select id="flt" onchange="loadQueue()"><option value="all">All</option><option value="unreviewed">Unreviewed</option><option value="reviewed">Reviewed</option><option value="flagged">Ambiguous</option><option value="expert">Expert Review</option><option value="skipped">Skipped</option></select>
+  <input id="search" placeholder="Search claim / title / id…" oninput="loadQueue()" />
+  <label style="font-size:12px;color:var(--muted)"><input type="checkbox" id="pilot" onchange="loadQueue()" /> Pilot subset</label>
+  <button onclick="move(-1)">← Prev ([)</button>
+  <button onclick="move(1)">Next (]) →</button>
+  <input id="reviewer" value="vasud" style="width:100px" title="Reviewer ID" />
+  <span class="status" id="pos">0 / 0</span>
+</div>
+<main>
+  <section class="panel">
+    <div class="status" id="claim-meta">No record loaded</div>
+    <div class="claim" id="claim-text"></div>
+    <label class="status">Rationale (required for SUPPORTED / CONTRADICTED)</label>
+    <textarea id="rationale" placeholder="Explain briefly why the selected evidence supports, contradicts, or fails to resolve the claim…"></textarea>
+    <label class="status">Confidence: <b id="conf-val">3</b>/5</label>
+    <input type="range" id="conf" min="1" max="5" value="3" oninput="document.getElementById('conf-val').textContent=this.value" />
+    <label class="status">Notes (optional)</label>
+    <textarea id="notes" placeholder="Optional domain notes…"></textarea>
+    <div class="status" id="rev-info"></div>
+  </section>
+  <section class="panel">
+    <div class="status" id="doc-meta"></div>
+    <div style="font-size:15px;font-weight:600" id="doc-title"></div>
+    <div id="sentences" style="overflow:auto;max-height:58vh"></div>
+  </section>
+</main>
+<footer>
+  <div class="labels" id="label-btns"></div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="active" onclick="saveAndNext()">Save &amp; Next (Enter)</button>
+    <span class="err" id="err"></span>
+    <span class="status" id="ok"></span>
+  </div>
+</footer>
+<div class="modal" id="guide" onclick="if(event.target===this)this.style.display='none'">
+  <div class="box">
+    <h2 style="margin-top:0">Annotation Guidelines (Blind Mode)</h2>
+    <ul>
+      <li><b>SUPPORTED (1):</b> Supplied abstract directly supports the claim. Select evidence sentence(s) + rationale.</li>
+      <li><b>CONTRADICTED (2):</b> Supplied abstract directly conflicts with the claim. Select evidence sentence(s) + rationale.</li>
+      <li><b>INSUFFICIENT_EVIDENCE (3):</b> Related topic, but abstract does not establish support or contradiction.</li>
+      <li><b>IRRELEVANT_DOCUMENT (4):</b> Document is unrelated to the claim.</li>
+      <li><b>AMBIGUOUS (5):</b> Multiple reasonable interpretations.</li>
+      <li><b>NEEDS_EXPERT_REVIEW (6):</b> Domain specialist required.</li>
+      <li><b>SKIP (7):</b> Unable to judge right now.</li>
+    </ul>
+    <p class="status">Keys: 1–7 pick label · [ / ] navigate · Click abstract sentences to cite them · Ctrl+Enter or Save &amp; Next saves.</p>
+    <button onclick="document.getElementById('guide').style.display='none'">Close</button>
+  </div>
+</div>
+<script>
+const LABELS = ["SUPPORTED","CONTRADICTED","INSUFFICIENT_EVIDENCE","IRRELEVANT_DOCUMENT","AMBIGUOUS","NEEDS_EXPERT_REVIEW","SKIP"];
+let items = [], idx = 0, selectedLabel = null, selectedSents = new Set(), openedAt = Date.now();
+const lb = document.getElementById("label-btns");
+LABELS.forEach((l, i) => {
+  const b = document.createElement("button");
+  b.textContent = `${i+1}. ${l}`;
+  b.onclick = () => { selectedLabel = l; [...lb.children].forEach(c=>c.classList.remove("lbl-selected")); b.classList.add("lbl-selected"); };
+  lb.appendChild(b);
+});
+function toggleTheme(){ const h=document.documentElement; h.dataset.theme = h.dataset.theme==="dark"?"light":"dark"; }
+async function loadQueue(){
+  const flt = document.getElementById("flt").value;
+  const search = encodeURIComponent(document.getElementById("search").value);
+  const pilot = document.getElementById("pilot").checked ? "1" : "0";
+  const res = await fetch(`/api/queue?filter=${flt}&search=${search}&pilot=${pilot}`);
+  const data = await res.json();
+  items = data.items; idx = 0; render(); loadStats();
+}
+async function loadStats(){
+  const s = await (await fetch("/api/stats")).json();
+  document.getElementById("prog").style.width = `${s.completion_pct}%`;
+  const eta = s.estimated_remaining_minutes != null ? ` · ETA ${s.estimated_remaining_minutes}m` : "";
+  document.getElementById("stats").textContent = `${s.reviewed_count}/${s.total_queue} (${s.completion_pct}%)${eta}`;
+}
+function render(){
+  document.getElementById("err").textContent = "";
+  document.getElementById("ok").textContent = "";
+  openedAt = Date.now();
+  if(!items.length){
+    document.getElementById("claim-meta").textContent = "No matching records";
+    document.getElementById("claim-text").textContent = "";
+    document.getElementById("doc-title").textContent = "";
+    document.getElementById("sentences").innerHTML = "";
+    document.getElementById("pos").textContent = "0 / 0";
+    return;
+  }
+  const it = items[idx];
+  document.getElementById("pos").textContent = `${idx+1} / ${items.length}`;
+  document.getElementById("claim-meta").textContent = `${it.record_id} · claim=${it.claim_id} · status=${it.review_status}`;
+  document.getElementById("claim-text").textContent = it.claim_text;
+  document.getElementById("doc-meta").textContent = `doc_id=${it.document_id} · ${it.dataset_source}`;
+  document.getElementById("doc-title").textContent = it.title || "(Untitled abstract)";
+  selectedLabel = null; selectedSents = new Set();
+  [...lb.children].forEach(c=>c.classList.remove("lbl-selected"));
+  document.getElementById("rationale").value = "";
+  document.getElementById("notes").value = "";
+  document.getElementById("rev-info").textContent = it.latest_annotation ? `Prior rev #${it.latest_annotation.revision_number}: ${it.latest_annotation.assigned_label}` : "No prior human annotation (blind).";
+  const box = document.getElementById("sentences");
+  box.innerHTML = "";
+  it.sentences.forEach((s, si) => {
+    const d = document.createElement("div");
+    d.className = "sent";
+    d.innerHTML = `<span class="sidx">[${si}]</span>`;
+    d.appendChild(document.createTextNode(s));
+    d.onclick = () => { if(selectedSents.has(si)){ selectedSents.delete(si); d.classList.remove("selected"); } else { selectedSents.add(si); d.classList.add("selected"); } };
+    box.appendChild(d);
+  });
+}
+function move(delta){ if(!items.length) return; idx = Math.max(0, Math.min(items.length-1, idx+delta)); render(); }
+async function saveAndNext(){
+  if(!items.length) return;
+  if(!selectedLabel){ document.getElementById("err").textContent = "Choose a label (1-7) first."; return; }
+  const it = items[idx];
+  const payload = {
+    record_id: it.record_id,
+    reviewer_id: document.getElementById("reviewer").value.trim() || "reviewer-1",
+    assigned_label: selectedLabel,
+    selected_sentence_ids: [...selectedSents].sort((a,b)=>a-b),
+    confidence: Number(document.getElementById("conf").value),
+    rationale: document.getElementById("rationale").value,
+    notes: document.getElementById("notes").value,
+    review_duration_seconds: (Date.now()-openedAt)/1000
+  };
+  const res = await fetch("/api/annotate", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload) });
+  const data = await res.json();
+  if(!res.ok){ document.getElementById("err").textContent = data.error || "Save failed"; return; }
+  it.review_status = data.saved.review_status;
+  it.latest_annotation = data.saved;
+  document.getElementById("ok").textContent = `Saved rev #${data.saved.revision_number}`;
+  loadStats();
+  if(idx < items.length-1){ idx++; render(); }
+}
+document.addEventListener("keydown", (e) => {
+  if(e.target.tagName==="TEXTAREA" || e.target.tagName==="INPUT") { if(e.ctrlKey && e.key==="Enter") saveAndNext(); return; }
+  if(e.key>="1" && e.key<="7") lb.children[Number(e.key)-1].click();
+  if(e.key==="[") move(-1);
+  if(e.key==="]") move(1);
+});
+loadQueue();
+</script>
+</body>
+</html>
