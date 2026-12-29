@@ -1,0 +1,10 @@
+flowchart LR
+    P5["Phase 5 (27 Verified Runs)"] --> ING["Admission + Redaction + Epistemic Labeling"]
+    P6["Phase 6 (12 Synthetic Failures + 1 Negative HPO Finding)"] --> ING
+    P7["Phase 7 (5 Verified Claims)"] --> ING
+    ING --> DB["MemoryStore (SQLite v8.0.0 + FTS5)"]
+    DB --> RET["Project-Scoped Retrieval (Structured + Lexical + Conflict-Aware)"]
+    DB --> G["ResearchMemoryGraph (NetworkX -> GraphML)"]
+    DB --> SNAP["ProjectSnapshot (Immutable Manifest)"]
+    DB --> REP["ReproducibilityManifest"]
+    RET --> CTX["Bounded Untrusted Context Builder"]

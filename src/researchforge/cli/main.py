@@ -77,6 +77,13 @@ from researchforge.llm import (
     ProviderRegistry,
     build_ollama_provider,
 )
+from researchforge.memory import (
+    MemoryQuery,
+    MemoryStore,
+    create_project_snapshot,
+    evaluate_memory_benchmark,
+    retrieve_memories,
+)
 from researchforge.optimization import (
     APPROVED_SEARCH_SPACES,
     AVAILABLE_STRATEGIES,
@@ -90,6 +97,15 @@ from researchforge.orchestration import OrchestrationStore, ResearchOrchestrator
 from researchforge.storage.artifacts import ContentAddressedStore
 from researchforge.storage.database import MetadataDatabase
 from researchforge.tools import ToolRegistry, register_default_tools
+from researchforge.training_data import (
+    PUBLIC_DATASET_CATALOG,
+    AnnotationReview,
+    AnnotationStatus,
+    IntelligenceComponent,
+    TrainingDataStore,
+    assess_component_readiness,
+    evaluate_training_data_benchmark,
+)
 
 app = typer.Typer(
     name="researchforge",
@@ -122,6 +138,13 @@ verify_app = typer.Typer(help="Deterministic scientific claim verification & fro
 integrity_app = typer.Typer(
     help="Audit scientific integrity findings (leakage, baselines, uncertainty)."
 )
+memory_app = typer.Typer(help="Inspect, search, verify, and benchmark persistent research memory.")
+snapshot_app = typer.Typer(help="Create, list, and inspect immutable project snapshots.")
+reproduce_app = typer.Typer(help="Inspect and verify reproducibility manifests.")
+training_data_app = typer.Typer(
+    help="Inspect sources, validate records, and assess training data readiness."
+)
+annotation_app = typer.Typer(help="Record human annotation reviews for training candidates.")
 
 app.add_typer(config_app, name="config")
 app.add_typer(project_app, name="project")
@@ -145,6 +168,11 @@ app.add_typer(optimize_app, name="optimize")
 app.add_typer(stats_app, name="stats")
 app.add_typer(verify_app, name="verify")
 app.add_typer(integrity_app, name="integrity")
+app.add_typer(memory_app, name="memory")
+app.add_typer(snapshot_app, name="snapshot")
+app.add_typer(reproduce_app, name="reproduce")
+app.add_typer(training_data_app, name="training-data")
+app.add_typer(annotation_app, name="annotation")
 
 console = Console()
 
@@ -1951,3 +1979,177 @@ def integrity_findings_cmd(config_file: Path | None = typer.Option(None, "--conf
     finally:
         store.close()
     _emit_json(items)
+
+
+# --- Phase 8: Research Memory, Snapshot & Reproducibility CLI ---
+
+
+@memory_app.command("benchmark")
+def memory_benchmark_cmd() -> None:
+    """Run controlled memory retrieval and cross-project isolation benchmark."""
+    _emit_json(evaluate_memory_benchmark())
+
+
+@memory_app.command("list")
+def memory_list_cmd(
+    project_id: str | None = typer.Option(None, "--project"),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """List persisted research memory records."""
+    cfg = _load_runtime(config_file)
+    store = MemoryStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        items = [r.model_dump(mode="json") for r in store.list_all(project_id=project_id)]
+    finally:
+        store.close()
+    _emit_json(items)
+
+
+@memory_app.command("search")
+def memory_search_cmd(
+    query_text: str = typer.Argument(...),
+    project_id: str = typer.Option("default", "--project"),
+    include_synthetic: bool = typer.Option(False, "--include-synthetic"),
+    limit: int = typer.Option(10, "--limit"),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Search research memory with project isolation and transparent ranking."""
+    cfg = _load_runtime(config_file)
+    store = MemoryStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        hits, trace = retrieve_memories(
+            store.list_all(),
+            MemoryQuery(
+                query_text=query_text,
+                project_id=project_id,
+                include_synthetic=include_synthetic,
+                limit=limit,
+            ),
+        )
+        store.save_trace(trace)
+    finally:
+        store.close()
+    _emit_json(
+        {
+            "trace": trace.model_dump(mode="json"),
+            "results": [h.model_dump(mode="json") for h in hits],
+        }
+    )
+
+
+@snapshot_app.command("create")
+def snapshot_create_cmd(
+    project_id: str = typer.Option("researchforge-mvp", "--project"),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Create an immutable project snapshot manifest referencing memories."""
+    cfg = _load_runtime(config_file)
+    store = MemoryStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        snap = create_project_snapshot(project_id, store.list_all(project_id=project_id))
+        store.save_snapshot(snap)
+    finally:
+        store.close()
+    _emit_json(snap.model_dump(mode="json"))
+
+
+@snapshot_app.command("list")
+def snapshot_list_cmd(config_file: Path | None = typer.Option(None, "--config")) -> None:
+    """List persisted project snapshot manifests."""
+    cfg = _load_runtime(config_file)
+    store = MemoryStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        items = [s.model_dump(mode="json") for s in store.list_snapshots()]
+    finally:
+        store.close()
+    _emit_json(items)
+
+
+@reproduce_app.command("list")
+def reproduce_list_cmd(config_file: Path | None = typer.Option(None, "--config")) -> None:
+    """List persisted reproducibility manifests."""
+    cfg = _load_runtime(config_file)
+    store = MemoryStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        items = [m.model_dump(mode="json") for m in store.list_repro_manifests()]
+    finally:
+        store.close()
+    _emit_json(items)
+
+
+# --- Phase 9: Training Data Infrastructure & Annotation CLI ---
+
+
+@training_data_app.command("sources")
+def td_sources_cmd() -> None:
+    """List evaluated public dataset candidates and license metadata."""
+    _emit_json([s.model_dump(mode="json") for s in PUBLIC_DATASET_CATALOG])
+
+
+@training_data_app.command("benchmark")
+def td_benchmark_cmd() -> None:
+    """Run controlled training-data validation, quarantine, dedup & split benchmark."""
+    _emit_json(evaluate_training_data_benchmark())
+
+
+@training_data_app.command("inventory")
+def td_inventory_cmd(
+    component: str | None = typer.Option(None, "--component"),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """List persisted training records in SQLite v9.0.0."""
+    cfg = _load_runtime(config_file)
+    store = TrainingDataStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        items = [r.model_dump(mode="json") for r in store.list_records(component=component)]
+    finally:
+        store.close()
+    _emit_json(items)
+
+
+@training_data_app.command("readiness")
+def td_readiness_cmd(config_file: Path | None = typer.Option(None, "--config")) -> None:
+    """Assess per-component training readiness across all six intelligence models."""
+    cfg = _load_runtime(config_file)
+    store = TrainingDataStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        records = store.list_records()
+    finally:
+        store.close()
+    reports = [
+        assess_component_readiness(comp, records).model_dump(mode="json")
+        for comp in IntelligenceComponent
+    ]
+    _emit_json(reports)
+
+
+@annotation_app.command("record")
+def annotation_record_cmd(
+    record_id: str = typer.Argument(...),
+    status: str = typer.Option("APPROVED", "--status"),
+    reviewer: str = typer.Option(..., "--reviewer"),
+    rationale: str = typer.Option("", "--rationale"),
+    config_file: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """Persist an explicit human annotation review decision."""
+    cfg = _load_runtime(config_file)
+    rev = AnnotationReview(
+        record_id=record_id,
+        reviewer=reviewer,
+        status=AnnotationStatus(status.upper()),
+        rationale=rationale,
+    )
+    store = TrainingDataStore(cfg.paths.database_path)
+    try:
+        store.initialize()
+        store.save_review(rev)
+    finally:
+        store.close()
+    _emit_json(rev.model_dump(mode="json"))

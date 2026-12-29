@@ -23,3 +23,7 @@ Maintain strict downward imports (enforced by `tests/unit/test_import_boundaries
    ```
 5. Never commit secrets, `.env` files, or local runtime SQLite/artifact data.
 6. Contributions are accepted under the Apache-2.0 license.
+
+## Manual Training & Live Monitoring Policy
+
+All model training, retraining, fine-tuning, and large-scale scientific training experiments MUST follow the [Mandatory Manual Training and Live Monitoring Policy](docs/policies/manual_training_policy.md): never initiate training automatically — validate scripts first, report dataset/model/hardware/runtime/storage requirements, provide ready-to-paste PowerShell commands with real-time progress and checkpoint/resume support, and wait for the user to run them and share actual results.

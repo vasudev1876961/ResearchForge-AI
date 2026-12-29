@@ -1,0 +1,10 @@
+flowchart LR
+    OBS["Phase 5-8 Observed + Synthetic Records"] --> NORM["Normalize + Secret Redact + Injection Check"]
+    PUB["Public Catalog (Pending Approval)"] -.->|"Approval Gate"| NORM
+    NORM --> VAL["License, Label & Provenance Validation"]
+    VAL -->|"Fail"| Q["Quarantine Queue"]
+    VAL -->|"Pass"| DEDUP["Exact Hash Deduplication"]
+    DEDUP --> SPLIT["Group-Aware Split (Zero Overlap)"]
+    SPLIT --> DB["TrainingDataStore (SQLite v9.0.0)"]
+    DB --> EXP["Per-Component JSONL Exports"]
+    DB --> RDY["Honest Readiness Assessor (6 Models)"]
