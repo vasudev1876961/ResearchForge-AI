@@ -54,6 +54,15 @@ class ResearchForgeDataService:
         con.row_factory = sqlite3.Row
         return con
 
+    @staticmethod
+    def _tables(con: sqlite3.Connection) -> set[str]:
+        return {
+            str(r[0])
+            for r in con.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            ).fetchall()
+        }
+
     def get_queue(self) -> list[dict[str, Any]]:
         if self._queue_cache is None:
             if self.ds_v2_train.exists():
@@ -99,6 +108,7 @@ class ResearchForgeDataService:
         if self.db_path.exists():
             con = self._connect()
             try:
+                tabs = self._tables(con)
                 for tbl in (
                     "experiment_runs_v5",
                     "optimization_studies",
@@ -108,18 +118,23 @@ class ResearchForgeDataService:
                     "model_registry_entries",
                     "training_records_v9",
                 ):
-                    row = con.execute(f'SELECT COUNT(*) FROM "{tbl}"').fetchone()
-                    counts[tbl] = int(row[0]) if row else 0
-                for r in con.execute(
-                    "SELECT run_id, dataset_id, model_id, seed, status, updated_at "
-                    "FROM experiment_runs_v5 ORDER BY updated_at DESC LIMIT 6"
-                ).fetchall():
-                    recent_runs.append(dict(r))
-                for m in con.execute(
-                    "SELECT model_id, component, model_family, version, status, is_promoted "
-                    "FROM model_registry_entries ORDER BY registered_at DESC"
-                ).fetchall():
-                    models.append(dict(m))
+                    if tbl in tabs:
+                        row = con.execute(f'SELECT COUNT(*) FROM "{tbl}"').fetchone()
+                        counts[tbl] = int(row[0]) if row else 0
+                    else:
+                        counts[tbl] = 0
+                if "experiment_runs_v5" in tabs:
+                    for r in con.execute(
+                        "SELECT run_id, dataset_id, model_id, seed, status, updated_at "
+                        "FROM experiment_runs_v5 ORDER BY updated_at DESC LIMIT 6"
+                    ).fetchall():
+                        recent_runs.append(dict(r))
+                if "model_registry_entries" in tabs:
+                    for m in con.execute(
+                        "SELECT model_id, component, model_family, version, status, is_promoted "
+                        "FROM model_registry_entries ORDER BY registered_at DESC"
+                    ).fetchall():
+                        models.append(dict(m))
             finally:
                 con.close()
         return {
@@ -147,6 +162,8 @@ class ResearchForgeDataService:
             return {"total": 0, "items": [], "datasets": [], "models": []}
         con = self._connect()
         try:
+            if "experiment_runs_v5" not in self._tables(con):
+                return {"total": 0, "items": [], "datasets": [], "models": []}
             rows = con.execute(
                 "SELECT run_id, group_id, dataset_id, model_id, seed, status, "
                 "config_sha256, run_json, updated_at "
@@ -205,6 +222,8 @@ class ResearchForgeDataService:
             return {"total": 0, "promoted": 0, "items": []}
         con = self._connect()
         try:
+            if "model_registry_entries" not in self._tables(con):
+                return {"total": 0, "promoted": 0, "items": []}
             rows = con.execute(
                 "SELECT record_json FROM model_registry_entries ORDER BY registered_at DESC"
             ).fetchall()
@@ -248,11 +267,14 @@ class ResearchForgeDataService:
         if self.db_path.exists():
             con = self._connect()
             try:
-                comp_rows = con.execute(
-                    "SELECT component, COUNT(*) AS cnt, "
-                    "SUM(CASE WHEN training_eligible=1 THEN 1 ELSE 0 END) AS elig "
-                    "FROM training_records_v9 GROUP BY component ORDER BY component"
-                ).fetchall()
+                if "training_records_v9" not in self._tables(con):
+                    comp_rows = []
+                else:
+                    comp_rows = con.execute(
+                        "SELECT component, COUNT(*) AS cnt, "
+                        "SUM(CASE WHEN training_eligible=1 THEN 1 ELSE 0 END) AS elig "
+                        "FROM training_records_v9 GROUP BY component ORDER BY component"
+                    ).fetchall()
             finally:
                 con.close()
             for cr in comp_rows:
@@ -277,6 +299,8 @@ class ResearchForgeDataService:
             return {"total": 0, "items": []}
         con = self._connect()
         try:
+            if "memory_records" not in self._tables(con):
+                return {"total": 0, "items": []}
             rows = con.execute(
                 "SELECT memory_id, memory_type, scope, status, dataset_id, model_id, "
                 "record_json, created_at FROM memory_records ORDER BY created_at DESC"
@@ -321,30 +345,38 @@ class ResearchForgeDataService:
         if self.db_path.exists():
             con = self._connect()
             try:
-                for m in con.execute(
-                    "SELECT model_id, model_family, status FROM model_registry_entries"
-                ).fetchall():
-                    add_node(f"model:{m['model_id']}", str(m["model_family"]), "model")
-                for c in con.execute(
-                    "SELECT claim_id, category FROM scientific_claims LIMIT 10"
-                ).fetchall():
-                    add_node(f"claim:{c['claim_id']}", f"Claim ({c['category']})", "claim")
-                for mr in con.execute(
-                    "SELECT memory_id, memory_type, dataset_id, model_id "
-                    "FROM memory_records LIMIT 24"
-                ).fetchall():
-                    mid = f"mem:{mr['memory_id'][:8]}"
-                    add_node(mid, f"{mr['memory_type']}", "memory")
-                    if mr["dataset_id"]:
-                        did = f"ds:{mr['dataset_id']}"
-                        add_node(did, str(mr["dataset_id"]), "dataset")
-                        if mid in node_ids and did in node_ids:
-                            edges.append({"source": mid, "target": did, "relation": "OBSERVED_ON"})
-                    if mr["model_id"]:
-                        alid = f"algo:{mr['model_id']}"
-                        add_node(alid, str(mr["model_id"]), "algorithm")
-                        if mid in node_ids and alid in node_ids:
-                            edges.append({"source": mid, "target": alid, "relation": "EVALUATED"})
+                tabs = self._tables(con)
+                if "model_registry_entries" in tabs:
+                    for m in con.execute(
+                        "SELECT model_id, model_family, status FROM model_registry_entries"
+                    ).fetchall():
+                        add_node(f"model:{m['model_id']}", str(m["model_family"]), "model")
+                if "scientific_claims" in tabs:
+                    for c in con.execute(
+                        "SELECT claim_id, category FROM scientific_claims LIMIT 10"
+                    ).fetchall():
+                        add_node(f"claim:{c['claim_id']}", f"Claim ({c['category']})", "claim")
+                if "memory_records" in tabs:
+                    for mr in con.execute(
+                        "SELECT memory_id, memory_type, dataset_id, model_id "
+                        "FROM memory_records LIMIT 24"
+                    ).fetchall():
+                        mid = f"mem:{mr['memory_id'][:8]}"
+                        add_node(mid, f"{mr['memory_type']}", "memory")
+                        if mr["dataset_id"]:
+                            did = f"ds:{mr['dataset_id']}"
+                            add_node(did, str(mr["dataset_id"]), "dataset")
+                            if mid in node_ids and did in node_ids:
+                                edges.append(
+                                    {"source": mid, "target": did, "relation": "OBSERVED_ON"}
+                                )
+                        if mr["model_id"]:
+                            alid = f"algo:{mr['model_id']}"
+                            add_node(alid, str(mr["model_id"]), "algorithm")
+                            if mid in node_ids and alid in node_ids:
+                                edges.append(
+                                    {"source": mid, "target": alid, "relation": "EVALUATED"}
+                                )
             finally:
                 con.close()
         return {
