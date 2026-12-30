@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "./components/layout/ThemeProvider";
 import { AppShell } from "./components/layout/AppShell";
 import { HomePage } from "./features/home/HomePage";
+import { DashboardPage } from "./features/dashboard/DashboardPage";
 import { EvidenceReviewPage } from "./features/annotation/EvidenceReviewPage";
 import { ExperimentsPage } from "./features/experiments/ExperimentsPage";
 import { ModelsPage } from "./features/models/ModelsPage";
@@ -26,6 +27,7 @@ export default function App() {
           <AppShell focusMode={focusMode}>
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/research" element={<MemoryPage />} />
               <Route path="/experiments" element={<ExperimentsPage />} />
               <Route path="/models" element={<ModelsPage />} />

@@ -69,11 +69,16 @@ export function ExperimentsPage() {
       }),
       col.accessor("status", {
         header: "Status",
-        cell: (i) => (
-          <StatusBadge tone={i.getValue() === "COMPLETED" ? "ok" : "warn"}>
-            {i.getValue()}
-          </StatusBadge>
-        ),
+        cell: (i) => {
+          const val = i.getValue();
+          const tone =
+            val === "VERIFIED" || val === "COMPLETED"
+              ? "ok"
+              : val === "RECOVERED_VERIFIED"
+                ? "accent"
+                : "warn";
+          return <StatusBadge tone={tone}>{val}</StatusBadge>;
+        },
       }),
     ],
     []

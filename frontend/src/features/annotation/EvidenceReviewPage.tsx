@@ -1,6 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronLeft, ChevronRight, Eye, EyeOff, Maximize2, Minimize2, Sparkles } from "lucide-react";
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  EyeOff,
+  HelpCircle,
+  Maximize2,
+  Minimize2,
+  Sparkles,
+  XCircle,
+} from "lucide-react";
 import clsx from "clsx";
 import { api } from "../../services/api";
 import type { AssistanceReport } from "../../types/api";
@@ -38,9 +49,10 @@ export function EvidenceReviewPage({
   const [msg, setMsg] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
   const openedAt = useRef(Date.now());
 
+  const [reviewMode, setReviewMode] = useState<"blind" | "revision">("blind");
   const { data, isLoading, error } = useQuery({
-    queryKey: ["ann-queue", filter, strategy, pilot, search],
-    queryFn: () => api.annotationQueue({ filter, strategy, pilot, search }),
+    queryKey: ["ann-queue", filter, strategy, pilot, search, reviewMode],
+    queryFn: () => api.annotationQueue({ filter, strategy, pilot, search, mode: reviewMode }),
   });
 
   const items = data?.items ?? [];
@@ -187,11 +199,23 @@ export function EvidenceReviewPage({
         </div>
 
         <div className="flex items-center gap-2">
+          <select
+            value={reviewMode}
+            onChange={(e) => {
+              setReviewMode(e.target.value as "blind" | "revision");
+              setIdx(0);
+              resetDraft();
+            }}
+            className="rounded-md border border-line bg-surface-2 px-2 py-1 text-xs text-fg"
+          >
+            <option value="blind">Mode A · Blind</option>
+            <option value="revision">Revision Mode</option>
+          </select>
           <StatusBadge tone="ok">
             {stats.reviewed_count}/{stats.total_queue} ({stats.completion_pct}%)
           </StatusBadge>
           <StatusBadge tone={assist ? "warn" : "neutral"}>
-            {assist ? "Mode B · Assisted" : "Mode A · Blind"}
+            {assist ? "Mode B · Assisted" : reviewMode === "blind" ? "Blind" : "Revision"}
           </StatusBadge>
           <button
             onClick={() => move(-1)}
@@ -322,21 +346,38 @@ export function EvidenceReviewPage({
               <div className="text-[10px] font-semibold uppercase tracking-wider text-muted">
                 Primary
               </div>
-              {PRIMARY_LABELS.map((lbl, i) => (
-                <button
-                  key={lbl}
-                  onClick={() => setSelectedLabel(lbl)}
-                  className={clsx(
-                    "flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors",
-                    selectedLabel === lbl
-                      ? "border-accent bg-[var(--accent-soft)] text-accent"
-                      : "border-line bg-surface-2 text-fg hover:border-accent"
-                  )}
-                >
-                  <span>{lbl.replace(/_/g, " ")}</span>
-                  <kbd className="font-mono text-[10px] text-muted">{i + 1}</kbd>
-                </button>
-              ))}
+              {PRIMARY_LABELS.map((lbl, i) => {
+                const Icon =
+                  lbl === "SUPPORTED"
+                    ? CheckCircle2
+                    : lbl === "CONTRADICTED"
+                      ? XCircle
+                      : HelpCircle;
+                const iconCls =
+                  lbl === "SUPPORTED"
+                    ? "text-[var(--ok)]"
+                    : lbl === "CONTRADICTED"
+                      ? "text-[var(--err)]"
+                      : "text-[var(--warn)]";
+                return (
+                  <button
+                    key={lbl}
+                    onClick={() => setSelectedLabel(lbl)}
+                    className={clsx(
+                      "flex w-full items-center justify-between rounded-lg border px-3 py-2.5 text-left text-xs font-semibold transition-colors",
+                      selectedLabel === lbl
+                        ? "border-accent bg-[var(--accent-soft)] text-accent"
+                        : "border-line bg-surface-2 text-fg hover:border-accent"
+                    )}
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Icon className={clsx("h-4 w-4", iconCls)} />
+                      {lbl.replace(/_/g, " ")}
+                    </span>
+                    <kbd className="font-mono text-[10px] text-muted">{i + 1}</kbd>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="grid grid-cols-2 gap-1.5">
@@ -419,9 +460,11 @@ export function EvidenceReviewPage({
             )}
 
             <div className="border-t border-line pt-2 text-[11px] text-muted">
-              {item.latest_annotation
-                ? `Prior revision #${item.latest_annotation.revision_number}: ${item.latest_annotation.assigned_label}`
-                : "Blind review — no prior human annotation."}
+              {reviewMode === "blind"
+                ? "Blind mode — prior decisions and weak labels are hidden."
+                : item.latest_annotation
+                  ? `Prior revision #${item.latest_annotation.revision_number}: ${item.latest_annotation.assigned_label}`
+                  : "No prior human annotation recorded."}
             </div>
           </aside>
         </div>

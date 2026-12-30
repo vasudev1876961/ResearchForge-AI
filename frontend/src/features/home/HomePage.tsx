@@ -1,160 +1,191 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, CheckCircle2, FlaskConical, Network, Search } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart3,
+  Box,
+  CheckCircle2,
+  Database,
+  FlaskConical,
+  Network,
+  Sparkles,
+} from "lucide-react";
 import { api } from "../../services/api";
-import { StatusBadge } from "../../components/ui/StatusBadge";
 import { ErrorState, LoadingState } from "../../components/ui/States";
+
+const MODES = [
+  { id: "experiments", label: "Experiments", target: "/experiments?search=" },
+  { id: "memory", label: "Research Memory", target: "/research" },
+  { id: "evidence", label: "Evidence Review", target: "/annotation" },
+  { id: "models", label: "Models", target: "/models" },
+] as const;
 
 export function HomePage() {
   const [query, setQuery] = useState("");
+  const [mode, setMode] = useState<(typeof MODES)[number]["id"]>("experiments");
   const navigate = useNavigate();
   const { data, isLoading, error } = useQuery({ queryKey: ["overview"], queryFn: api.overview });
 
-  if (isLoading) return <LoadingState label="Loading workspace overview…" />;
+  if (isLoading) return <LoadingState label="Preparing workspace…" />;
   if (error || !data) return <ErrorState message={(error as Error)?.message ?? "Unavailable"} />;
 
-  const c = data.counts;
   const submit = () => {
     const q = query.trim();
-    navigate(q ? `/experiments?search=${encodeURIComponent(q)}` : "/experiments");
+    if (mode === "experiments") {
+      navigate(q ? `/experiments?search=${encodeURIComponent(q)}` : "/experiments");
+    } else if (mode === "memory") {
+      navigate("/research");
+    } else if (mode === "evidence") {
+      navigate("/annotation");
+    } else {
+      navigate("/models");
+    }
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
-      <section className="mx-auto max-w-2xl py-6 text-center">
-        <h1 className="text-3xl font-bold tracking-tight">What would you like to investigate?</h1>
-        <p className="mt-2 text-sm text-muted">{data.mode_notice}</p>
-        <div className="mt-5 flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 focus-within:border-accent focus-within:ring-2 focus-within:ring-[var(--accent-soft)]">
-          <Search className="h-4 w-4 shrink-0 text-muted" />
-          <input
+    <div className="mx-auto flex min-h-[calc(100vh-110px)] max-w-4xl flex-col justify-center py-6">
+      <div className="text-center">
+        <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-[var(--accent-soft)] text-accent">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" />
+            <path d="M12 22V12" />
+            <path d="M21 7l-9 5-9-5" />
+          </svg>
+        </div>
+
+        <h1 className="text-[40px] font-bold leading-[1.12] tracking-[-0.03em] text-fg">
+          What would you like to research?
+        </h1>
+        <p className="mx-auto mt-3 max-w-xl text-[15px] text-muted">
+          Explore evidence, compare experiments and investigate scientific questions across your
+          local workspace.
+        </p>
+
+        {/* Research-first wide composer */}
+        <div className="mx-auto mt-7 max-w-[820px] rounded-2xl border border-line bg-surface p-3 text-left shadow-sm transition-colors focus-within:border-accent focus-within:ring-2 focus-within:ring-[var(--accent-soft)]">
+          <textarea
+            rows={2}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && submit()}
-            placeholder="Search experiments, verify a claim, or explore research memory…"
-            className="w-full bg-transparent text-sm text-fg outline-none placeholder:text-muted"
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                submit();
+              }
+            }}
+            placeholder="Search experiments, compare algorithms, or jump to evidence review…"
+            className="w-full resize-none bg-transparent px-2 py-1.5 text-[15.5px] leading-relaxed text-fg outline-none placeholder:text-muted"
           />
-          <button
-            onClick={submit}
-            className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:brightness-105"
-          >
-            Search
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2.5">
+            <div className="flex flex-wrap gap-1.5">
+              {MODES.map((m) => (
+                <button
+                  key={m.id}
+                  onClick={() => setMode(m.id)}
+                  className={
+                    mode === m.id
+                      ? "rounded-lg bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-semibold text-accent"
+                      : "rounded-lg px-2.5 py-1 text-xs font-medium text-muted hover:bg-surface-2 hover:text-fg"
+                  }
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+            <button
+              onClick={submit}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent px-4 text-xs font-semibold text-white transition-all hover:bg-[var(--accent-strong)]"
+            >
+              <span>Investigate</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
-        <div className="mt-3 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => navigate("/annotation")}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-fg hover:border-accent"
-          >
-            <CheckCircle2 className="h-3.5 w-3.5 text-accent" />
-            Verify Evidence ({data.annotation.remaining_count ?? 0} remaining)
-          </button>
+
+        {/* Action Shortcuts */}
+        <div className="mx-auto mt-6 grid max-w-[820px] grid-cols-2 gap-2.5 sm:grid-cols-4">
           <button
             onClick={() => navigate("/experiments")}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-fg hover:border-accent"
+            className="flex flex-col items-start gap-2 rounded-xl border border-line bg-surface p-3.5 text-left transition-colors hover:border-accent hover:bg-surface-2"
           >
-            <FlaskConical className="h-3.5 w-3.5 text-accent" />
-            Review Experiments ({c.experiment_runs_v5 ?? 0})
+            <FlaskConical className="h-4 w-4 text-accent" />
+            <div>
+              <div className="text-[13px] font-semibold">Compare Experiments</div>
+              <div className="text-[11.5px] text-muted">
+                {data.counts.experiment_runs_v5 ?? 0} verified runs
+              </div>
+            </div>
+          </button>
+          <button
+            onClick={() => navigate("/annotation")}
+            className="flex flex-col items-start gap-2 rounded-xl border border-line bg-surface p-3.5 text-left transition-colors hover:border-accent hover:bg-surface-2"
+          >
+            <CheckCircle2 className="h-4 w-4 text-[var(--teal)]" />
+            <div>
+              <div className="text-[13px] font-semibold">Review Evidence</div>
+              <div className="text-[11.5px] text-muted">
+                {data.annotation.remaining_count ?? 0} remaining
+              </div>
+            </div>
           </button>
           <button
             onClick={() => navigate("/graph")}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-fg hover:border-accent"
+            className="flex flex-col items-start gap-2 rounded-xl border border-line bg-surface p-3.5 text-left transition-colors hover:border-accent hover:bg-surface-2"
           >
-            <Network className="h-3.5 w-3.5 text-accent" />
-            Knowledge Graph
+            <Network className="h-4 w-4 text-[var(--warn)]" />
+            <div>
+              <div className="text-[13px] font-semibold">Explore Knowledge</div>
+              <div className="text-[11.5px] text-muted">
+                {data.counts.memory_records ?? 0} linked records
+              </div>
+            </div>
+          </button>
+          <button
+            onClick={() => navigate("/models")}
+            className="flex flex-col items-start gap-2 rounded-xl border border-line bg-surface p-3.5 text-left transition-colors hover:border-accent hover:bg-surface-2"
+          >
+            <Box className="h-4 w-4 text-[var(--ok)]" />
+            <div>
+              <div className="text-[13px] font-semibold">Inspect Models</div>
+              <div className="text-[11.5px] text-muted">
+                {data.counts.model_registry_entries ?? 0} registered
+              </div>
+            </div>
           </button>
         </div>
-      </section>
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-lg border border-line bg-surface p-4">
-          <div className="text-xs text-muted">Verified Experiments</div>
-          <div className="mt-1 font-mono text-2xl font-bold">{c.experiment_runs_v5 ?? 0}</div>
+        <div className="mx-auto mt-6 flex max-w-[820px] flex-wrap items-center justify-center gap-4 text-xs text-muted">
+          <button
+            onClick={() => navigate("/dashboard")}
+            className="inline-flex items-center gap-1.5 hover:text-fg"
+          >
+            <BarChart3 className="h-3.5 w-3.5" />
+            Analytics Dashboard
+          </button>
+          <button
+            onClick={() => navigate("/datasets")}
+            className="inline-flex items-center gap-1.5 hover:text-fg"
+          >
+            <Database className="h-3.5 w-3.5" />
+            SciFact Dataset v2
+          </button>
+          <button
+            onClick={() => navigate("/research")}
+            className="inline-flex items-center gap-1.5 hover:text-fg"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            Research Memory
+          </button>
         </div>
-        <div className="rounded-lg border border-line bg-surface p-4">
-          <div className="text-xs text-muted">Evidence Review Queue</div>
-          <div className="mt-1 font-mono text-2xl font-bold">
-            {data.annotation.reviewed_count ?? 0}/{data.annotation.total_queue ?? 0}
-          </div>
-        </div>
-        <div className="rounded-lg border border-line bg-surface p-4">
-          <div className="text-xs text-muted">Registered / Promoted</div>
-          <div className="mt-1 font-mono text-2xl font-bold">
-            {c.model_registry_entries ?? 0} / 0
-          </div>
-        </div>
-        <div className="rounded-lg border border-line bg-surface p-4">
-          <div className="text-xs text-muted">Research Memory</div>
-          <div className="mt-1 font-mono text-2xl font-bold">{c.memory_records ?? 0}</div>
-        </div>
-      </section>
-
-      <section className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-lg border border-line bg-surface p-4">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold">Recent Experiments</h2>
-            <button onClick={() => navigate("/experiments")} className="text-xs text-accent hover:underline">
-              View all
-            </button>
-          </div>
-          <table className="w-full text-xs">
-            <thead>
-              <tr className="border-b border-line text-left text-muted">
-                <th className="pb-2 font-medium">Dataset</th>
-                <th className="pb-2 font-medium">Algorithm</th>
-                <th className="pb-2 font-medium">Seed</th>
-                <th className="pb-2 font-medium">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.recent_experiments.map((r) => (
-                <tr key={r.run_id} className="border-b border-line last:border-0">
-                  <td className="py-2">{r.dataset_id}</td>
-                  <td className="py-2 font-mono">{r.model_id}</td>
-                  <td className="py-2 font-mono">{r.seed}</td>
-                  <td className="py-2">
-                    <StatusBadge tone={r.status === "COMPLETED" ? "ok" : "warn"}>
-                      {r.status}
-                    </StatusBadge>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="rounded-lg border border-line bg-surface p-4">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold">Registered Model Artifacts</h2>
-            <button onClick={() => navigate("/models")} className="text-xs text-accent hover:underline">
-              Inspect
-            </button>
-          </div>
-          <table className="w-full text-xs">
-            <thead>
-              <tr className="border-b border-line text-left text-muted">
-                <th className="pb-2 font-medium">Model</th>
-                <th className="pb-2 font-medium">Version</th>
-                <th className="pb-2 font-medium">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.models.map((m) => (
-                <tr key={m.model_id} className="border-b border-line last:border-0">
-                  <td className="py-2 font-mono">{m.model_family}</td>
-                  <td className="py-2 font-mono text-muted">{m.version}</td>
-                  <td className="py-2">
-                    <StatusBadge tone={m.status === "REJECTED" ? "err" : "accent"}>
-                      {m.status}
-                    </StatusBadge>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      </div>
     </div>
   );
 }

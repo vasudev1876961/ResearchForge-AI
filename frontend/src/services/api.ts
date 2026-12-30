@@ -41,12 +41,14 @@ export const api = {
     search?: string;
     pilot?: boolean;
     strategy?: string;
+    mode?: string;
   }) => {
     const qs = new URLSearchParams({
       filter: params.filter || "all",
       search: params.search || "",
       pilot: params.pilot ? "1" : "0",
       strategy: params.strategy || "sequential",
+      mode: params.mode || "blind",
     });
     return getJson<{
       total_full_queue: number;

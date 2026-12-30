@@ -58,9 +58,11 @@ def load_review_queue(dataset_jsonl: Path) -> list[dict[str, Any]]:
 def build_blind_item(
     raw_item: dict[str, Any],
     latest: AnnotationRecord | None,
+    *,
+    blind: bool = True,
 ) -> dict[str, Any]:
     """Strip weak/prior labels before the reviewer submits an independent judgment."""
-    return {
+    base: dict[str, Any] = {
         "index": raw_item["index"],
         "record_id": raw_item["record_id"],
         "claim_id": raw_item["claim_id"],
@@ -70,9 +72,14 @@ def build_blind_item(
         "abstract_text": raw_item["abstract_text"],
         "sentences": raw_item["sentences"],
         "dataset_source": raw_item["dataset_source"],
-        "review_status": str(latest.review_status) if latest else "UNREVIEWED",
-        "latest_annotation": latest.model_dump(mode="json") if latest else None,
+        "review_status": "UNREVIEWED"
+        if blind
+        else (str(latest.review_status) if latest else "UNREVIEWED"),
+        "has_prior_annotation": latest is not None,
     }
+    if not blind:
+        base["latest_annotation"] = latest.model_dump(mode="json") if latest else None
+    return base
 
 
 def make_handler(

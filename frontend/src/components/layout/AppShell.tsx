@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
+  BarChart3,
   Box,
   CheckCircle2,
   Database,
@@ -27,22 +28,23 @@ const NAV_GROUPS = [
     label: "Workspace",
     items: [
       { to: "/", label: "Home", icon: Home },
+      { to: "/dashboard", label: "Dashboard", icon: BarChart3 },
       { to: "/research", label: "Research Memory", icon: Sparkles },
     ],
   },
   {
-    label: "Experimentation",
+    label: "Research",
     items: [
-      { to: "/experiments", label: "Experiments", icon: FlaskConical },
-      { to: "/models", label: "Model Registry", icon: Box },
+      { to: "/annotation", label: "Evidence Review", icon: CheckCircle2 },
+      { to: "/graph", label: "Knowledge Graph", icon: Network },
     ],
   },
   {
-    label: "Intelligence",
+    label: "Experiments",
     items: [
-      { to: "/annotation", label: "Evidence Review", icon: CheckCircle2 },
+      { to: "/experiments", label: "Experiments", icon: FlaskConical },
+      { to: "/models", label: "Model Registry", icon: Box },
       { to: "/datasets", label: "Datasets", icon: Database },
-      { to: "/graph", label: "Knowledge Graph", icon: Network },
     ],
   },
   {
@@ -53,6 +55,7 @@ const NAV_GROUPS = [
 
 const TITLES: Record<string, string> = {
   "/": "Home",
+  "/dashboard": "Dashboard",
   "/research": "Research Memory",
   "/experiments": "Experiments",
   "/models": "Model Registry",
@@ -99,7 +102,7 @@ export function AppShell({
       {/* Desktop Sidebar */}
       <aside
         className={clsx(
-          "hidden shrink-0 flex-col border-r border-line bg-surface transition-all md:flex",
+          "hidden shrink-0 flex-col border-r border-line bg-[var(--sidebar)] transition-all duration-150 md:flex",
           collapsed ? "w-16" : "w-60"
         )}
       >
@@ -207,10 +210,13 @@ export function AppShell({
             >
               <PanelLeftClose className="h-4 w-4" />
             </button>
-            <span className="text-[13px] font-semibold">{TITLES[loc.pathname] ?? "Workspace"}</span>
-            <StatusBadge tone="warn">Offline · Deterministic</StatusBadge>
+            <span className="text-[13.5px] font-semibold">{TITLES[loc.pathname] ?? "Workspace"}</span>
           </div>
           <div className="flex items-center gap-2">
+            <StatusBadge tone="neutral">
+              <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-[var(--ok)]" />
+              Local Workspace
+            </StatusBadge>
             <button
               onClick={() => setPaletteOpen(true)}
               className="hidden items-center gap-2 rounded-lg border border-line bg-surface-2 px-2.5 py-1 text-xs text-muted hover:border-accent sm:inline-flex"

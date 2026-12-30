@@ -125,9 +125,14 @@ def create_fastapi_app(
         search: str = Query(default=""),
         pilot: bool = Query(default=False),
         strategy: str = Query(default="sequential"),
+        mode: str = Query(default="blind"),
     ) -> dict[str, Any]:
         return svc.annotation_queue(
-            flt=filter_status.lower(), search=search, pilot=pilot, strategy=strategy.lower()
+            flt=filter_status.lower(),
+            search=search,
+            pilot=pilot,
+            strategy=strategy.lower(),
+            blind=mode.lower() not in ("revision", "adjudication"),
         )
 
     @app.get("/api/v1/annotations/assist/{record_id}")

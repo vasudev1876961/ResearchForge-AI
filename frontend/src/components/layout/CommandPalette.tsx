@@ -4,12 +4,13 @@ import { Search } from "lucide-react";
 
 const COMMANDS = [
   { label: "Home", path: "/", group: "Workspace" },
+  { label: "Dashboard", path: "/dashboard", group: "Workspace" },
   { label: "Research Memory", path: "/research", group: "Workspace" },
-  { label: "Experiments", path: "/experiments", group: "Experimentation" },
-  { label: "Model Registry", path: "/models", group: "Experimentation" },
-  { label: "Evidence Review", path: "/annotation", group: "Intelligence" },
-  { label: "Datasets", path: "/datasets", group: "Intelligence" },
-  { label: "Knowledge Graph", path: "/graph", group: "Intelligence" },
+  { label: "Evidence Review", path: "/annotation", group: "Research" },
+  { label: "Knowledge Graph", path: "/graph", group: "Research" },
+  { label: "Experiments", path: "/experiments", group: "Experiments" },
+  { label: "Model Registry", path: "/models", group: "Experiments" },
+  { label: "Datasets", path: "/datasets", group: "Experiments" },
   { label: "Sandbox & Settings", path: "/settings", group: "System" },
 ];
 

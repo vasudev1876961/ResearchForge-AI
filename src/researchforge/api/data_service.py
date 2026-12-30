@@ -7,6 +7,7 @@ Never fabricates metrics, never executes arbitrary commands, never deserializes 
 from __future__ import annotations
 
 import collections
+import csv
 import json
 import os
 import sqlite3
@@ -45,6 +46,69 @@ class ResearchForgeDataService:
         if self.db_path.exists():
             self.ann_store.initialize()
         self._queue_cache: list[dict[str, Any]] | None = None
+        self._recovery_cache: dict[str, dict[str, str]] | None = None
+
+    def _recovery_map(self) -> dict[str, dict[str, str]]:
+        if self._recovery_cache is not None:
+            return self._recovery_cache
+        mapping: dict[str, dict[str, str]] = {}
+        csv_path = self.root / "phase9_2" / "original_vs_recovered_verification.csv"
+        if csv_path.exists():
+            with csv_path.open("r", encoding="utf-8", newline="") as fh:
+                for row in csv.DictReader(fh):
+                    rid = str(row.get("run_id", "")).strip()
+                    if rid:
+                        mapping[rid] = {
+                            "original_status": str(row.get("original_status", "")),
+                            "recovered_status": str(row.get("recovered_status", "")),
+                            "verified_with_eps": str(row.get("verified_with_eps", "")),
+                            "config_sha256": str(row.get("config_sha256", "")),
+                        }
+        self._recovery_cache = mapping
+        return mapping
+
+    def resolve_effective_status(
+        self,
+        *,
+        run_id: str,
+        original_status: str,
+        config_sha256: str,
+    ) -> dict[str, str]:
+        """Unified experiment verification status resolver (non-destructive)."""
+        rec = self._recovery_map().get(run_id)
+        if (
+            rec
+            and rec.get("config_sha256") == config_sha256
+            and rec.get("recovered_status") == "COMPLETED_VERIFIED"
+        ):
+            if original_status == "VERIFICATION_FAILED":
+                return {
+                    "original_status": original_status,
+                    "recovery_status": "COMPLETED_VERIFIED",
+                    "effective_status": "RECOVERED_VERIFIED",
+                }
+            return {
+                "original_status": original_status,
+                "recovery_status": "COMPLETED_VERIFIED",
+                "effective_status": "VERIFIED",
+            }
+        if original_status == "COMPLETED":
+            return {
+                "original_status": original_status,
+                "recovery_status": "NONE",
+                "effective_status": "VERIFIED",
+            }
+        if original_status in ("VERIFICATION_FAILED", "PENDING", "RUNNING", "EXECUTION_FAILED"):
+            return {
+                "original_status": original_status,
+                "recovery_status": "NONE",
+                "effective_status": original_status,
+            }
+        return {
+            "original_status": original_status,
+            "recovery_status": "NONE",
+            "effective_status": "UNKNOWN",
+        }
 
     def close(self) -> None:
         self.ann_store.close()
@@ -58,9 +122,7 @@ class ResearchForgeDataService:
     def _tables(con: sqlite3.Connection) -> set[str]:
         return {
             str(r[0])
-            for r in con.execute(
-                "SELECT name FROM sqlite_master WHERE type='table'"
-            ).fetchall()
+            for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
         }
 
     def get_queue(self) -> list[dict[str, Any]]:
@@ -125,10 +187,25 @@ class ResearchForgeDataService:
                         counts[tbl] = 0
                 if "experiment_runs_v5" in tabs:
                     for r in con.execute(
-                        "SELECT run_id, dataset_id, model_id, seed, status, updated_at "
-                        "FROM experiment_runs_v5 ORDER BY updated_at DESC LIMIT 6"
+                        "SELECT run_id, dataset_id, model_id, seed, status, config_sha256, "
+                        "updated_at FROM experiment_runs_v5 ORDER BY updated_at DESC LIMIT 6"
                     ).fetchall():
-                        recent_runs.append(dict(r))
+                        resolved = self.resolve_effective_status(
+                            run_id=str(r["run_id"]),
+                            original_status=str(r["status"]),
+                            config_sha256=str(r["config_sha256"]),
+                        )
+                        recent_runs.append(
+                            {
+                                "run_id": r["run_id"],
+                                "dataset_id": r["dataset_id"],
+                                "model_id": r["model_id"],
+                                "seed": r["seed"],
+                                "status": resolved["effective_status"],
+                                "original_status": resolved["original_status"],
+                                "updated_at": r["updated_at"],
+                            }
+                        )
                 if "model_registry_entries" in tabs:
                     for m in con.execute(
                         "SELECT model_id, component, model_family, version, status, is_promoted "
@@ -192,6 +269,11 @@ class ResearchForgeDataService:
                 continue
             rj = json.loads(str(r["run_json"]))
             metrics = rj.get("metrics") or {}
+            resolved = self.resolve_effective_status(
+                run_id=str(r["run_id"]),
+                original_status=st,
+                config_sha256=str(r["config_sha256"]),
+            )
             items.append(
                 {
                     "run_id": r["run_id"],
@@ -199,7 +281,9 @@ class ResearchForgeDataService:
                     "dataset_id": ds,
                     "model_id": md,
                     "seed": r["seed"],
-                    "status": st,
+                    "status": resolved["effective_status"],
+                    "original_status": resolved["original_status"],
+                    "recovery_status": resolved["recovery_status"],
                     "config_sha256": str(r["config_sha256"])[:12],
                     "accuracy": metrics.get("accuracy"),
                     "macro_f1": metrics.get("macro_f1"),
@@ -358,11 +442,17 @@ class ResearchForgeDataService:
                         add_node(f"claim:{c['claim_id']}", f"Claim ({c['category']})", "claim")
                 if "memory_records" in tabs:
                     for mr in con.execute(
-                        "SELECT memory_id, memory_type, dataset_id, model_id "
+                        "SELECT memory_id, memory_type, dataset_id, model_id, record_json "
                         "FROM memory_records LIMIT 24"
                     ).fetchall():
                         mid = f"mem:{mr['memory_id'][:8]}"
-                        add_node(mid, f"{mr['memory_type']}", "memory")
+                        if mr["dataset_id"] and mr["model_id"]:
+                            mlabel = f"{mr['dataset_id']} · {mr['model_id']}"
+                        elif mr["dataset_id"]:
+                            mlabel = f"{mr['memory_type']} · {mr['dataset_id']}"
+                        else:
+                            mlabel = str(mr["memory_type"])
+                        add_node(mid, mlabel, "memory")
                         if mr["dataset_id"]:
                             did = f"ds:{mr['dataset_id']}"
                             add_node(did, str(mr["dataset_id"]), "dataset")
@@ -408,6 +498,7 @@ class ResearchForgeDataService:
         search: str = "",
         pilot: bool = False,
         strategy: str = "sequential",
+        blind: bool = True,
     ) -> dict[str, Any]:
         queue = self.get_queue()
         latest_map = self.ann_store.list_latest_by_record() if self.db_path.exists() else {}
@@ -429,7 +520,10 @@ class ResearchForgeDataService:
                 continue
             if q and q not in f"{raw['claim_text']} {raw['title']} {raw['record_id']}".lower():
                 continue
-            items.append(build_blind_item(raw, latest))
+            item = build_blind_item(raw, latest, blind=blind)
+            if raw["record_id"] == "scifact_v2:train:0:10608397":
+                item["quality_review_flag"] = True
+            items.append(item)
         return {
             "total_full_queue": len(queue),
             "stats": (
