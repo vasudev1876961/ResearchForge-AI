@@ -1,0 +1,52 @@
+{
+  "modes": {
+    "joint": {
+      "oof_file": "binary_verifier_joint_oof_predictions.jsonl",
+      "oof_sha256": "e00b9f0f9f38e36090fa9c7b730adb6f880d73b8ffed8d7b158cace1525f8945",
+      "oof_rows": 2820,
+      "expected_rows": 2820,
+      "duplicates": 0,
+      "elapsed_seconds": 7.673,
+      "candidates": [
+        "dummy_majority",
+        "tfidf_linsvm_c1",
+        "tfidf_logreg_c0.1",
+        "tfidf_logreg_c1",
+        "tfidf_sgd_log"
+      ]
+    },
+    "claim_only": {
+      "oof_file": "binary_verifier_claim_only_oof_predictions.jsonl",
+      "oof_sha256": "23bdfdad57ac8c10a8c56fb2c4bacf29deae4f79f2e4eb0f6a71139b424e4695",
+      "oof_rows": 2820,
+      "expected_rows": 2820,
+      "duplicates": 0,
+      "elapsed_seconds": 0.728,
+      "candidates": [
+        "dummy_majority",
+        "tfidf_linsvm_c1",
+        "tfidf_logreg_c0.1",
+        "tfidf_logreg_c1",
+        "tfidf_sgd_log"
+      ]
+    },
+    "evidence_only": {
+      "oof_file": "binary_verifier_evidence_only_oof_predictions.jsonl",
+      "oof_sha256": "d5874205ac82088930fbce3358a6fba3729d9bdfa1b1ab4cec5fa5a75e225a4c",
+      "oof_rows": 2820,
+      "expected_rows": 2820,
+      "duplicates": 0,
+      "elapsed_seconds": 7.125,
+      "candidates": [
+        "dummy_majority",
+        "tfidf_linsvm_c1",
+        "tfidf_logreg_c0.1",
+        "tfidf_logreg_c1",
+        "tfidf_sgd_log"
+      ]
+    }
+  },
+  "total_oof_rows": 8460,
+  "expected_oof_rows": 8460,
+  "identical_folds_across_all_modes": true
+}

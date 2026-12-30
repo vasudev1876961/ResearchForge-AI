@@ -1,0 +1,53 @@
+{
+  "matched_comparisons": [
+    {
+      "comparison": "joint:tfidf_logreg_c0.1 vs evidence_only:tfidf_logreg_c0.1",
+      "n_matched": 564,
+      "prediction_agreement_pct": 99.47,
+      "both_correct": 363,
+      "both_incorrect": 198,
+      "a_only_correct": 1,
+      "b_only_correct": 2,
+      "accuracy_diff_a_minus_b": -0.001773
+    },
+    {
+      "comparison": "joint:tfidf_logreg_c0.1 vs claim_only:tfidf_logreg_c0.1",
+      "n_matched": 564,
+      "prediction_agreement_pct": 76.06,
+      "both_correct": 294,
+      "both_incorrect": 135,
+      "a_only_correct": 70,
+      "b_only_correct": 65,
+      "accuracy_diff_a_minus_b": 0.008865
+    },
+    {
+      "comparison": "joint:tfidf_logreg_c0.1 vs claim_only:tfidf_linsvm_c1",
+      "n_matched": 564,
+      "prediction_agreement_pct": 72.87,
+      "both_correct": 291,
+      "both_incorrect": 120,
+      "a_only_correct": 73,
+      "b_only_correct": 80,
+      "accuracy_diff_a_minus_b": -0.012411
+    },
+    {
+      "comparison": "joint:tfidf_logreg_c0.1 vs joint:dummy_majority",
+      "n_matched": 564,
+      "prediction_agreement_pct": 65.25,
+      "both_correct": 269,
+      "both_incorrect": 99,
+      "a_only_correct": 95,
+      "b_only_correct": 101,
+      "accuracy_diff_a_minus_b": -0.010638
+    }
+  ],
+  "input_length_analysis": {
+    "n_records": 564,
+    "mean_claim_chars": 88.6,
+    "mean_abstract_chars": 1742.9,
+    "mean_claim_tokens": 12.2,
+    "mean_abstract_tokens": 247.8,
+    "mean_claim_to_evidence_token_ratio": 0.0569,
+    "root_cause_explanation": "The claim represents only ~5-6% of the concatenated TF-IDF bag-of-words tokens relative to the full abstract (~13 vs ~250 tokens). After L2 normalization, the document bag dominates the feature vector, explaining why joint and evidence_only produce nearly identical predictions and scores."
+  }
+}

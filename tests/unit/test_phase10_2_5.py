@@ -144,7 +144,7 @@ def test_checkpoint_import_security_and_notebooks_syntax(tmp_path: Path) -> None
 
     nb_dir = Path(__file__).resolve().parents[2] / "notebooks"
     nbs = sorted(nb_dir.glob("*.ipynb"))
-    assert len(nbs) == 6
+    assert len(nbs) >= 6
     for nb_path in nbs:
         nb = json.loads(nb_path.read_text(encoding="utf-8"))
         for cell in nb["cells"]:

@@ -1,0 +1,26 @@
+{
+  "zip_path": "C:\\Users\\vasud\\AppData\\Local\\ResearchForgeAI\\exports\\ResearchForge_SciBERT_Training.zip",
+  "zip_bytes": 296782,
+  "zip_sha256": "a6e05071eec3f0446dc6298d5a5917d5f6ab4c2d90fd657111d21f07f5172b12",
+  "gold_records": 564,
+  "weak_negatives_included": 0,
+  "split_summary": {
+    "seed": 42,
+    "val_fraction": 0.2,
+    "total_records": 564,
+    "total_components": 325,
+    "train_components": 262,
+    "val_components": 63,
+    "component_overlap": 0,
+    "train_count": 450,
+    "val_count": 114,
+    "train_labels": {
+      "CONTRADICTED": 150,
+      "SUPPORTED": 300
+    },
+    "val_labels": {
+      "CONTRADICTED": 44,
+      "SUPPORTED": 70
+    }
+  }
+}
